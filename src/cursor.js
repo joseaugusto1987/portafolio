@@ -16,7 +16,7 @@ let mx = -200, my = -200, px = mx, py = my, shown = true;
 const show = on => { dot.style.opacity = core.style.opacity = on ? 1 : 0; };
 addEventListener("mousemove", e => {
   mx = e.clientX; my = e.clientY;
-  shown = !e.target.closest("#adm,.mdl-bg");          // native cursor inside the admin
+  shown = !e.target.closest("#adm,.mdl-bg,#fx-dlg");          // native cursor inside the admin
   show(shown);
 }, {passive: true});
 document.addEventListener("mouseleave", () => show(false));

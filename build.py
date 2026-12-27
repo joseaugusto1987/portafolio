@@ -313,6 +313,8 @@ FAV = "data:image/png;base64," + base64.b64encode((HERE / "favicon.png").read_by
 html = html.replace("</head>", '<link rel="icon" type="image/png" href="' + FAV + '">\n<link rel="apple-touch-icon" href="' + FAV + '">\n</head>', 1)
 html = html.replace("</head>", config + "<style>\n" + css + "</style>\n</head>", 1)
 html = html.replace("</body>", "<script>\n" + js + "\n</script>\n</body>", 1)
+sys.path.insert(0, str(HERE / "src")); import integrate_field
+html = integrate_field.apply(html)   # Work: orbits and the other project views
 (HERE / "index.html").write_text(html, encoding="utf8")
 print("index.html", len(html) // 1024, "KB;", len(data["projects"]), "projects")
 

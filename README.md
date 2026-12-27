@@ -16,6 +16,7 @@ Prueba de concepto. El sitio es tu `portafolio.html` (mismo diseño, mismas ruta
 | `index.html` | El sitio + admin, un solo archivo. Ábrelo ya: funciona en **modo demo** (guarda en tu navegador). |
 | `database/hipernova-portafolio-db.xlsx` | Los 47 casos actuales + textos de Home/Approach/About/Thinking, listos para importar como Google Sheet. |
 | `apps-script/Code.gs` | API que conecta el sitio con el Sheet y protege la escritura con contraseña. |
+| `src/field.js`, `field.css`, `field_content.json` | La sección **Work**: órbitas, transformación, sector, los dos y lista. Los textos de las tipologías y las frases "El reto" y "Lo que hace posible" están en `field_content.json` (español e inglés). Después de editarlos: `python3 src/integrate_field.py` actualiza `index.html`. |
 | `build.py`, `src/`, `source/` | Para regenerar `index.html` desde tu HTML original si cambias el diseño. |
 
 ## Probarlo ahora (modo demo)
