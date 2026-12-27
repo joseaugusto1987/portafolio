@@ -850,14 +850,14 @@
   "crm-zerio": {
    "en": {
     "name": "ZERIO CRM",
-    "challenge": "A two-person team has to follow cars, buyers and deals without losing any of them.",
-    "enables": "Two people looking after the whole business, and customers seeing the same catalog.",
+    "challenge": "Bringing ZERIO’s cars, buyers and deals together in one place.",
+    "enables": "Seeing sales, buyers and inventory in one dashboard, while customers browse the catalog.",
     "fact": ""
    },
    "es": {
     "name": "CRM ZERIO",
-    "challenge": "Un equipo de dos personas debe seguir carros, compradores y negocios sin perder ninguno.",
-    "enables": "Que dos personas cuiden todo el negocio y el cliente vea el mismo catálogo.",
+    "challenge": "Integrar en un solo lugar los carros, los compradores y los negocios de ZERIO.",
+    "enables": "Ver las ventas, los compradores y el inventario en un mismo panel, y que los clientes consulten el catálogo.",
     "fact": ""
    }
   }
