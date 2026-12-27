@@ -4,7 +4,8 @@
    size = how many typologies and sectors it touches. The same bodies regroup by
    transformation, sector or both; "List" shows the classic index with its filters.
    · Projects, years, clients, `type` and `industry` come from the Sheet (global P).
-     A project with several types ("A | B") shows in each of them; the first one is the main one.
+     Each project shows once, in its first type and its first industry.
+   · `secondary` in field_content.json is a second typology: it only makes the body bigger, it is never shown.
    · Typology texts and the short challenge / "what it makes possible" lines live in
      src/field_content.json (by slug, EN + ES). A project without them still shows, with its subtitle.
    route() calls initField() after each render. Uses globals: P, LANG.
@@ -14,10 +15,10 @@
 const TXT = /*FIELD_CONTENT*/;
 const UI = {
   en: {by: "View by", lens: {all: "All", type: "Transformation", sector: "Sector", cross: "Both", list: "List"}, pause: "Pause motion", play: "Play motion", hint: "Tap a typology to see the questions it helps answer, or a project to see what it makes possible.", drag: " Drag to rotate.",
-    tagHint: ": what it is and which questions it answers", count: n => n === 1 ? "1 project" : `${n} projects`, shared: (a, b) => `: ${a} main, ${b} shared`, clear: "Clear filters", questions: "Questions it helps answer", challenge: "The challenge", enables: "What it makes possible", none: "No project matches both filters. Remove one to see the field again.",
+    tagHint: ": what it is and which questions it answers", count: n => n === 1 ? "1 project" : `${n} projects`, clear: "Clear filters", questions: "Questions it helps answer", challenge: "The challenge", enables: "What it makes possible", none: "No project matches both filters. Remove one to see the field again.",
     close: "Close", see: "See what each one makes possible", and: " and ", transf: "The transformation it enables", same: "The same transformation in another sector", read: "Read the full case", other: "Other"},
   es: {by: "Ver por", lens: {all: "Todos", type: "Transformación", sector: "Sector", cross: "Los dos", list: "Lista"}, pause: "Pausar movimiento", play: "Activar movimiento", hint: "Toca una tipología para ver qué preguntas ayuda a resolver, o un proyecto para ver qué hace posible.", drag: " Arrastra para girar.",
-    tagHint: ": qué es y qué preguntas resuelve", count: n => n === 1 ? "1 proyecto" : `${n} proyectos`, shared: (a, b) => `: ${a} principales y ${b} compartidos`, clear: "Quitar filtros", questions: "Preguntas que ayuda a resolver", challenge: "El reto", enables: "Lo que hace posible", none: "Ningún proyecto cumple los dos filtros a la vez. Quita uno para volver a ver el campo.",
+    tagHint: ": qué es y qué preguntas resuelve", count: n => n === 1 ? "1 proyecto" : `${n} proyectos`, clear: "Quitar filtros", questions: "Preguntas que ayuda a resolver", challenge: "El reto", enables: "Lo que hace posible", none: "Ningún proyecto cumple los dos filtros a la vez. Quita uno para volver a ver el campo.",
     close: "Cerrar", see: "Ver qué hace posible cada uno", and: " y ", transf: "Transformación que habilita", same: "La misma transformación en otro sector", read: "Leer el caso completo", other: "Otros"}
 };
 const TYPE_KEYS = {"Activate Capabilities": "A", "Build Worlds": "C", "Transform Value": "T", "Imagine Possibilities": "I", "Reveal the Invisible": "R"};
@@ -36,7 +37,7 @@ const fieldData = () => {
   const y0 = Math.min(...P.map(p => +p.year || 9999));
   return P.map((p, n) => {
     const c = (TXT.cases[p.slug] || {})[LANG] || {};
-    return {n, slug: p.slug, name: c.name || p.title, full: p.title, d: p.sub || "", t: codes(p.type, v => TYPE_KEYS[v]), s: codes(p.industry, sectorKey), b: c.challenge || "", a: c.enables || "", x: c.fact || "", c: (p.client || []).join(", "), y: +p.year || y0};
+    return {n, slug: p.slug, name: c.name || p.title, full: p.title, d: p.sub || "", t: codes(p.type, v => TYPE_KEYS[v])[0], t2: (TXT.cases[p.slug] || {}).secondary ? 1 : 0, s: codes(p.industry, sectorKey), b: c.challenge || "", a: c.enables || "", x: c.fact || "", c: (p.client || []).join(", "), y: +p.year || y0};
   });
 };
 const VIEW = {lens: "all"};   // remembered while the visitor moves between Work and a case
@@ -49,7 +50,7 @@ window.initField = function(){
 function mount(signal){
 const U=UI[LANG]||UI.en,P=fieldData(),TY={},SE={};
 for(const t of TXT.types){const k=TYPE_KEYS[t.type],v=t[LANG]||t.en;TY[k]={n:v.name,k:v.short,d:v.about,q:v.questions}}
-if(P.some(p=>p.t[0]==='X'))TY.X={n:U.other,k:U.other,d:'',q:[]};
+if(P.some(p=>p.t==='X'))TY.X={n:U.other,k:U.other,d:'',q:[]};
 for(const k in SECTORS)if(P.some(p=>p.s.includes(k)))SE[k]=SECTORS[k][LANG]||SECTORS[k].en;
 if(P.some(p=>p.s[0]==='X'))SE.X=U.other;
 document.querySelector('#fx-lens').innerHTML=`<span>${U.by}</span>`+Object.entries(U.lens).map(([k,l])=>`<button data-l="${k}">${l}</button>`).join('');
@@ -57,24 +58,24 @@ document.querySelector('#fx-lens').setAttribute('aria-label',U.by);
 document.querySelector('#fx-pau').textContent=U.pause;
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const stage=$('#fx-stage'),dlg=$('#fx-dlg'),S={lens:VIEW.lens,t:null,s:null};
-const hit=p=>(!S.t||p.t.includes(S.t))&&(!S.s||p.s.includes(S.s));
+const hit=p=>(!S.t||p.t===S.t)&&(!S.s||p.s[0]===S.s);
 
 
-// Cada proyecto tiene un nodo; los que tocan dos grupos tienen un segundo nodo que se separa.
+// Cada proyecto tiene un solo nodo.
 const GK=Object.keys(TY);   // typologies present, in reading order
 const nodes=[];
-for(const p of P)for(const second of (p.t[1]||p.s[1])?[0,1]:[0]){
+for(const p of P){
   const el=document.createElement('button');
-  el.className='nd'+(second?' second':'');
+  el.className='nd';
   el.innerHTML=`<span class="dot"></span><b>${esc(p.name)}</b>`;
   el.setAttribute('aria-label',p.name);
   el.onclick=()=>{if(!sky.dragged())open(p)};
-  stage.append(el);nodes.push({p,second,el});
+  stage.append(el);nodes.push({p,el});
 }
 let heads=[];
 const head=(html,x,y,w,cls,fn,on)=>{const h=document.createElement(fn?'button':'div');h.className='hd '+cls;h.innerHTML=html;h.box=[x,y,w];h.style.cssText=`transform:translate(${x}px,${y}px);width:${w}px;opacity:0`;if(fn){h.onclick=fn;h.setAttribute('aria-pressed',!!on)}stage.append(h);heads.push(h);setTimeout(()=>h.style.opacity=1,30)};
-const put=(n,x,y,w)=>{n.x=x;n.y=y;n.el.style.transform=`translate(${x}px,${y}px)`;n.el.style.width=w+'px';n.el.classList.remove('gone');n.el.classList.toggle('flip',x>stage.clientWidth*.5)};
-const sortN=a=>a.sort((a,b)=>a.second-b.second||b.p.y-a.p.y);
+const put=(n,x,y,w)=>{n.x=x;n.y=y;n.el.style.transform=`translate(${x}px,${y}px)`;n.el.style.width=w+'px';n.el.classList.toggle('flip',x>stage.clientWidth*.5)};
+const sortN=a=>a.sort((a,b)=>b.p.y-a.p.y);
 
 // ---------- supernova: una esfera y 48 cuerpos; ángulo = tipología, distancia = tiempo ----------
 const Y0=Math.min(...P.map(p=>p.y)),Y1=Math.max(Y0+1,...P.map(p=>p.y));
@@ -103,8 +104,8 @@ const sunGrain=(r,T)=>{const n=Math.max(20,Math.round(r*2/2));if(Math.abs(T-sunT
 
 const cv=$('#fx-cv'),g=cv.getContext('2d'),field=$('#fx-field'),TK=['A','C','T','I','R'];
 let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,gs=()=>(rnd()+rnd()+rnd()+rnd()-2);
-const rad=y=>.3+.82*(y-Y0)/(Y1-Y0),B=nodes.filter(n=>!n.second).map(n=>{
-  const p=n.p,l=P.filter(q=>q.t[0]===p.t[0]).sort((a,b)=>a.y-b.y),w=Math.min(3,p.t.length+p.s.length-1),k=TK.indexOf(p.t[0]);
+const rad=y=>.3+.82*(y-Y0)/(Y1-Y0),B=nodes.map(n=>{
+  const p=n.p,l=P.filter(q=>q.t===p.t).sort((a,b)=>a.y-b.y),w=Math.min(3,p.t2+p.s.length),k=TK.indexOf(p.t);
   return{n,p,w,k:k<0?p.n%5:k,j:l.indexOf(p),el:n.el,ph:rnd()*TAU,tn:Math.floor((p.y-Y0)/(Y1-Y0)*3.75),v:.75+rnd()*.5,h:gs(),q:gs(),rn:rnd()}});
 const D=Array.from({length:1800},()=>({b:B[rnd()*B.length|0],x:gs()*.17,y:gs()*.1,z:gs()*.17,s:rnd()<.12?1.7:rnd()<.5?1.1:.7,a:.2+rnd()*.5}));
 const F=Array.from({length:200},()=>({x:rnd(),y:rnd(),s:rnd()<.1?1.5:.8,a:.12+rnd()*.35,p:rnd()*TAU}));
@@ -185,14 +186,13 @@ function draw(){
   const W=stage.clientWidth,L=S.lens;let H=0;if(!W||signal.aborted)return;
   heads.forEach(h=>h.remove());heads=[];
   stage.className=L==='all'?'pts big':L==='cross'?'pts':'';
-  nodes.forEach(n=>{if(n.second)n.el.classList.add('gone')});
   if(L==='type'||L==='sector'){
-    const key=L==='type'?'t':'s',names=L==='type'?Object.fromEntries(Object.entries(TY).map(([k,v])=>[k,v.n])):SE;
-    const G=Object.keys(names).map(k=>({k,l:sortN(nodes.filter(n=>n.p[key][n.second]===k))})).filter(g=>g.l.length).sort((a,b)=>b.l.length-a.l.length);
+    const key=L==='type'?'t':'s',of=p=>key==='t'?p.t:p.s[0],names=L==='type'?Object.fromEntries(Object.entries(TY).map(([k,v])=>[k,v.n])):SE;
+    const G=Object.keys(names).map(k=>({k,l:sortN(nodes.filter(n=>of(n.p)===k))})).filter(g=>g.l.length).sort((a,b)=>b.l.length-a.l.length);
     const nc=W<700?2:W<1000?3:key==='t'?5:4,gap=W<700?12:24,cw=(W-gap*(nc-1))/nc,col=Array(nc).fill(0);
     for(const g of G){
-      const c=col.indexOf(Math.min(...col)),x=c*(cw+gap),y=col[c],sh=g.l.filter(n=>n.second).length;
-      head(`${names[g.k]}<small>${U.count(g.l.length)}${sh?U.shared(g.l.length-sh,sh):''}</small>`,x,y,cw,'',()=>key==='t'?openType(g.k):pick({[key]:S[key]===g.k?null:g.k}),S[key]===g.k);
+      const c=col.indexOf(Math.min(...col)),x=c*(cw+gap),y=col[c];
+      head(`${names[g.k]}<small>${U.count(g.l.length)}</small>`,x,y,cw,'',()=>key==='t'?openType(g.k):pick({[key]:S[key]===g.k?null:g.k}),S[key]===g.k);
       const hh=Math.max(heads.at(-1).offsetHeight,76)+6;
       g.l.forEach((n,i)=>put(n,x,y+hh+i*28,cw));
       col[c]=y+hh+g.l.length*28+32;
@@ -202,10 +202,10 @@ function draw(){
     const ts=GK,m=W<900,lw=m?0:190,cw=(W-lw)/ts.length,step=m?20:28;let y=0;
     ts.forEach((t,i)=>head(m?TY[t].k:TY[t].n,lw+i*cw,0,cw-(m?4:16),'mini',()=>openType(t),S.t===t));
     y=Math.max(...heads.map(h=>h.offsetHeight))+20;
-    for(const s in SE){
+    for(const s in SE){if(!P.some(p=>p.s[0]===s))continue;
       head(SE[s],0,y,W,'mini rw',()=>pick({s:S.s===s?null:s}),S.s===s);
       const y0=y+(m?30:8),per=Math.max(1,Math.floor((cw-8)/step));let mx=1;
-      ts.forEach((t,i)=>{const c=sortN(nodes.filter(n=>n.p.s[0]===s&&n.p.t[n.second]===t));c.forEach((n,j)=>put(n,lw+i*cw+(j%per)*step-(m?6:0),y0+(j/per|0)*step,28));mx=Math.max(mx,Math.ceil(c.length/per))});
+      ts.forEach((t,i)=>{const c=sortN(nodes.filter(n=>n.p.s[0]===s&&n.p.t===t));c.forEach((n,j)=>put(n,lw+i*cw+(j%per)*step-(m?6:0),y0+(j/per|0)*step,28));mx=Math.max(mx,Math.ceil(c.length/per))});
       y=y0+mx*step+16;
     }
     H=y;
@@ -230,7 +230,7 @@ function pick(o){Object.assign(S,o);draw();list()}
 // panel de una tipología: qué es, qué preguntas resuelve y sus proyectos
 let keep=false;
 function openType(t){
-  const T=TY[t],l=P.filter(p=>p.t.includes(t)).sort((a,b)=>b.y-a.y);
+  const T=TY[t],l=P.filter(p=>p.t===t).sort((a,b)=>b.y-a.y);
   keep=false;S.s=null;pick({t});sky.free();dlg.classList.add('ty');
   dlg.innerHTML=`<div><button class="x">${U.close}</button><div><h2>${esc(T.n)}</h2><p>${esc(T.d)}</p></div>
   ${T.q.length?`<div class="chg"><h3>${U.questions}</h3>${T.q.map(q=>`<p>${esc(q)}</p>`).join('')}</div>`:''}
@@ -240,12 +240,12 @@ function openType(t){
 }
 dlg.addEventListener('close',()=>{dlg.classList.remove('ty');if(!keep&&S.t)pick({t:null});keep=false});
 function open(p){sky.free();if(!dlg.open)keep=true;
-  const near=P.filter(q=>q!==p&&q.t[0]===p.t[0]&&!q.s.some(s=>p.s.includes(s))).slice(0,3);
+  const near=P.filter(q=>q!==p&&q.t===p.t&&!q.s.some(s=>p.s.includes(s))).slice(0,3);
   dlg.innerHTML=`<div><button class="x">${U.close}</button><div><h2>${esc(p.full)}</h2><p style="font-size:16px">${esc([p.c,p.y,p.s.map(s=>SE[s]).join(U.and)].filter(Boolean).join(', '))}</p></div>
   ${!p.a&&p.d?`<p>${esc(p.d)}</p>`:''}
   ${p.b?`<div><h3>${U.challenge}</h3><p>${esc(p.b)}</p></div>`:''}
   ${p.a?`<div class="chg"><h3>${U.enables}</h3><p>${esc(p.a)}</p>${p.x?`<p style="font:400 16px/1.45 var(--font-body);margin-top:16px;color:#FDEE3D">${esc(p.x)}</p>`:''}</div>`:''}
-  <div><h3>${U.transf}</h3><div class="rel" style="margin-top:8px">${p.t.map(t=>`<button data-t="${t}">${TY[t].n}</button>`).join('')}</div></div>
+  <div><h3>${U.transf}</h3><div class="rel" style="margin-top:8px">${`<button data-t="${p.t}">${esc(TY[p.t].n)}</button>`}</div></div>
   ${near.length?`<div><h3>${U.same}</h3><div class="rel" style="margin-top:8px">${near.map(q=>`<button data-p="${q.n}">${esc(q.name)}</button>`).join('')}</div></div>`:''}
   <a class="hn-btn" style="align-self:flex-start" href="#/work/${encodeURIComponent(p.slug)}">${U.read}</a></div>`;
   if(!dlg.open)dlg.showModal();dlg.scrollTop=0;

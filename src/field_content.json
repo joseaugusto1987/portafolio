@@ -129,7 +129,8 @@
     "challenge": "Vender por valor, y no solo por precio, con un conocimiento repartido entre ingenieros y vendedores.",
     "enables": "Llegar a cada obra con mejores preguntas y una propuesta de valor construida para ese cliente.",
     "fact": ""
-   }
+   },
+   "secondary": "Transform Value"
   },
   "opex-rates-design-sprint": {
    "en": {
@@ -157,7 +158,8 @@
     "challenge": "El mercado reconoce a la empresa por ejecutar, pero no ve su conocimiento estratégico.",
     "enables": "Decidir con un lenguaje común qué fortalecer ahora, qué expandir después y qué explorar.",
     "fact": ""
-   }
+   },
+   "secondary": "Transform Value"
   },
   "transforming-vti-into-a-strategic-enabler": {
    "en": {
@@ -171,7 +173,8 @@
     "challenge": "El área de tecnología e innovación y el negocio están desconectados y desconfían entre sí.",
     "enables": "Que tecnología y negocio trabajen desde un mismo propósito, en cuatro territorios de oportunidad.",
     "fact": ""
-   }
+   },
+   "secondary": "Activate Capabilities"
   },
   "redefining-core-capabilities": {
    "en": {
@@ -185,7 +188,8 @@
     "challenge": "Silos y resistencia al cambio frenan la innovación.",
     "enables": "Orquestar la innovación desde un propósito común y ocho capacidades críticas.",
     "fact": ""
-   }
+   },
+   "secondary": "Activate Capabilities"
   },
   "strategic-cx-transformation-for-itau-colombia": {
    "en": {
@@ -213,7 +217,8 @@
     "challenge": "La organización mira el futuro de forma reactiva y fragmentada.",
     "enables": "Conectar las señales del futuro con las decisiones de tecnología de hoy.",
     "fact": ""
-   }
+   },
+   "secondary": "Activate Capabilities"
   },
   "transforming-ccbs-digital-ecosystem": {
    "en": {
@@ -227,7 +232,8 @@
     "challenge": "Más de 15 propiedades digitales, cada una por su lado, fragmentan la experiencia.",
     "enables": "Que muchas propiedades digitales funcionen como una sola, con responsables claros.",
     "fact": ""
-   }
+   },
+   "secondary": "Activate Capabilities"
   },
   "meraki": {
    "en": {
@@ -283,7 +289,8 @@
     "challenge": "No hay una forma común de entender los grandes retos a 2040.",
     "enables": "Que áreas y filiales lean los grandes retos a 2040 de la misma manera.",
     "fact": ""
-   }
+   },
+   "secondary": "Activate Capabilities"
   },
   "empowering-price-analysis-at-ecopetrol": {
    "en": {
@@ -339,7 +346,8 @@
     "challenge": "La organización se diversificó tan rápido que sus prioridades se dispersaron.",
     "enables": "Que un museo y aliado de innovación se mueva con una sola estrategia.",
     "fact": "La primera estrategia corporativa formal de Parque Explora, aprobada por su equipo directivo."
-   }
+   },
+   "secondary": "Activate Capabilities"
   },
   "enhancing-the-customer-experience-at-coppel-stores": {
    "en": {
@@ -367,7 +375,8 @@
     "challenge": "Un canal directo que vende más, pero con una propuesta fragmentada y poco diferenciada.",
     "enables": "Que dos compañías evolucionen un mismo canal con una visión compartida.",
     "fact": "Las dos compañías la adoptaron como base para la siguiente etapa del canal."
-   }
+   },
+   "secondary": "Imagine Possibilities"
   },
   "the-future-of-mexico-city": {
    "en": {
@@ -381,7 +390,8 @@
     "challenge": "Una ciudad enfrenta la crisis climática y la desigualdad al mismo tiempo.",
     "enables": "Imaginar una ciudad que cuida a sus comunidades frente al clima en 2050.",
     "fact": "Ejercicio académico en CENTRO."
-   }
+   },
+   "secondary": "Build Worlds"
   },
   "creating-the-future-of-the-barranquilla-botanical-and-zoological-foundat": {
    "en": {
@@ -451,7 +461,8 @@
     "challenge": "Un planetario deja de conectar con públicos cada vez más diversos.",
     "enables": "Mirar el universo para preguntarnos por nuestro lugar en él.",
     "fact": "Más de 200 visitantes y no visitantes participaron en la investigación."
-   }
+   },
+   "secondary": "Reveal the Invisible"
   },
   "master-planning-for-a-historical-site-in-puerto-colombia": {
    "en": {
@@ -563,7 +574,8 @@
     "challenge": "La crisis golpea los ingresos y obliga a repensar el papel de la organización.",
     "enables": "Que una organización encuentre su papel en medio de una crisis.",
     "fact": "Cinco prioridades con metas concretas."
-   }
+   },
+   "secondary": "Activate Capabilities"
   },
   "museum-reopening-model-during-covid-19": {
    "en": {
@@ -605,7 +617,8 @@
     "challenge": "Dos instituciones vecinas pierden vigencia y trabajan fragmentadas.",
     "enables": "Recorrer como uno solo lo que antes eran dos instituciones.",
     "fact": "Diseñado por completo y en buena parte construido."
-   }
+   },
+   "secondary": "Activate Capabilities"
   },
   "designing-a-canal-for-everyone": {
    "en": {
@@ -619,7 +632,8 @@
     "challenge": "Comunidades alejadas del Canal no lo sienten propio.",
     "enables": "Que cada panameño sienta el Canal como propio.",
     "fact": "Propuesta ganadora del concurso nacional."
-   }
+   },
+   "secondary": "Reveal the Invisible"
   },
   "from-insight-to-impact": {
    "en": {
@@ -717,7 +731,8 @@
     "challenge": "Los centros de ciencia del país necesitan una guía común para crearse y fortalecerse.",
     "enables": "Que el país cree centros de ciencia con una guía común.",
     "fact": "Adoptada como marco nacional."
-   }
+   },
+   "secondary": "Build Worlds"
   },
   "mova": {
    "en": {
@@ -731,7 +746,8 @@
     "challenge": "Los maestros de una ciudad necesitan un lugar para crecer en su oficio.",
     "enables": "Que los maestros de una ciudad tengan dónde ser, saber y crear.",
     "fact": ""
-   }
+   },
+   "secondary": "Activate Capabilities"
   },
   "mind-science-truck": {
    "en": {
