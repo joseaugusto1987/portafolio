@@ -30,7 +30,7 @@ const q = (s, r = document) => r.querySelector(s);
 const qa = (s, r = document) => [...r.querySelectorAll(s)];
 const ea = s => String(s ?? "").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
 const et = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-const API_REQUIRED = "2026-12-27.1";   // Code.gs VERSION this site expects
+const API_REQUIRED = "2026-12-27.2";   // Code.gs VERSION this site expects
 const ADM = {apiWarn:"", lang:"en", open:false, tab:"cases", editing:null, data:null, dirty:false, token:SS.get("hn_tok") || null, busy:false};
 
 /* ---------------------------------------------------------------- API */
