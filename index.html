@@ -1021,24 +1021,15 @@ function home(){
   <section class="s-matter mean-band"><div class="wrap"><p><span class="mean-dim">My intention isn't to produce change.</span> <span class="hl">It's to alter trajectories.</span></p></div></section>
   <div class="wrap">
     ${sec(3, "Latest writing", `<h2>From the Substack.</h2><div class="posts" id="home-posts"></div><div class="btns">${btn("#/thinking", "All writing")}</div>`)}
-    ${sec(4, "Practice", `<h2>Turning strategic ambiguity into operating models.</h2><p class="t-lead lead-max">${esc(PG.home.bio)}</p>
-      <div class="stats"><div><b>${P.length}</b><span class="t-meta">Projects</span></div><div><b>${count("industry")}</b><span class="t-meta">Industries</span></div><div><b>${count("client")}</b><span class="t-meta">Clients</span></div><div><b>${new Date().getFullYear() - Math.min(...P.map(p => p.year || 9999))}</b><span class="t-meta">Years of work</span></div></div>`)}
-  </div>
-  <section class="s-matter"><div class="wrap">
-    ${sec(5, "Principles", `<h2>Six principles. <span class="hl">One practice.</span></h2>
-      <div class="princ">${PG.approach.principles.map((x, i) => `<article><svg data-hn-symbol="${x[2]}" style="color:#F4F4EE"></svg><span class="t-meta">${pad(i + 1)} —</span><h3>${esc(x[0])}</h3></article>`).join("")}</div>
-      <div class="btns">${btn("#/approach", "Read the approach", "accent")}</div>`)}
-  </div></section>
-  <div class="wrap">
     </div>
   <section class="clients-s s-space">
-    <div class="wrap"><span class="t-meta">06 — Clients & partners</span><h2 class="mq-h">Who I've worked with.</h2></div>
+    <div class="wrap"><span class="t-meta">04 — Clients & partners</span><h2 class="mq-h">Who I've worked with.</h2></div>
     <div class="mq" aria-label="Clients and partners">${clientsMarquee()}</div>
   </section>
   <div class="wrap">
     </div>
   <section class="cta s-energy"><div class="wrap">
-    <span class="t-meta">07 — Next</span>
+    <span class="t-meta">05 — Next</span>
     <h2>Let's design what comes next.</h2>
     <div class="btns">${contactBtns("lg")}</div>
   </div><svg class="sym" data-hn-symbol="orbita"></svg></section>`;

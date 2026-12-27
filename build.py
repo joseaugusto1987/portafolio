@@ -202,6 +202,13 @@ MQ = """</div>
   """
 html = html[:_m.start()] + MQ + html[_m.end():]
 
+# the home goes from the writing straight to the clients: Practice and Principles are not on it (the principles stay in Approach)
+_a = html.index('    ${sec(4, "Practice"'); _b = html.index('  <section class="clients-s s-space">', _a)
+html = html[:_a] + "    </div>\n" + html[_b:]
+for o, n in [("06 — Clients & partners", "04 — Clients & partners"), ('<span class="t-meta">07 — Next</span>\n    <h2>Let\'s design', '<span class="t-meta">05 — Next</span>\n    <h2>Let\'s design')]:
+    assert html.count(o) == 1, o
+    html = html.replace(o, n, 1)
+
 # cover photo (duotone) in cards and case band; texture stays as fallback
 CARD_OLD = '<canvas class="ht" data-m="${MOTIF[p.texture] || "dots"}" data-seed="${P.indexOf(p) + 3}"></canvas>'
 CARD_NEW = '${p.cover ? `<img class="duo" referrerpolicy="no-referrer" src="${esc(p.cover)}" alt="" loading="lazy" data-k="card" data-t="${esc(p.texture)}" data-s="${P.indexOf(p) + 3}">` : `' + CARD_OLD + '`}'
