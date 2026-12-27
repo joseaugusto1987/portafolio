@@ -30,7 +30,7 @@ const q = (s, r = document) => r.querySelector(s);
 const qa = (s, r = document) => [...r.querySelectorAll(s)];
 const ea = s => String(s ?? "").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
 const et = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-const API_REQUIRED = "2026-10-19.1";   // Code.gs VERSION this site expects
+const API_REQUIRED = "2026-12-27.1";   // Code.gs VERSION this site expects
 const ADM = {apiWarn:"", lang:"en", open:false, tab:"cases", editing:null, data:null, dirty:false, token:SS.get("hn_tok") || null, busy:false};
 
 /* ---------------------------------------------------------------- API */
@@ -470,7 +470,7 @@ function viewEditor(){
     <div class="bub" id="adm-bub"><button data-t="b"><b>B</b></button><button data-t="i"><i>I</i></button><button data-t="link">Link</button><button data-t="h2">H2</button><button data-t="h3">H3</button><button data-t="quote">Quote</button><button data-t="ul">• List</button></div>
     <div class="plusmenu" id="adm-plusmenu"><button data-t="img">Image</button><button data-t="video">Video</button><button data-t="h2">Section heading</button><button data-t="h3">Subhead</button><button data-t="quote">Quote</button><button data-t="ul">Bullet list</button><button data-t="ol">Numbered list</button></div>`;
 }
-const NOT_TRANSLATED = /^(config\.(name|role|email|linkedin|substack|clients)|pages\.thinking\.publications)$/;
+const NOT_TRANSLATED = /^config\.(name|role|email|linkedin|substack|clients)$/;
 const F = (label, path, o = {}) => {
   const ES = ADM.lang === "es"; if (ES && NOT_TRANSLATED.test(path)) return "";
   const base = getPath(ADM.data, path), lines = Array.isArray(base);
@@ -502,7 +502,74 @@ function viewSite(){
   <div class="row-h"><span class="t-meta">Experience</span>${ADM.lang === "es" ? "" : '<button class="hn-btn sm" data-act="ladd" data-list="experience">Add block</button>'}</div>${listEditor("experience", "pages.about.experience", D.pages.about.experience)}
   ${F("Education (one per line)", "pages.about.education")}${F("Certifications (one per line)", "pages.about.certifications")}${F("Disciplines & frameworks (one per line)", "pages.about.disciplines")}${F("Teaching", "pages.about.teaching", {area:true, rows:3})}
   <h2 class="sh">Thinking</h2>${F("Lead", "pages.thinking.lead", {area:true, rows:3})}${F("Substack blurb", "pages.thinking.substack", {area:true, rows:4})}${F("Medium / IxDF blurb", "pages.thinking.medium", {area:true, rows:2})}
-  ${F("Publications (one per line, HTML allowed)", "pages.thinking.publications", {rows:8})}`;
+  ${F("Publications (one per line, HTML allowed — titles of papers usually stay in their original language)", "pages.thinking.publications", {rows:8})}`;
+}
+/* ---------------------------------------------------------------- translations (UI texts, tags, client names, fixed component texts) */
+const EN_WORDS = /\b(of|the|and|ministry|museum|bank|authority|chamber|foundation|university|center|centre|city|school|council|institute|commerce)\b/i;
+function textNodes(root, skip){
+  const out = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
+  while ((n = w.nextNode())){ if (skip && n.parentElement && n.parentElement.closest(skip)) continue; const t = n.nodeValue.replace(/\s+/g, " ").trim(); if (t) out.push(t); }
+  return out;
+}
+function patternOnly(t){ const keep = I18N_DICT; I18N_DICT = {}; let r = false; try { r = trText(t) !== t; } finally { I18N_DICT = keep; } return r; }
+async function scanUntranslated(){
+  const D = ADM.data, dict = D.i18n.es, prevLang = LANG;
+  if (prevLang !== "en") setLang("en");                  // render everything in English to collect the source texts
+  setData(D);
+  // 1. texts that are CONTENT (translated in Cases / Site texts, not here)
+  const content = new Set(), frag = document.createElement("div");
+  (function walk(o, key){
+    if (key === "es" || key === "i18n") return;
+    if (typeof o === "string"){ content.add(o.replace(/\s+/g, " ").trim()); frag.innerHTML = o; textNodes(frag).forEach(t => content.add(t)); }
+    else if (Array.isArray(o)) o.forEach(x => walk(x));
+    else if (o && typeof o === "object") Object.keys(o).forEach(k => walk(o[k], k));
+  })({config: D.config, pages: D.pages, projects: D.projects.map(p => ({title: p.title, sub: p.sub, excerpt: p.excerpt, html: p.html}))});
+  // 2. every text the site can show: all pages rendered + header/footer + component texts
+  const box = document.createElement("div"), keepTitle = document.title;
+  box.innerHTML = [home(), work(), approach(), about(), thinking(), notFound()].concat(P.map(p => project(p.slug))).join("");
+  document.title = keepTitle;
+  const found = textNodes(box, ".prose,[data-phrase],#posts,#home-posts,.mq,.tex,.num")
+    .concat(textNodes(document.querySelector(".hdr"), ".lang"), textNodes(document.querySelector(".ftr")))
+    .concat(window.HN_UI_STRINGS || []);
+  // tags are always translatable; client names only when they look English
+  D.projects.forEach(p => { ["industry", "type", "role", "country"].forEach(k => (p[k] || []).forEach(v => found.push(v))); (p.client || []).forEach(c => { if (EN_WORDS.test(c)) found.push(c); }); });
+  if (prevLang !== "en") setLang(prevLang); else setData(D);
+  let added = 0;
+  const blob = [...content].join("\n");
+  const clients = new Set(D.projects.flatMap(p => p.client || [])), countries = new Set(D.projects.flatMap(p => p.country || []));
+  const tags = new Set(D.projects.flatMap(p => [].concat(p.industry || [], p.type || [], p.role || [], p.client || [], p.country || [])));
+  const consider = t => {
+    t = String(t).replace(/\s+/g, " ").trim();
+    if (t.length < 2 || !/[A-Za-z]/.test(t) || /^[\d\s.,:;/+—–\-·|()#%]+$/.test(t)) return;
+    if (t in dict) return;                                             // already has an entry
+    const num = t.match(/^\d+ — (.+)$/); if (num) return consider(num[1]); // "04 — Practice" → "Practice"
+    if (patternOnly(t) || /^Signal — \d/.test(t)) return;               // counters handled automatically
+    if (t.includes(" · ")) { t.split(" · ").forEach(consider); return; }
+    if (t.includes(", ") && t.split(", ").every(x => tags.has(x))) { t.split(", ").forEach(consider); return; }
+    if (content.has(t) || (t.length >= 12 && blob.includes(t))) return;  // content: translated in Cases / Site texts
+    if (countries.has(t) || (clients.has(t) && !EN_WORDS.test(t))) return;
+    if (/[áéíóúñ¿¡]/i.test(t) || /^https?:|@|\.(com|org|co)\b/.test(t)) return;
+    dict[t] = ""; added++;
+  };
+  found.forEach(consider);
+  ADM.i18nMissing = true; render();
+  if (added){ markDirty(); toast(`Found ${added} texts without Spanish. Translate them below and press “Save to Sheets”.`); }
+  else toast("Every interface text already has an entry");
+}
+const i18nRowsHTML = () => {
+  const dict = ADM.data.i18n.es, qy = (ADM.i18nFilter || "").toLowerCase();
+  const keys = Object.keys(dict).filter(k => (!ADM.i18nMissing || !dict[k]) && (!qy || k.toLowerCase().includes(qy) || String(dict[k] || "").toLowerCase().includes(qy)));
+  keys.sort((x, y) => (dict[x] ? 1 : 0) - (dict[y] ? 1 : 0));   // missing first
+  return keys.length ? keys.map(k => `<div class="i18n-r${dict[k] ? "" : " miss"}"><div class="i18n-en">${et(k)}</div><textarea rows="${Math.min(6, Math.ceil(k.length / 60))}" data-i18n-k="${ea(k)}" placeholder="Spanish…">${et(dict[k] || "")}</textarea><button type="button" class="ib" data-act="i18n-del" data-k="${ea(k)}" title="Delete">×</button></div>`).join("")
+    : `<p class="muted">${ADM.i18nMissing ? "Nothing missing. Every interface text has its Spanish version." : "No matches."}</p>`;
+};
+function viewI18n(){
+  const dict = ADM.data.i18n.es, keys = Object.keys(dict), missing = keys.filter(k => !dict[k]).length;
+  return `<div class="row-h"><div><h1>Translations</h1><p class="muted" style="margin:0">${keys.length} interface texts · <b id="i18n-miss">${missing}</b> without Spanish.<br>Menus, buttons, headings, tags, client names and the fixed texts of the components. Case and page content is translated in <b>Cases</b> and <b>Site texts</b> with the ES switch.</p></div>
+    <div class="btns" style="margin:0"><button class="hn-btn sm accent" data-act="i18n-scan">Scan site for untranslated text</button><button class="hn-btn sm outline" data-act="i18n-add">Add text</button></div></div>
+    <div class="i18n-bar"><input data-i18n-q placeholder="Search English or Spanish…" value="${ea(ADM.i18nFilter || "")}"><label class="chk"><input type="checkbox" data-i18n-missing ${ADM.i18nMissing ? "checked" : ""}> Only missing</label></div>
+    <div class="i18n-h"><span>English (as it appears on the site)</span><span>Español</span></div>
+    <div class="i18n-t" id="i18n-t">${i18nRowsHTML()}</div>`;
 }
 function render(){
   const root = q("#adm-body"); if (!root) return;
@@ -510,6 +577,7 @@ function render(){
   qa(".adm-lang button").forEach(b => b.classList.toggle("on", b.dataset.alang === ADM.lang));
   qa(".adm-tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === ADM.tab && ADM.editing == null));
   if (ADM.tab === "site"){ root.innerHTML = viewSite(); }
+  else if (ADM.tab === "i18n"){ root.innerHTML = viewI18n(); }
   else if (ADM.editing != null){
     root.innerHTML = viewEditor();
     ED.el = q("#adm-ed"); ED.project = ADM.data.projects[ADM.editing]; ED.range = null;
@@ -527,7 +595,7 @@ function buildShell(){
   <div class="adm" id="adm" role="dialog" aria-label="Admin">
     <div class="adm-bar s-matter">
       <span class="brand-a">Hipernova <span class="hl">/ Admin</span></span>
-      <div class="adm-tabs"><button data-tab="cases">Cases</button><button data-tab="site">Site texts</button></div>
+      <div class="adm-tabs"><button data-tab="cases">Cases</button><button data-tab="site">Site texts</button><button data-tab="i18n">Translations</button></div>
       <div class="lang adm-lang" role="group" aria-label="Editing language" title="Language you are editing"><button data-alang="en">EN</button><button data-alang="es">ES</button></div>
       <span class="adm-sp"></span>
       <span class="adm-status" id="adm-status">All changes saved</span>
@@ -623,6 +691,14 @@ async function onClick(e){
   switch(act){
     case "save": return persist();
     case "import-seed": return importSeed();
+    case "i18n-scan": return scanUntranslated();
+    case "i18n-add": {
+      const v = await ask({title:"Add text", note:"Write the English exactly as it appears on the site.", ok:"Add", fields:[{name:"en", label:"English"}, {name:"es", label:"Español"}],
+        onSubmit: x => { if (!x.en.trim()) throw new Error("Write the English text"); return x; }});
+      if (v){ ADM.data.i18n.es[v.en.trim()] = v.es.trim(); markDirty(); render(); }
+      return;
+    }
+    case "i18n-del": if (confirm(`Delete “${t.dataset.k}” from the translations?`)){ delete ADM.data.i18n.es[t.dataset.k]; markDirty(); q("#i18n-t").innerHTML = i18nRowsHTML(); } return;
     case "logout": return logout();
     case "preview": { commitBody(); const p = ADM.editing != null ? P[ADM.editing] : null; ADM.open = false; document.body.style.overflow = ""; q("#adm").classList.remove("open"); syncSite(); location.hash = p ? "#/work/" + p.slug : "#/"; route(); return; }
     case "view": { ADM.open = false; document.body.style.overflow = ""; q("#adm").classList.remove("open"); syncSite(); location.hash = "#/work/" + P[i].slug; route(); return; }
@@ -646,6 +722,13 @@ async function onClick(e){
 }
 function onInput(e){
   const el = e.target;
+  if (el.dataset.i18nK !== undefined){
+    ADM.data.i18n.es[el.dataset.i18nK] = el.value; el.closest(".i18n-r").classList.toggle("miss", !el.value.trim());
+    const m = q("#i18n-miss"); if (m) m.textContent = Object.values(ADM.data.i18n.es).filter(v => !v).length;
+    return markDirty();
+  }
+  if (el.dataset.i18nQ !== undefined){ ADM.i18nFilter = el.value; q("#i18n-t").innerHTML = i18nRowsHTML(); return; }
+  if (el.dataset.i18nMissing !== undefined){ ADM.i18nMissing = el.checked; q("#i18n-t").innerHTML = i18nRowsHTML(); return; }
   if (el.dataset.bind){
     let v = el.value; if (el.dataset.kind === "lines") v = v.split("\n").map(s => s.trim()).filter(Boolean);
     setPath(ADM.data, el.dataset.bind, v); return markDirty();

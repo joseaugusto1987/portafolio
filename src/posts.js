@@ -5,6 +5,7 @@
 "use strict";
 const DEFAULT_SUBSTACK = "https://hipernova.substack.com";
 const KEY = "hn_posts";
+window.HN_UI_STRINGS = (window.HN_UI_STRINGS || []).concat(["Read on Substack ↗", "Loading articles…", "Couldn't load the articles right now.", "Read them on Substack ↗"]);
 const TEX = ["halftone", "topo", "flow", "moire", "dither", "grain", "particles"];
 const fmt = d => { const x = new Date(d); return isNaN(x) ? "" : x.toLocaleDateString(window.HN_I18N && HN_I18N.lang === "es" ? "es-CO" : "en-US", {month: "short", day: "numeric", year: "numeric"}); };
 const clip = (s, n) => { s = String(s || "").replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n).replace(/\s+\S*$/, "") + "…" : s; };

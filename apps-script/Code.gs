@@ -13,7 +13,7 @@
  */
 
 var TOKEN_TTL = 6 * 60 * 60; // seconds
-var VERSION = '2026-10-20.1'; // bump when you change this file; the admin warns if the deployed version is older
+var VERSION = '2026-12-27.1'; // bump when you change this file; the admin warns if the deployed version is older
 
 var SCHEMA = {
   Projects:   ['order','status','slug','title','sub','year','client','industry','type','role','country','highlight','link','texture','cover','excerpt','body_html','title_es','sub_es','excerpt_es','body_html_es'],
@@ -136,7 +136,7 @@ function readAll_(includeDrafts) {
   rows_('Pages').forEach(function (r) { pg[String(r.key)] = str_(r.value); pe[String(r.key)] = str_(r.value_es); });
   rows_('Config').forEach(function (r) { cf[String(r.key)] = str_(r.value); ce[String(r.key)] = str_(r.value_es); });
   var princ = byOrder_(rows_('Principles')), exper = byOrder_(rows_('Experience')), dict = {};
-  rows_('Translations').forEach(function (r) { if (r.en && r.es) dict[String(r.en)] = String(r.es); });
+  rows_('Translations').forEach(function (r) { if (r.en) dict[String(r.en)] = str_(r.es); });   // empty Spanish = still to translate (kept as a to-do row)
   var es = {
     config: {disciplines: list_(ce.disciplines, '|')},
     pages: {
@@ -148,7 +148,7 @@ function readAll_(includeDrafts) {
         education: list_(pe['about.education'], '\n'), certifications: list_(pe['about.certifications'], '\n'),
         disciplines: list_(pe['about.disciplines'], '\n'), teaching: pe['about.teaching'] || ''
       },
-      thinking: {lead: pe['thinking.lead'] || '', substack: pe['thinking.substack'] || '', medium: pe['thinking.medium'] || ''}
+      thinking: {lead: pe['thinking.lead'] || '', substack: pe['thinking.substack'] || '', medium: pe['thinking.medium'] || '', publications: list_(pe['thinking.publications'], '\n')}
     }
   };
 
@@ -268,7 +268,7 @@ function saveAll_(d) {
     ['about.education', j(B.education), j(EB.education)], ['about.certifications', j(B.certifications), j(EB.certifications)],
     ['about.disciplines', j(B.disciplines), j(EB.disciplines)], ['about.teaching', B.teaching, EB.teaching || ''],
     ['thinking.lead', T.lead, ET.lead || ''], ['thinking.substack', T.substack, ET.substack || ''],
-    ['thinking.medium', T.medium, ET.medium || ''], ['thinking.publications', j(T.publications), '']
+    ['thinking.medium', T.medium, ET.medium || ''], ['thinking.publications', j(T.publications), j(ET.publications)]
   ]);
   overwrite_('Config', [
     ['name', C.name, ''], ['role', C.role, ''], ['clients', (C.clients || []).join(' | '), ''], ['disciplines', (C.disciplines || []).join(' | '), (EC.disciplines || []).join(' | ')],

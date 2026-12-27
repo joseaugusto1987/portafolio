@@ -74,7 +74,10 @@ function setData(d){
 /* No content lives in this file. First paint uses the last copy cached in the browser; the Sheet refreshes it. */
 window.HN_READY = false;
 function initialData(){
-  try { const s = localStorage.getItem(HN_CONFIG.API_URL ? "hn_cache" : "hn_demo_data"); if (s) { const d = JSON.parse(s); d.projects.forEach(p => p.status = p.status || "published"); return d; } } catch(e){}
+  try {
+    const s = localStorage.getItem(HN_CONFIG.API_URL ? "hn_cache" : "hn_demo_data");
+    if (s) { const d = JSON.parse(s, (k, v) => v === "undefined" ? "" : v); d.projects.forEach(p => p.status = p.status || "published"); return d; }   // old copies may hold the text "undefined"
+  } catch(e){}
   return null;
 }
 const _d0 = initialData(); if (_d0) { setData(_d0); window.HN_READY = true; }

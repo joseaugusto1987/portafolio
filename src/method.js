@@ -9,6 +9,7 @@ const STEPS = [
   ["RECONFIGURE", "Explore new relationships between the elements of the system.",         "50%", "92%", "SYSTEM"],
   ["ACTIVATE",    "Turn possibilities into experiments, decisions and actions.",           "8%",  "50%", "EXPERIMENT"]
 ];
+window.HN_UI_STRINGS = (window.HN_UI_STRINGS || []).concat(STEPS.flatMap(s => [s[0], s[1], s[4]]), ["CYCLE"]);
 let stopAll = null;
 
 function initMethod(){

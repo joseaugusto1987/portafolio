@@ -13,6 +13,7 @@ const TEXTS = [
   "Something emerges that couldn't have been planned in advance. A new order born from everything that moved."
 ];
 const IDLE = "Scroll to move through the behavior of a hypernova.";
+window.HN_UI_STRINGS = (window.HN_UI_STRINGS || []).concat(WORDS, WORDS.map(w => w + "."), TEXTS, [IDLE]);
 let stopAll = null;
 
 function initMeaning(){

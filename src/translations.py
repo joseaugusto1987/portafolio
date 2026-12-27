@@ -63,6 +63,8 @@ DICT = {
     "Ministry of Culture": "Ministerio de Cultura", "Ministry of Education": "Ministerio de Educación",
     "Gold Museum of Bogotá": "Museo del Oro de Bogotá", "The Bogotá Chamber of Commerce (CCB)": "Cámara de Comercio de Bogotá (CCB)",
     "Panama Canal Authority": "Autoridad del Canal de Panamá",
+    "Signal": "Señal", "SIGNAL": "SEÑAL", "FIELD": "CAMPO", "SYSTEM": "SISTEMA", "EXPERIMENT": "EXPERIMENTO",
+    "Hipernova.": "Hipernova.", "Interaction Design Foundation.": "Interaction Design Foundation.",
     # industries
     "CPG": "Bienes de consumo", "Culture & Museums": "Cultura y museos", "Education": "Educación", "Energy": "Energía",
     "Financial Services": "Servicios financieros", "Government / Public": "Gobierno / Público", "Goverment / Public": "Gobierno / Público", "Retail": "Retail",
