@@ -65,6 +65,9 @@ DICT = {
     "Panama Canal Authority": "Autoridad del Canal de Panamá",
     "Signal": "Señal", "SIGNAL": "SEÑAL", "FIELD": "CAMPO", "SYSTEM": "SISTEMA", "EXPERIMENT": "EXPERIMENTO",
     "Hipernova.": "Hipernova.", "Interaction Design Foundation.": "Interaction Design Foundation.",
+    # narrative categories (type)
+    "Activate Capabilities": "Activar capacidades", "Build Worlds": "Construir mundos", "Imagine Possibilities": "Imaginar posibilidades",
+    "Regenerate the Future": "Regenerar el futuro", "Reveal the Invisible": "Revelar lo invisible", "Transform Value": "Transformar valor",
     # industries
     "CPG": "Bienes de consumo", "Culture & Museums": "Cultura y museos", "Education": "Educación", "Energy": "Energía",
     "Financial Services": "Servicios financieros", "Government / Public": "Gobierno / Público", "Goverment / Public": "Gobierno / Público", "Retail": "Retail",
