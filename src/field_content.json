@@ -178,14 +178,14 @@
   "radar-zerio": {
    "en": {
     "name": "ZERIO Radar",
-    "challenge": "Someone who has never plugged in a car has to choose among hundreds of models that are not measured the same way.",
-    "enables": "Anyone comparing the models and knowing why one suits them better than another.",
+    "challenge": "Explaining more than 200 electric and hybrid cars to someone who has never had one.",
+    "enables": "People filtering, comparing and finding the car that suits them best.",
     "fact": ""
    },
    "es": {
     "name": "Radar ZERIO",
-    "challenge": "Quien nunca ha enchufado un carro debe elegir entre cientos de modelos que no se miden igual.",
-    "enables": "Que cualquier persona compare los modelos y sepa por qué uno le conviene más que otro.",
+    "challenge": "Explicar más de 200 carros eléctricos e híbridos a alguien que nunca ha tenido uno.",
+    "enables": "Que cada persona filtre, compare y encuentre el carro que más le conviene.",
     "fact": ""
    }
   },
