@@ -1151,6 +1151,8 @@ function approach(){
 
 function about(){
   const A = PG.about;
+  const lines = l => l.length === 1 ? l[0].split(/;\s+/) : l;
+  const [first, ...more] = String(A.quote || "").split(/(?<=[.!?])\s+/), cut = first.match(/^(.*?)(\s+—\s+|:\s+)(.+)$/);
   return `
   <section class="phead s-space"><div class="wrap">
     <span class="t-meta">03 — About</span>
@@ -1159,14 +1161,14 @@ function about(){
   </div></section>
   <section class="quote-band s-matter"><div class="wrap">
     <span class="t-meta hl">01 — Belief</span>
-    <p>${esc(A.quote.split(" — ")[0])} — <span class="hl">${esc(A.quote.split(" — ")[1].split(".")[0])}.</span></p>
-    <p class="rest">${esc(A.quote.split(". ").slice(1).join(". "))}</p>
+    <p>${cut ? `${esc(cut[1] + cut[2])}<span class="hl">${esc(cut[3])}</span>` : esc(first)}</p>
+    <p class="rest">${esc(more.join(" "))}</p>
   </div></section>
   <div class="wrap">
     ${sec(2, "Experience", `<h2>Relevant experience.</h2><div class="exp">${A.experience.map(([t, b]) => `<div><h3>${esc(t)}</h3><p>${b}</p></div>`).join("")}</div>`)}
-    ${sec(3, "Education", `<h2>Education.</h2><ul class="lines">${A.education.map((e, i) => `<li><b>${pad(i + 1)}</b><span>${esc(e)}</span></li>`).join("")}</ul>`)}
-    ${sec(4, "Certifications", `<h2>Certifications.</h2><ul class="lines">${A.certifications.map((e, i) => `<li><b>${pad(i + 1)}</b><span>${esc(e)}</span></li>`).join("")}</ul>`)}
-    ${sec(5, "Disciplines", `<h2>Disciplines & frameworks.</h2><div class="tagcloud">${A.disciplines.map((d, i) => `<span class="hn-tag ${i === 0 ? "yellow" : ""}"><b>${pad(i + 1)}</b>${esc(d)}</span>`).join("")}</div>`)}
+    ${sec(3, "Education", `<h2>Education.</h2><ul class="lines">${lines(A.education).map((e, i) => `<li><b>${pad(i + 1)}</b><span>${esc(e)}</span></li>`).join("")}</ul>`)}
+    ${sec(4, "Certifications", `<h2>Certifications.</h2><ul class="lines">${lines(A.certifications).map((e, i) => `<li><b>${pad(i + 1)}</b><span>${esc(e)}</span></li>`).join("")}</ul>`)}
+    ${sec(5, "Disciplines", `<h2>Disciplines & frameworks.</h2><div class="tagcloud">${lines(A.disciplines).map((d, i) => `<span class="hn-tag ${i === 0 ? "yellow" : ""}"><b>${pad(i + 1)}</b>${esc(d)}</span>`).join("")}</div>`)}
     ${sec(6, "Teaching", `<h2>Teaching.</h2><p class="t-lead lead-max">${esc(A.teaching)}</p>`)}
   </div>
   <section class="cta s-energy"><div class="wrap"><span class="t-meta">07 — Next</span><h2>Let's talk.</h2><div class="btns">${C.email || C.linkedin ? contactBtns("lg") : btn("#/work", "Explore the work", "lg") + btn("#/thinking", "Read my thinking", "outline")}</div></div><svg class="sym" data-hn-symbol="campo"></svg></section>`;

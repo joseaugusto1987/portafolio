@@ -209,6 +209,20 @@ for o, n in [("06 — Clients & partners", "04 — Clients & partners"), ('<span
     assert html.count(o) == 1, o
     html = html.replace(o, n, 1)
 
+# About: the quote and the lists must survive the way they are written in the Sheet (colon instead of dash, "; " instead of one per line)
+for o, n in [
+    ("  const A = PG.about;\n", """  const A = PG.about;
+  const lines = l => l.length === 1 ? l[0].split(/;\\s+/) : l;
+  const [first, ...more] = String(A.quote || "").split(/(?<=[.!?])\\s+/), cut = first.match(/^(.*?)(\\s+—\\s+|:\\s+)(.+)$/);
+"""),
+    ("""<p>${esc(A.quote.split(" — ")[0])} — <span class="hl">${esc(A.quote.split(" — ")[1].split(".")[0])}.</span></p>
+    <p class="rest">${esc(A.quote.split(". ").slice(1).join(". "))}</p>""", """<p>${cut ? `${esc(cut[1] + cut[2])}<span class="hl">${esc(cut[3])}</span>` : esc(first)}</p>
+    <p class="rest">${esc(more.join(" "))}</p>"""),
+    ("${A.education.map(", "${lines(A.education).map("), ("${A.certifications.map(", "${lines(A.certifications).map("), ("${A.disciplines.map(", "${lines(A.disciplines).map("),
+]:
+    assert html.count(o) == 1, o
+    html = html.replace(o, n, 1)
+
 # cover photo (duotone) in cards and case band; texture stays as fallback
 CARD_OLD = '<canvas class="ht" data-m="${MOTIF[p.texture] || "dots"}" data-seed="${P.indexOf(p) + 3}"></canvas>'
 CARD_NEW = '${p.cover ? `<img class="duo" referrerpolicy="no-referrer" src="${esc(p.cover)}" alt="" loading="lazy" data-k="card" data-t="${esc(p.texture)}" data-s="${P.indexOf(p) + 3}">` : `' + CARD_OLD + '`}'
