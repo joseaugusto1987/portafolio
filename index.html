@@ -624,11 +624,124 @@ html.hn-cursor #adm input,html.hn-cursor #adm textarea,html.hn-cursor #adm [cont
 .method-node.on{background:var(--hn-yellow);color:#222}
 .method-node:hover:not(.on){background:#F4F4EE;color:#222}
 </style>
+<style id="hn-field-css">
+/* HIPERNOVA — Work: the project field (orbits, transformation, sector, both). Scoped to #fx; see src/field.js */
+#fx .s-matter{overflow:clip}#fx [hidden],#fx-list[hidden]{display:none}
+.phead-w{padding:40px 0 36px}.phead-w .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 48px;align-items:end}
+.phead-w .t-meta{grid-column:1/-1}.phead.phead-w h1,html[lang="es"] .phead.phead-w h1{font-size:clamp(52px,6.8vw,104px);max-width:none;margin:8px 0 0}
+.phead-w .t-lead{max-width:none;font-size:17px;padding-right:min(24vw - 24px,max(24px,596px - 26vw))}.phead-w .corner{width:24%}
+@media (max-width:900px){.phead-w .wrap{grid-template-columns:minmax(0,1fr)}.phead-w .t-lead{padding-right:0;font-size:16px}}
+#fx>.s-space{scroll-margin-top:74px}
+#fx-hint{position:absolute;left:max(var(--margin-page),calc(50% - 572px));bottom:24px;margin:0;max-width:52ch;font-size:14px;line-height:1.45;opacity:.75}
+@media (max-width:900px){#fx-hint{position:static;padding:32px 16px 0}.phead-w .corner{display:none}}
+html.hn-cursor #fx dialog,html.hn-cursor #fx dialog *{cursor:auto!important}html.hn-cursor #fx dialog :is(a,button){cursor:pointer!important}
+:where(#fx) button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:where(#fx) :focus-visible{outline:2px solid var(--hn-yellow);outline-offset:2px}
+:where(#fx) .s-space :focus-visible,:where(#fx) .s-energy :focus-visible,:where(#fx) .s-space:focus-visible{outline-color:#222}
+:where(#fx) .ctl{position:sticky;top:74px;z-index:20;background:#222;border-block:1px solid rgba(244,244,238,.25)}
+:where(#fx) .ctl .wrap{display:flex;flex-wrap:wrap;gap:0 32px;align-items:center}
+:where(#fx) .set{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:0;border:0;padding:0}
+:where(#fx) .set>span{font-size:14px;opacity:.7;margin-right:8px}
+:where(#fx) .set button{min-height:48px;padding:0 14px;font-weight:500;font-size:15px;display:flex;align-items:center;gap:8px}
+:where(#fx) #fx-lens button{border-bottom:3px solid transparent;border-top:3px solid transparent;font-weight:600}
+:where(#fx) #fx-lens button[aria-pressed=true]{background:var(--hn-yellow);color:#222}
+:where(#fx) .dot{flex:none;width:13px;height:13px;border-radius:50%;border:2px solid var(--hn-yellow)}
+:where(#fx) .nd .dot{background:var(--hn-yellow)}
+:where(#fx) #fx-stage{position:relative;transition:height .9s var(--ease-field);margin-top:24px}
+:where(#fx) #fx-field{position:relative;padding:24px 0 72px}
+:where(#fx) #fx-stage{margin-top:0}
+:where(#fx) #fx-sky{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+:where(#fx) #fx-cv{display:block}
+:where(#fx) #fx-pau{position:absolute;right:max(var(--margin-page),calc(50% - 572px));bottom:12px;min-height:44px;font-size:14px;opacity:.75;text-decoration:underline;text-underline-offset:4px}
+:where(#fx) .live .nd{transition:opacity .4s}
+:where(#fx) .tag{position:absolute;left:0;top:0;opacity:0;text-align:center;font:600 13px/1.1 var(--font-display);letter-spacing:.03em;text-transform:uppercase;color:var(--hn-yellow);pointer-events:none;transition:opacity .5s;text-shadow:0 0 8px #222,0 0 8px #222,0 0 3px #222;z-index:4}
+:where(#fx) .tag.yr{font:500 10.5px/1 var(--font-mono);letter-spacing:.04em;color:#8E8E89;padding:3px 6px;text-shadow:0 0 3px #222,0 0 5px #222,0 0 8px #222;z-index:1}
+:where(#fx) .live .tag{opacity:1}
+:where(#fx) .tag:not(.yr){padding:9px 10px;visibility:hidden}
+:where(#fx) .live .tag:not(.yr){visibility:visible;pointer-events:auto;cursor:pointer}
+:where(#fx) .live .tag:not(.yr):hover,:where(#fx) .tag.on{background:var(--hn-yellow);color:#222;text-shadow:none}
+:where(#fx) .live.sel .tag:not(.yr):not(.on):not(:hover){opacity:.4}
+:where(#fx) .big{touch-action:pan-y}
+:where(#fx) .big.live{cursor:grab}
+:where(#fx) .big.live .dot{opacity:0}
+:where(#fx) .big .nd{z-index:2}
+:where(#fx) .big .nd:hover,:where(#fx) .big .nd:focus-visible{z-index:5}
+:where(#fx) .pts.big .nd b{left:calc(50% + var(--r,8px) + 8px)}
+:where(#fx) .pts.big .nd.flip b{left:auto;right:calc(50% + var(--r,8px) + 8px)}
+:where(#fx) .big.live .nd.main:not(:hover):not(:focus-visible) b{opacity:1}
+:where(#fx) .big.live .nd:not(:hover):not(:focus-visible) b{color:#F4F4EE;font-weight:400;padding:3px 0;text-shadow:0 0 6px #222,0 0 6px #222}
+:where(#fx) .pts .nd b{background:#F4F4EE!important}
+:where(#fx) .big.live .nd:not(:hover):not(:focus-visible) b{background:none!important}
+:where(#fx) .big.live .nd.off:not(:hover):not(:focus-visible) b{opacity:0!important}
+:where(#fx) .nd .dot{transition:opacity .3s}
+:where(#fx) .hd{position:absolute;left:0;top:0;transition:opacity .4s;border-top:2px solid #F4F4EE;padding-top:8px;font:700 16px/1.15 var(--font-display);letter-spacing:-.01em}
+:where(#fx) button.hd:hover,:where(#fx) .hd[aria-pressed=true]{color:var(--hn-yellow);border-color:var(--hn-yellow)}
+:where(#fx) .hd small{display:block;font:400 13px/1.4 var(--font-body);letter-spacing:0;opacity:.75;margin-top:4px}
+:where(#fx) .hd.mini{font:600 14px/1.2 var(--font-body);border-top-width:1px}
+:where(#fx) .hd.rw{border-color:rgba(244,244,238,.25)}
+:where(#fx) .nd{position:absolute;left:0;top:0;height:28px;display:flex;align-items:center;gap:8px;font-size:14px;white-space:nowrap;transition:transform .95s var(--ease-field),opacity .4s;will-change:transform}
+:where(#fx) .nd b{font-weight:400;padding-right:4px;overflow:hidden;text-overflow:ellipsis;transition:opacity .3s}
+:where(#fx) .nd:hover{color:var(--hn-yellow);z-index:3}
+:where(#fx) .nd:hover .dot{box-shadow:0 0 0 4px rgba(253,238,61,.3)}
+:where(#fx) .pts .nd{overflow:visible;width:28px!important;justify-content:center}
+:where(#fx) .pts .nd b{position:absolute;left:26px;opacity:0;pointer-events:none;background:var(--hn-yellow);color:#222;padding:3px 8px;font-weight:500;overflow:visible}
+:where(#fx) .pts .nd.flip b{left:auto;right:26px}
+:where(#fx) .pts .nd:hover b,:where(#fx) .pts .nd:focus-visible b{opacity:1}
+:where(#fx) .big .dot{width:17px;height:17px}
+:where(#fx) .nd.off{opacity:.14}
+:where(#fx) #fx-out{padding-block:48px 64px}
+:where(#fx) .oh{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 48px;margin-bottom:32px}
+:where(#fx) h2{margin:0;font:700 clamp(32px,4.4vw,60px)/1 var(--font-display);letter-spacing:-.03em;text-transform:uppercase;text-wrap:balance}
+:where(#fx) .oh p{margin:16px 0 0;max-width:46ch}
+:where(#fx) .qs{list-style:none;margin:0;padding:0}
+:where(#fx) .qs li{font:500 clamp(19px,2vw,26px)/1.25 var(--font-display);padding:14px 0;border-top:2px solid #222}
+:where(#fx) .clr{min-height:44px;margin-top:12px;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+:where(#fx) .it{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,5fr);gap:4px 32px;width:100%;padding:18px 0;border-top:1px solid #222;line-height:1.45}
+:where(#fx) .it:hover{background:#222;color:#F4F4EE;box-shadow:-16px 0 0 #222,16px 0 0 #222}
+:where(#fx) .it strong{font:700 21px/1.15 var(--font-display);display:block}
+:where(#fx) .it small{font-size:14px;opacity:.75}
+:where(#fx) .it i{font-style:normal;font-size:13px;font-weight:600;display:block;opacity:.75}
+:where(#fx) .it .aft{font-weight:500}
+:where(#fx) .it .fx{display:block;font-weight:400;margin-top:4px}
+:where(#fx) dialog{border:0;padding:0;margin:0 0 0 auto;width:min(560px,100vw);max-width:none;height:100dvh;max-height:none;background:var(--hn-yellow);color:#222}
+:where(#fx) dialog::backdrop{background:rgba(34,34,34,.6)}
+:where(#fx) dialog.ty::backdrop{background:rgba(34,34,34,.15)}
+:where(#fx) dialog.ty .chg p{font-size:21px;padding:14px 0;margin:0;border-top:1px solid rgba(244,244,238,.35)}
+:where(#fx) dialog.ty .chg h3{margin-bottom:12px;color:var(--hn-yellow)}
+:where(#fx) dialog>div{padding:32px;min-height:100%;display:flex;flex-direction:column;gap:24px}
+:where(#fx) dialog h2{font-size:clamp(28px,4vw,40px);text-transform:none}
+:where(#fx) dialog p{margin:4px 0 0;font-size:19px;line-height:1.45}
+:where(#fx) dialog h3{margin:0;font:600 14px/1.3 var(--font-body)}
+:where(#fx) dialog .chg{background:#222;color:#F4F4EE;padding:24px}
+:where(#fx) dialog .chg p{font:500 24px/1.25 var(--font-display)}
+:where(#fx) dialog .rel{display:flex;flex-wrap:wrap;gap:8px}
+:where(#fx) dialog .rel button{border:2px solid #222;padding:0 14px;min-height:44px;font-weight:600;font-size:15px}
+:where(#fx) dialog .rel button:hover{background:#222;color:var(--hn-yellow)}
+:where(#fx) .x{align-self:flex-end;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:600px){
+  :where(#fx) .tag{font-size:11.5px}
+}
+@media(max-width:900px){
+  :where(#fx) .it{grid-template-columns:minmax(0,1fr)}
+  :where(#fx) .ctl{position:static}
+  :where(#fx) .ctl .wrap{padding-block:8px}
+  :where(#fx) .set>span{width:100%;margin-top:6px}
+  :where(#fx) .oh{grid-template-columns:minmax(0,1fr)}
+  :where(#fx) #fx-lens button{padding:0 10px}
+  :where(#fx) .hd.mini:not(.rw){font-size:12.5px;letter-spacing:-.02em}
+  :where(#fx) .hd{font-size:15px}
+  :where(#fx) .nd{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  :where(#fx) .nd,:where(#fx) #fx-stage,:where(#fx) .hd{transition:none!important}
+}
+@media (max-width:600px){#fx-lens{gap:0;justify-content:space-between}#fx-lens button{padding:0 7px;font-size:13px}}
+</style>
 </head><body class="s-space">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="hn-duo" color-interpolation-filters="sRGB">
 <feColorMatrix type="matrix" values="0.33 0.5 0.17 0 0  0.33 0.5 0.17 0 0  0.33 0.5 0.17 0 0  0 0 0 1 0"/>
 <feComponentTransfer><feFuncR type="table" tableValues="0.133 0.992"/><feFuncG type="table" tableValues="0.133 0.933"/><feFuncB type="table" tableValues="0.133 0.239"/></feComponentTransfer></filter></defs></svg>
-<style>.duo{filter:url(#hn-duo);width:100%;height:100%;object-fit:cover;display:block}.band .duo{position:absolute;inset:0}.card .viz .duo{position:absolute;inset:0}.duo-ht{filter:none!important}</style>
+<style>.duo{filter:url(#hn-duo);width:100%;height:100%;object-fit:cover;display:block}.band .duo{position:absolute;inset:0}.card .viz .duo{position:absolute;inset:0}.duo-ht,.duo.orig{filter:none!important}.card .viz .duo.orig~.num,.card .viz .duo.orig~.tex{background:var(--hn-deep-space);padding:2px 6px;opacity:1}</style>
 
 <a class="skip" href="#app">Skip to content</a>
 
@@ -849,7 +962,7 @@ let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() 
 const typeLabel = p => p.type[0] || p.industry[0] || "Project";
 function card(p, i){
   return `<a class="card" href="#/work/${p.slug}">
-    <div class="viz">${p.cover ? `<img class="duo" referrerpolicy="no-referrer" src="${esc(p.cover)}" alt="" loading="lazy" data-k="card" data-t="${esc(p.texture)}" data-s="${P.indexOf(p) + 3}">` : `<canvas class="ht" data-m="${MOTIF[p.texture] || "dots"}" data-seed="${P.indexOf(p) + 3}"></canvas>`}<span class="num">${pad(i + 1)} —</span><span class="tex">${esc(p.texture)}</span></div>
+    <div class="viz">${p.cover ? `<img class="duo orig" referrerpolicy="no-referrer" src="${esc(p.cover)}" alt="" loading="lazy" data-k="card" data-t="${esc(p.texture)}" data-s="${P.indexOf(p) + 3}">` : `<canvas class="ht" data-m="${MOTIF[p.texture] || "dots"}" data-seed="${P.indexOf(p) + 3}"></canvas>`}<span class="num">${pad(i + 1)} —</span><span class="tex">${esc(p.texture)}</span></div>
     <span class="hn-tag"><b>${pad(i + 1)}</b>${esc(typeLabel(p))}</span>
     <h3>${esc(p.title)}</h3>
     ${p.sub ? `<p>${esc(p.sub)}</p>` : ""}
@@ -905,24 +1018,15 @@ function home(){
   <section class="s-matter mean-band"><div class="wrap"><p><span class="mean-dim">My intention isn't to produce change.</span> <span class="hl">It's to alter trajectories.</span></p></div></section>
   <div class="wrap">
     ${sec(3, "Latest writing", `<h2>From the Substack.</h2><div class="posts" id="home-posts"></div><div class="btns">${btn("#/thinking", "All writing")}</div>`)}
-    ${sec(4, "Practice", `<h2>Turning strategic ambiguity into operating models.</h2><p class="t-lead lead-max">${esc(PG.home.bio)}</p>
-      <div class="stats"><div><b>${P.length}</b><span class="t-meta">Projects</span></div><div><b>${count("industry")}</b><span class="t-meta">Industries</span></div><div><b>${count("client")}</b><span class="t-meta">Clients</span></div><div><b>${new Date().getFullYear() - Math.min(...P.map(p => p.year || 9999))}</b><span class="t-meta">Years of work</span></div></div>`)}
-  </div>
-  <section class="s-matter"><div class="wrap">
-    ${sec(5, "Principles", `<h2>Six principles. <span class="hl">One practice.</span></h2>
-      <div class="princ">${PG.approach.principles.map((x, i) => `<article><svg data-hn-symbol="${x[2]}" style="color:#F4F4EE"></svg><span class="t-meta">${pad(i + 1)} —</span><h3>${esc(x[0])}</h3></article>`).join("")}</div>
-      <div class="btns">${btn("#/approach", "Read the approach", "accent")}</div>`)}
-  </div></section>
-  <div class="wrap">
     </div>
   <section class="clients-s s-space">
-    <div class="wrap"><span class="t-meta">06 — Clients & partners</span><h2 class="mq-h">Who I've worked with.</h2></div>
+    <div class="wrap"><span class="t-meta">04 — Clients & partners</span><h2 class="mq-h">Who I've worked with.</h2></div>
     <div class="mq" aria-label="Clients and partners">${clientsMarquee()}</div>
   </section>
   <div class="wrap">
     </div>
   <section class="cta s-energy"><div class="wrap">
-    <span class="t-meta">07 — Next</span>
+    <span class="t-meta">05 — Next</span>
     <h2>Let's design what comes next.</h2>
     <div class="btns">${contactBtns("lg")}</div>
   </div><svg class="sym" data-hn-symbol="orbita"></svg></section>`;
@@ -932,12 +1036,20 @@ const FACETS = {industry: "Industry", type: "Type"};
 const state = {facet: "industry", value: null, view: "grid"};
 function work(){
   return `
-  <section class="phead s-energy"><div class="wrap">
+  <section class="phead phead-w s-energy"><div class="wrap">
     <span class="t-meta">Index · ${P.length} projects · ${Math.min(...P.map(p => p.year || 9999))}—${Math.max(...P.map(p => p.year || 0))}</span>
     <h1>Work.</h1>
     <p class="t-lead">Strategy, transformation and experience design across energy, financial services, retail, culture, education and the public sector — from science centers to operating models.</p>
   </div><div class="corner s-matter"><canvas data-hn-texture="topo" data-tone="ink"></canvas></div></section>
-  <div class="wrap" style="padding-top:48px;padding-bottom:96px">
+  <div id="fx" data-nt>
+    <section class="s-matter">
+      <div class="ctl"><div class="wrap"><div class="set" id="fx-lens" role="group"></div></div></div>
+      <div id="fx-field"><div id="fx-sky" aria-hidden="true"><canvas id="fx-cv"></canvas></div><div class="wrap"><div id="fx-stage"></div></div><p id="fx-hint"></p><button id="fx-pau"></button></div>
+    </section>
+    <section class="s-space" aria-live="polite" hidden><div class="wrap" id="fx-out"></div></section>
+    <dialog id="fx-dlg"></dialog>
+  </div>
+  <div class="wrap" id="fx-list" style="padding-top:48px;padding-bottom:96px" hidden>
     <div class="ctrl">
       <div class="ctrl-l">
         <div class="seg" role="tablist" aria-label="Filter by">${Object.entries(FACETS).map(([k, l]) => `<button role="tab" data-facet="${k}" class="${state.facet === k ? "on" : ""}" aria-selected="${state.facet === k}">${l}</button>`).join("")}</div>
@@ -988,7 +1100,7 @@ function project(slug){
     ${p.sub ? `<p class="t-lead">${esc(p.sub)}</p>` : ""}
   </div></section>
   <section class="band s-matter">
-    ${p.cover ? `<img class="duo" referrerpolicy="no-referrer" src="${esc(p.cover)}" alt="" data-k="band" data-t="${esc(p.texture)}" data-s="${i + 7}">` : `<canvas data-hn-texture="${p.texture}" data-tone="ink" data-seed="${i + 7}"></canvas>`}
+    ${p.cover ? `<img class="duo orig" referrerpolicy="no-referrer" src="${esc(p.cover)}" alt="" data-k="band" data-t="${esc(p.texture)}" data-s="${i + 7}">` : `<canvas data-hn-texture="${p.texture}" data-tone="ink" data-seed="${i + 7}"></canvas>`}
     <div class="band-box s-energy"><span class="t-meta">Case ${pad(i + 1)} / ${pad(P.length)}</span><b>${p.year || pad(i + 1)}</b></div>
   </section>
   <div class="wrap case-grid">
@@ -1039,6 +1151,8 @@ function approach(){
 
 function about(){
   const A = PG.about;
+  const lines = l => l.length === 1 ? l[0].split(/;\s+/) : l;
+  const [first, ...more] = String(A.quote || "").split(/(?<=[.!?])\s+/), cut = first.match(/^(.*?)(\s+—\s+|:\s+)(.+)$/);
   return `
   <section class="phead s-space"><div class="wrap">
     <span class="t-meta">03 — About</span>
@@ -1047,14 +1161,14 @@ function about(){
   </div></section>
   <section class="quote-band s-matter"><div class="wrap">
     <span class="t-meta hl">01 — Belief</span>
-    <p>${esc(A.quote.split(" — ")[0])} — <span class="hl">${esc(A.quote.split(" — ")[1].split(".")[0])}.</span></p>
-    <p class="rest">${esc(A.quote.split(". ").slice(1).join(". "))}</p>
+    <p>${cut ? `${esc(cut[1] + cut[2])}<span class="hl">${esc(cut[3])}</span>` : esc(first)}</p>
+    <p class="rest">${esc(more.join(" "))}</p>
   </div></section>
   <div class="wrap">
     ${sec(2, "Experience", `<h2>Relevant experience.</h2><div class="exp">${A.experience.map(([t, b]) => `<div><h3>${esc(t)}</h3><p>${b}</p></div>`).join("")}</div>`)}
-    ${sec(3, "Education", `<h2>Education.</h2><ul class="lines">${A.education.map((e, i) => `<li><b>${pad(i + 1)}</b><span>${esc(e)}</span></li>`).join("")}</ul>`)}
-    ${sec(4, "Certifications", `<h2>Certifications.</h2><ul class="lines">${A.certifications.map((e, i) => `<li><b>${pad(i + 1)}</b><span>${esc(e)}</span></li>`).join("")}</ul>`)}
-    ${sec(5, "Disciplines", `<h2>Disciplines & frameworks.</h2><div class="tagcloud">${A.disciplines.map((d, i) => `<span class="hn-tag ${i === 0 ? "yellow" : ""}"><b>${pad(i + 1)}</b>${esc(d)}</span>`).join("")}</div>`)}
+    ${sec(3, "Education", `<h2>Education.</h2><ul class="lines">${lines(A.education).map((e, i) => `<li><b>${pad(i + 1)}</b><span>${esc(e)}</span></li>`).join("")}</ul>`)}
+    ${sec(4, "Certifications", `<h2>Certifications.</h2><ul class="lines">${lines(A.certifications).map((e, i) => `<li><b>${pad(i + 1)}</b><span>${esc(e)}</span></li>`).join("")}</ul>`)}
+    ${sec(5, "Disciplines", `<h2>Disciplines & frameworks.</h2><div class="tagcloud">${lines(A.disciplines).map((d, i) => `<span class="hn-tag ${i === 0 ? "yellow" : ""}"><b>${pad(i + 1)}</b>${esc(d)}</span>`).join("")}</div>`)}
     ${sec(6, "Teaching", `<h2>Teaching.</h2><p class="t-lead lead-max">${esc(A.teaching)}</p>`)}
   </div>
   <section class="cta s-energy"><div class="wrap"><span class="t-meta">07 — Next</span><h2>Let's talk.</h2><div class="btns">${C.email || C.linkedin ? contactBtns("lg") : btn("#/work", "Explore the work", "lg") + btn("#/thinking", "Read my thinking", "outline")}</div></div><svg class="sym" data-hn-symbol="campo"></svg></section>`;
@@ -1085,7 +1199,7 @@ function route(){
   document.title = r && TITLES[r] ? `${TITLES[r]} — Jose Augusto Ocampo` : TITLES[""];
   app.innerHTML = !window.HN_READY ? loadingView() : r === "" ? home() : r === "work" ? (slug ? project(decodeURIComponent(slug)) : work()) : r === "approach" ? approach() : r === "about" ? about() : r === "thinking" ? thinking() : notFound();
   const fresh = app.cloneNode(true); app.replaceWith(fresh); // reinicia listeners + animación
-  if (window.HN_READY && r === "work" && !slug) workBind(); window.initHero && initHero(); window.initMethod && initMethod(); window.initMeaning && initMeaning(); window.initPosts && initPosts(); i18nDom();
+  if (window.HN_READY && r === "work" && !slug) workBind(); window.initHero && initHero(); window.initMethod && initMethod(); window.initMeaning && initMeaning(); window.initField && initField(); window.initPosts && initPosts(); i18nDom();
   document.querySelectorAll("#app canvas.ht").forEach(c => io.observe(c));
   document.querySelectorAll(".nav a").forEach(a => a.classList.toggle("on", a.dataset.r === r));
   $("#nav").classList.remove("open"); $(".menu").setAttribute("aria-expanded", "false");
@@ -1131,7 +1245,7 @@ const q = (s, r = document) => r.querySelector(s);
 const qa = (s, r = document) => [...r.querySelectorAll(s)];
 const ea = s => String(s ?? "").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
 const et = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-const API_REQUIRED = "2026-12-27.1";   // Code.gs VERSION this site expects
+const API_REQUIRED = "2026-12-27.2";   // Code.gs VERSION this site expects
 const ADM = {apiWarn:"", lang:"en", open:false, tab:"cases", editing:null, data:null, dirty:false, token:SS.get("hn_tok") || null, busy:false};
 
 /* ---------------------------------------------------------------- API */
@@ -1506,7 +1620,7 @@ async function importSeed(){
 }
 
 /* ---------------------------------------------------------------- views */
-const coverHTML = p => p.cover ? `<img class="duo" referrerpolicy="no-referrer" src="${ea(p.cover)}" alt=""><button type="button" class="ib" data-act="cover-clear">Remove cover</button>` : `<div class="cover-none">No cover — the “${et(p.texture)}” texture is used</div>`;
+const coverHTML = p => p.cover ? `<img class="duo orig" referrerpolicy="no-referrer" src="${ea(p.cover)}" alt=""><button type="button" class="ib" data-act="cover-clear">Remove cover</button>` : `<div class="cover-none">No cover — the “${et(p.texture)}” texture is used</div>`;
 const chipsHTML = (key, vals) => {
   const opts = [...new Set(ADM.data.projects.flatMap(p => p[key]))].sort();
   return `<div class="chipsin" data-chips="${key}">${vals.map((v, i) => `<span class="tagchip">${et(v)}<button type="button" data-act="chip-del" data-k="${key}" data-i="${i}" aria-label="Remove ${ea(v)}">×</button></span>`).join("")}<input list="dl-${key}" data-chip-in="${key}" placeholder="${vals.length ? "" : "Type and press Enter"}"></div><datalist id="dl-${key}">${opts.map(o => `<option value="${ea(o)}">`).join("")}</datalist>`;
@@ -1558,7 +1672,7 @@ function viewEditor(){
         <label class="chk fld"><input type="checkbox" data-f="highlight" ${p.highlight ? "checked" : ""}> Highlight on home</label>
         <div class="g2"><div class="fld"><label>Year</label><input type="number" data-f="year" value="${ea(p.year || "")}"></div>
           <div class="fld"><label>Texture</label><select data-f="texture">${TEXTURES.map(t => `<option ${p.texture === t ? "selected" : ""}>${t}</option>`).join("")}</select></div></div>
-        <div class="fld"><span class="l">Cover photo (duotone)</span>
+        <div class="fld"><span class="l">Cover photo</span>
           <div class="cover-prev" id="cover-prev">${coverHTML(p)}</div>
           <input data-cover value="${ea(p.cover)}" placeholder="Paste a Drive link or image URL">
           <span class="hint">Upload the original photo to Drive (“Anyone with the link”). The Hipernova yellow/black filter is applied automatically. Used in the case band and the card thumbnail.</span></div>
@@ -1903,7 +2017,7 @@ loadPublic();
 window.HN_ADMIN = {open:openLogin};
 })();
 
-/* HIPERNOVA — duotone + halftone for cover photos.
+/* HIPERNOVA — duotone + halftone for cover photos. Project covers carry .orig and keep their original colors.
    <img class="duo"> already shows a smooth yellow/black duotone (CSS filter).
    This upgrades it to a canvas render with halftone dots when the image server allows pixel access (CORS);
    otherwise the smooth duotone simply stays.
@@ -1975,8 +2089,8 @@ function enhance(img){
   }).catch(() => {});
 }
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ io.unobserve(e.target); enhance(e.target); } }), {rootMargin: "300px"});
-const scan = root => (root.querySelectorAll ? root.querySelectorAll("#app img.duo, img.duo") : []).forEach(i => { if (i.closest("#app") && !done.has(i)) io.observe(i); });
-new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1){ if (n.matches && n.matches("img.duo")) { if (n.closest("#app")) io.observe(n); } else scan(n); } }))).observe(document.body, {childList: true, subtree: true});
+const scan = root => (root.querySelectorAll ? root.querySelectorAll("img.duo:not(.orig)") : []).forEach(i => { if (i.closest("#app") && !done.has(i)) io.observe(i); });
+new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1){ if (n.matches && n.matches("img.duo:not(.orig)")) { if (n.closest("#app")) io.observe(n); } else scan(n); } }))).observe(document.body, {childList: true, subtree: true});
 scan(document);
 })();
 
@@ -2362,7 +2476,7 @@ let mx = -200, my = -200, px = mx, py = my, shown = true;
 const show = on => { dot.style.opacity = core.style.opacity = on ? 1 : 0; };
 addEventListener("mousemove", e => {
   mx = e.clientX; my = e.clientY;
-  shown = !e.target.closest("#adm,.mdl-bg");          // native cursor inside the admin
+  shown = !e.target.closest("#adm,.mdl-bg,#fx-dlg");          // native cursor inside the admin
   show(shown);
 }, {passive: true});
 document.addEventListener("mouseleave", () => show(false));
@@ -2374,5 +2488,269 @@ const tick = () => {
 requestAnimationFrame(tick);
 })();
 
+</script>
+<script id="hn-field-js">
+/* =====================================================================
+   HIPERNOVA — Work: the project field
+   Every published project is a body around a sphere: angle = typology, distance = year,
+   size = how many typologies and sectors it touches. The same bodies regroup by
+   transformation, sector or both; "List" shows the classic index with its filters.
+   · Projects, years, clients, `type` and `industry` come from the Sheet (global P).
+     Each project shows once, in its first type and its first industry.
+   · `secondary` in field_content.json is a second typology: it only makes the body bigger, it is never shown.
+   · Typology texts and the short challenge / "what it makes possible" lines live in
+     src/field_content.json (by slug, EN + ES). A project without them still shows, with its subtitle.
+   route() calls initField() after each render. Uses globals: P, LANG.
+   ===================================================================== */
+(function(){
+"use strict";
+const TXT = {"types":[{"type":"Activate Capabilities","en":{"name":"Activate Capabilities","short":"Activate","about":"For organizations that need to work differently for their strategy to happen. Together with their teams, we rethink how they are organized, their processes, their mindsets and their culture.","questions":["How do we organize ourselves to make our strategy happen?","How do we break down silos and weave a different way of working together?","How do we change processes, mindsets and culture in a way the business can feel?"]},"es":{"name":"Activar Capacidades","short":"Activar","about":"Para organizaciones que necesitan trabajar de otra manera para que su estrategia ocurra. Repensamos con sus equipos cómo se organizan, sus procesos, sus mentalidades y su cultura.","questions":["¿Cómo nos organizamos para hacer realidad nuestra estrategia?","¿Cómo rompemos los silos y tejemos otra manera de trabajar juntos?","¿Cómo cambiamos procesos, mentalidades y cultura de manera que el negocio lo sienta?"]}},{"type":"Imagine Possibilities","en":{"name":"Imagine Possibilities","short":"Imagine","about":"For those who need to choose a direction while everything around them moves. We explore possible futures and turn them into today's priorities and decisions.","questions":["Where do we go when everything is changing?","What do we choose to do, and stop doing, to move in the same direction?","What role do we want to play in the future of our sector, city or country?"]},"es":{"name":"Imaginar Posibilidades","short":"Imaginar","about":"Para quienes necesitan elegir un rumbo cuando el entorno se mueve. Exploramos futuros posibles y los convertimos en prioridades y decisiones de hoy.","questions":["¿Hacia dónde vamos cuando todo está cambiando?","¿Qué elegimos hacer, y qué dejamos de hacer, para avanzar en la misma dirección?","¿Qué papel queremos tener en el futuro de nuestro sector, ciudad o país?"]}},{"type":"Build Worlds","en":{"name":"Build Worlds","short":"Build","about":"For places looking for meaning and communities looking for a place. We design spaces, and the story that holds them together, with the people who will live them.","questions":["How do we bring meaning back to a place that has lost it?","How do we create a place people feel is theirs?","How do we bring spaces, institutions and communities into one story?"]},"es":{"name":"Crear Mundos","short":"Crear","about":"Para lugares que buscan sentido y para comunidades que buscan un lugar. Diseñamos espacios, y el relato que los sostiene, con la gente que los va a vivir.","questions":["¿Cómo le devolvemos el sentido a un lugar que lo perdió?","¿Cómo creamos un lugar que la gente sienta suyo?","¿Cómo unimos espacios, instituciones y comunidades en un mismo relato?"]}},{"type":"Reveal the Invisible","en":{"name":"Reveal the Invisible","short":"Reveal","about":"For ideas, knowledge and phenomena that are hard to see or explain. We turn them into experiences you understand with your body and keep in your memory.","questions":["How do we make something complex understandable and close to people?","How do we share knowledge without oversimplifying it?","How do we create an experience people remember and want to share?"]},"es":{"name":"Revelar lo Invisible","short":"Revelar","about":"Para ideas, saberes y fenómenos difíciles de ver o de explicar. Los convertimos en experiencias que se entienden con el cuerpo y se quedan en la memoria.","questions":["¿Cómo hacemos que algo complejo se entienda y se sienta cercano?","¿Cómo contamos un saber sin simplificarlo de más?","¿Cómo creamos una experiencia que la gente recuerde y quiera compartir?"]}},{"type":"Transform Value","en":{"name":"Transform Value","short":"Transform","about":"For brands and services that want to matter more in their customers' lives. We redesign the experience and the value proposition, end to end.","questions":["Why should a customer choose us, and stay?","How do we make all our channels feel like one experience?","How do we become more useful in our customers' lives?"]},"es":{"name":"Transformar el Valor","short":"Transformar","about":"Para marcas y servicios que quieren importar más en la vida de sus clientes. Rediseñamos la experiencia y la propuesta de valor, de principio a fin.","questions":["¿Por qué un cliente debería elegirnos, y quedarse?","¿Cómo logramos que todos nuestros canales se sientan como una sola experiencia?","¿Cómo nos volvemos más útiles en la vida de nuestros clientes?"]}}],"cases":{"shell-vax-ai-construction-value-propositions":{"en":{"name":"Shell VAX","challenge":"Selling on value, not just on price, with knowledge scattered across engineers and salespeople.","enables":"Arrive at every site with better questions and a value proposition built for that customer.","fact":""},"es":{"name":"Shell VAX","challenge":"Vender por valor, y no solo por precio, con un conocimiento repartido entre ingenieros y vendedores.","enables":"Llegar a cada obra con mejores preguntas y una propuesta de valor construida para ese cliente.","fact":""},"secondary":"Transform Value"},"opex-rates-design-sprint":{"en":{"name":"OPEX Rates","challenge":"A critical calculation depends on manual work and on criteria that change from team to team.","enables":"Calculate with the same criteria across teams, and spend the time on analysis.","fact":"More than 20 features defined in a three-day sprint."},"es":{"name":"OPEX Rates","challenge":"Un cálculo crítico depende de trabajo manual y de criterios distintos en cada equipo.","enables":"Calcular con un mismo criterio en todos los equipos y dedicar el tiempo a analizar.","fact":"Más de 20 funcionalidades definidas en un sprint de tres días."}},"connected-compass":{"en":{"name":"Connected Compass","challenge":"The market recognizes the company for execution, but doesn't see its strategic knowledge.","enables":"Decide, in a shared language, what to strengthen now, what to expand next and what to explore.","fact":""},"es":{"name":"Connected Compass","challenge":"El mercado reconoce a la empresa por ejecutar, pero no ve su conocimiento estratégico.","enables":"Decidir con un lenguaje común qué fortalecer ahora, qué expandir después y qué explorar.","fact":""},"secondary":"Transform Value"},"transforming-vti-into-a-strategic-enabler":{"en":{"name":"Transforming VTI","challenge":"The technology and innovation area and the business are disconnected and distrust each other.","enables":"Technology and business working from one purpose, across four territories of opportunity.","fact":""},"es":{"name":"Transforming VTI","challenge":"El área de tecnología e innovación y el negocio están desconectados y desconfían entre sí.","enables":"Que tecnología y negocio trabajen desde un mismo propósito, en cuatro territorios de oportunidad.","fact":""},"secondary":"Activate Capabilities"},"redefining-core-capabilities":{"en":{"name":"Core Capabilities","challenge":"Silos and resistance to change hold innovation back.","enables":"Orchestrate innovation from a shared purpose and eight critical capabilities.","fact":""},"es":{"name":"Core Capabilities","challenge":"Silos y resistencia al cambio frenan la innovación.","enables":"Orquestar la innovación desde un propósito común y ocho capacidades críticas.","fact":""},"secondary":"Imagine Possibilities"},"strategic-cx-transformation-for-itau-colombia":{"en":{"name":"Itaú CX","challenge":"The bank's digital experience lags behind its competitors.","enables":"Business, experience and technology moving forward with one vision of the bank.","fact":""},"es":{"name":"Itaú CX","challenge":"La experiencia digital del banco va detrás de sus competidores.","enables":"Que negocio, experiencia y tecnología avancen con una misma visión del banco.","fact":""}},"faro-ct-i":{"en":{"name":"FARO CT+I","challenge":"The organization looks at the future in a reactive, fragmented way.","enables":"Connect signals of the future with today's technology decisions.","fact":""},"es":{"name":"FARO CT+I","challenge":"La organización mira el futuro de forma reactiva y fragmentada.","enables":"Conectar las señales del futuro con las decisiones de tecnología de hoy.","fact":""},"secondary":"Activate Capabilities"},"transforming-ccbs-digital-ecosystem":{"en":{"name":"CCB Digital Ecosystem","challenge":"More than 15 digital properties, each on its own, fragment the experience.","enables":"Many digital properties working as one, with clear ownership.","fact":""},"es":{"name":"Ecosistema digital CCB","challenge":"Más de 15 propiedades digitales, cada una por su lado, fragmentan la experiencia.","enables":"Que muchas propiedades digitales funcionen como una sola, con responsables claros.","fact":""},"secondary":"Activate Capabilities"},"meraki":{"en":{"name":"MERAKI","challenge":"Children in vulnerable contexts need sensory, inclusive spaces.","enables":"Children, caregivers and educators learning with all their senses.","fact":""},"es":{"name":"MERAKI","challenge":"Niños en contextos vulnerables necesitan espacios sensoriales e incluyentes.","enables":"Que niños, cuidadores y educadores aprendan con todos los sentidos.","fact":""}},"empowering-ecopetrols-financial-strategy-with-a-360-cash-flow-digital-so":{"en":{"name":"360° Cash Flow","challenge":"Cash flow is analyzed through production, and there isn't enough information to look ahead.","enables":"Simulate scenarios and anticipate, instead of reacting.","fact":""},"es":{"name":"360° Cash Flow","challenge":"El flujo de caja se analiza mirando la producción, y falta información para anticiparse.","enables":"Simular escenarios y anticiparse, en lugar de reaccionar.","fact":""}},"exploring-opportunities-for-the-reuse-of-ecopetrol-s-byproducts-in-susta":{"en":{"name":"Reuse of Byproducts","challenge":"An industrial waste stream could become a circular business, but a whole ecosystem has to align.","enables":"Turn industrial waste into raw material for building.","fact":"Five areas of application identified."},"es":{"name":"Reuse of Byproducts","challenge":"Un residuo industrial podría ser un negocio circular, pero hay que alinear a todo un ecosistema.","enables":"Convertir un residuo industrial en materia prima para construir.","fact":"Cinco áreas de aplicación identificadas."}},"a-systems-approach-to-ecopetrol-s-challenge-led-science-and-technology-s":{"en":{"name":"S&T Challenges 2040","challenge":"There is no shared way of understanding the big challenges toward 2040.","enables":"Areas and subsidiaries reading the big challenges toward 2040 in the same way.","fact":""},"es":{"name":"S&T Challenges 2040","challenge":"No hay una forma común de entender los grandes retos a 2040.","enables":"Que áreas y filiales lean los grandes retos a 2040 de la misma manera.","fact":""},"secondary":"Activate Capabilities"},"empowering-price-analysis-at-ecopetrol":{"en":{"name":"Price Analysis","challenge":"A widely used spreadsheet is no longer enough to analyze prices and decide.","enables":"Explore, compare and save price scenarios in one place.","fact":""},"es":{"name":"Price Analysis","challenge":"Una hoja de cálculo muy usada ya no alcanza para analizar precios y decidir.","enables":"Explorar, comparar y guardar escenarios de precios en un solo lugar.","fact":""}},"design-and-implementation-of-an-agile-design-bootcamp-at-ecopetrol":{"en":{"name":"Agile Design Bootcamp","challenge":"An analytics team needs another way of working to show its value.","enables":"An analytics team going from a question to a prototype tested with users.","fact":""},"es":{"name":"Agile Design Bootcamp","challenge":"Un equipo de analítica necesita otra forma de trabajar para demostrar su valor.","enables":"Que un equipo de analítica pase de una pregunta a un prototipo probado con usuarios.","fact":""}},"transforming-petroleum-trading":{"en":{"name":"Petroleum Trading","challenge":"Scattered information and manual processes limit the commercial margin.","enables":"Decide with market information in one place and areas in sync.","fact":""},"es":{"name":"Petroleum Trading","challenge":"Información dispersa y procesos manuales limitan el margen comercial.","enables":"Decidir con la información del mercado reunida y las áreas coordinadas.","fact":""}},"tangible-futures":{"en":{"name":"Tangible Futures","challenge":"The organization diversified so fast that its priorities scattered.","enables":"A museum and innovation partner moving with a single strategy.","fact":"Parque Explora's first formal corporate strategy, approved by its leadership team."},"es":{"name":"Tangible Futures","challenge":"La organización se diversificó tan rápido que sus prioridades se dispersaron.","enables":"Que un museo y aliado de innovación se mueva con una sola estrategia.","fact":"La primera estrategia corporativa formal de Parque Explora, aprobada por su equipo directivo."},"secondary":"Activate Capabilities"},"enhancing-the-customer-experience-at-coppel-stores":{"en":{"name":"Coppel Stores","challenge":"The in-store experience needs to be smoother, more personal and more accessible.","enables":"A store that is more personal, accessible and close to each customer.","fact":""},"es":{"name":"Coppel Stores","challenge":"La experiencia en tienda debe ser más fluida, personal y accesible.","enables":"Una tienda más personal, accesible y cercana para cada cliente.","fact":""}},"creating-the-strategic-priorities-of-coca-cola-en-tu-hogar":{"en":{"name":"Coca-Cola En Tu Hogar","challenge":"A direct channel that sells more, but with a fragmented and undifferentiated proposition.","enables":"Two companies evolving one channel with a shared vision.","fact":"Both companies adopted it as the basis for the channel's next stage."},"es":{"name":"Coca-Cola En Tu Hogar","challenge":"Un canal directo que vende más, pero con una propuesta fragmentada y poco diferenciada.","enables":"Que dos compañías evolucionen un mismo canal con una visión compartida.","fact":"Las dos compañías la adoptaron como base para la siguiente etapa del canal."},"secondary":"Imagine Possibilities"},"the-future-of-mexico-city":{"en":{"name":"Future of Mexico City","challenge":"A city faces the climate crisis and inequality at the same time.","enables":"Imagine a city that cares for its communities in the climate of 2050.","fact":"Academic project at CENTRO."},"es":{"name":"Future of Mexico City","challenge":"Una ciudad enfrenta la crisis climática y la desigualdad al mismo tiempo.","enables":"Imaginar una ciudad que cuida a sus comunidades frente al clima en 2050.","fact":"Ejercicio académico en CENTRO."},"secondary":"Build Worlds"},"creating-the-future-of-the-barranquilla-botanical-and-zoological-foundat":{"en":{"name":"FBZB Barranquilla","challenge":"A historic institution is losing relevance and needs a vision to guide it.","enables":"A historic institution projecting itself as a regional center for science and biodiversity.","fact":"Five strategic fronts in a phased roadmap."},"es":{"name":"FBZB Barranquilla","challenge":"Una institución histórica pierde vigencia y necesita una visión que la oriente.","enables":"Que una institución histórica se proyecte como centro regional de ciencia y biodiversidad.","fact":"Cinco frentes estratégicos en una hoja de ruta por fases."}},"enhancing-pension-accessibility-for-afore-coppel-members":{"en":{"name":"AFORE Coppel","challenge":"Close to 70% of members are inactive and putting their pension at risk.","enables":"More people understanding their savings and taking care of their pension.","fact":""},"es":{"name":"AFORE Coppel","challenge":"Cerca del 70% de los afiliados está inactivo y arriesga su pensión.","enables":"Que más personas entiendan su ahorro y cuiden su pensión.","fact":""}},"transforming-financial-asset-management-at-ecopetrol-through-strategic-d":{"en":{"name":"Financial Assets","challenge":"Financial conversations look at past performance, not at future value.","enables":"Talk about the future value of assets, not only about their past.","fact":""},"es":{"name":"Financial Assets","challenge":"Las conversaciones financieras miran el desempeño pasado y no el valor futuro.","enables":"Conversar sobre el valor futuro de los activos, y no solo sobre su pasado.","fact":""}},"hackear-el-aula":{"en":{"name":"Hackear el Aula","challenge":"Teachers looking to reconnect with their students after the pandemic.","enables":"Teachers experimenting and seeing themselves as agents of transformation.","fact":"More than 300 educators from Antioquia."},"es":{"name":"Hackear el Aula","challenge":"Docentes que buscan reconectar con sus estudiantes después de la pandemia.","enables":"Que los docentes experimenten y se vean como agentes de transformación.","fact":"Más de 300 educadores de Antioquia."}},"planetario-de-medellin":{"en":{"name":"Planetario Medellín","challenge":"A planetarium stops connecting with increasingly diverse audiences.","enables":"Look at the universe to ask about our place in it.","fact":"More than 200 visitors and non-visitors took part in the research."},"es":{"name":"Planetario Medellín","challenge":"Un planetario deja de conectar con públicos cada vez más diversos.","enables":"Mirar el universo para preguntarnos por nuestro lugar en él.","fact":"Más de 200 visitantes y no visitantes participaron en la investigación."},"secondary":"Reveal the Invisible"},"master-planning-for-a-historical-site-in-puerto-colombia":{"en":{"name":"Puerto Colombia","challenge":"A place full of memory needs to make sense to its community again.","enables":"A port and its community telling each other their story again.","fact":""},"es":{"name":"Puerto Colombia","challenge":"Un lugar con mucha memoria necesita volver a tener sentido para su comunidad.","enables":"Que un puerto y su comunidad vuelvan a contarse su historia.","fact":""}},"the-future-of-gas-stations-in-the-context-of-energy-transition":{"en":{"name":"Future of Gas Stations","challenge":"An industry built on fossil fuels has to prepare for electric mobility.","enables":"A service station as a place for energy, delivery and encounter.","fact":""},"es":{"name":"Future of Gas Stations","challenge":"Un sector construido sobre combustibles fósiles debe prepararse para la movilidad eléctrica.","enables":"Que una estación de servicio sea un lugar de energía, entrega y encuentro.","fact":""}},"future-seeds":{"en":{"name":"Future Seeds","challenge":"A research center wants to open to the public without interrupting its science.","enables":"Walk into a research center and talk with its scientists.","fact":""},"es":{"name":"Future Seeds","challenge":"Un centro de investigación quiere abrirse al público sin interrumpir su ciencia.","enables":"Entrar a un centro de investigación y conversar con sus científicos.","fact":""}},"creating-a-nationwide-network-of-branches-for-the-museum-of-natural-and":{"en":{"name":"Alianza Biofilia","challenge":"A national network of 18 spaces, physical and virtual, needs a common story.","enables":"Each region discovering and caring for the life in its territory.","fact":"A national network of 18 spaces, known today as Alianza Biofilia."},"es":{"name":"Alianza Biofilia","challenge":"Una red nacional de 18 espacios, entre físicos y virtuales, necesita un relato común.","enables":"Que cada región descubra y cuide la vida de su territorio.","fact":"Una red nacional de 18 espacios, hoy conocida como Alianza Biofilia."}},"regenerative-horizons":{"en":{"name":"Regenerative Horizons","challenge":"Farming and bird conservation have to coexist in the same place.","enables":"Farm the land and care for the birds in the same place.","fact":""},"es":{"name":"Regenerative Horizons","challenge":"La producción agrícola y la conservación de las aves deben convivir en un mismo lugar.","enables":"Cultivar la tierra y cuidar las aves en un mismo lugar.","fact":""}},"compositions":{"en":{"name":"Compositions","challenge":"A museum experience has to stay alive with the museum closed.","enables":"Keep creating with a museum, even when it is closed.","fact":""},"es":{"name":"Compositions","challenge":"Una experiencia de museo debe seguir viva con el museo cerrado.","enables":"Seguir creando con un museo, incluso cuando está cerrado.","fact":""}},"eureka-science-center":{"en":{"name":"EUREKA","challenge":"A border region needs a science center that responds to its community.","enables":"A border lived as a place of encounter.","fact":""},"es":{"name":"EUREKA","challenge":"Una región de frontera necesita un centro de ciencia que responda a su comunidad.","enables":"Que una frontera se viva como lugar de encuentro.","fact":""}},"strategic-transformation-of-parque-explora-amidst-covid-crisis":{"en":{"name":"Parque Explora, Covid","challenge":"The crisis hits revenue and forces the organization to rethink its role.","enables":"An organization finding its role in the middle of a crisis.","fact":"Five priorities with concrete goals."},"es":{"name":"Parque Explora, Covid","challenge":"La crisis golpea los ingresos y obliga a repensar el papel de la organización.","enables":"Que una organización encuentre su papel en medio de una crisis.","fact":"Cinco prioridades con metas concretas."},"secondary":"Activate Capabilities"},"museum-reopening-model-during-covid-19":{"en":{"name":"Museum Reopening","challenge":"Reopening and operating in the middle of uncertainty.","enables":"Meet again in a museum, with confidence.","fact":""},"es":{"name":"Museum Reopening","challenge":"Hay que reabrir y operar en medio de la incertidumbre.","enables":"Volver a encontrarse en un museo con confianza.","fact":""}},"creating-a-national-strategy-for-stem-education-in-colombia":{"en":{"name":"National STEM Strategy","challenge":"Access to quality STEM education is unequal across the country.","enables":"More girls and young women across the country seeing science as a path of their own.","fact":""},"es":{"name":"National STEM Strategy","challenge":"El acceso a una educación STEM de calidad es desigual en el país.","enables":"Que más niñas y jóvenes del país vean la ciencia como un camino suyo.","fact":""}},"malva":{"en":{"name":"MALVA","challenge":"Two neighboring institutions are losing relevance and working in fragments.","enables":"Walk through as one what used to be two institutions.","fact":"Fully designed and largely built."},"es":{"name":"MALVA","challenge":"Dos instituciones vecinas pierden vigencia y trabajan fragmentadas.","enables":"Recorrer como uno solo lo que antes eran dos instituciones.","fact":"Diseñado por completo y en buena parte construido."},"secondary":"Activate Capabilities"},"designing-a-canal-for-everyone":{"en":{"name":"Panama Canal Center","challenge":"Communities far from the Canal don't feel it is theirs.","enables":"Every Panamanian feeling the Canal as their own.","fact":"Winning proposal of the national competition."},"es":{"name":"Panama Canal Center","challenge":"Comunidades alejadas del Canal no lo sienten propio.","enables":"Que cada panameño sienta el Canal como propio.","fact":"Propuesta ganadora del concurso nacional."},"secondary":"Reveal the Invisible"},"from-insight-to-impact":{"en":{"name":"From Insight to Impact","challenge":"Museum teams design by intuition, without a shared language.","enables":"Museum teams designing experiences with a shared language.","fact":"Validated framework, recognized in conferences and publications."},"es":{"name":"From Insight to Impact","challenge":"Los equipos de museos diseñan por intuición, sin un lenguaje común.","enables":"Que los equipos de museos diseñen experiencias con un lenguaje común.","fact":"Marco validado, con reconocimiento en conferencias y publicaciones."}},"reimagining-public-libraries":{"en":{"name":"Public Libraries","challenge":"Public libraries need to redefine their role in the city.","enables":"A library as a place to create.","fact":"Transformations in five major libraries in Bogotá."},"es":{"name":"Public Libraries","challenge":"Las bibliotecas públicas necesitan redefinir su papel en la ciudad.","enables":"Que una biblioteca sea un lugar para crear.","fact":"Transformaciones en cinco grandes bibliotecas de Bogotá."}},"el-nino-and-la-nina-overlapped-stories":{"en":{"name":"El Niño and La Niña","challenge":"A climate phenomenon is explained with data, but not through people's lives.","enables":"Feel a climate phenomenon through people's lives.","fact":""},"es":{"name":"El Niño and La Niña","challenge":"Un fenómeno climático se explica con datos, pero no con la vida de la gente.","enables":"Sentir un fenómeno climático desde la vida de la gente.","fact":""}},"strategic-design-for-a-music-exhibition":{"en":{"name":"Music Exhibition","challenge":"A much-loved gallery has to be renewed without losing what made it memorable.","enables":"Return to a much-loved gallery and always find something different.","fact":""},"es":{"name":"Music Exhibition","challenge":"Hay que renovar una sala muy querida sin perder lo que la hacía memorable.","enables":"Volver a una sala querida y encontrar siempre algo distinto.","fact":""}},"claustro-san-ignacio":{"en":{"name":"Claustro San Ignacio","challenge":"A heritage building is used for paperwork, not as a place to meet.","enables":"A heritage building becoming a meeting place for the city again.","fact":"More than 2.1 million visitors and 6,000 events between 2023 and 2025."},"es":{"name":"Claustro San Ignacio","challenge":"Un edificio patrimonial se usa para trámites y no como lugar de encuentro.","enables":"Que un edificio patrimonial vuelva a ser lugar de encuentro para la ciudad.","fact":"Más de 2,1 millones de visitantes y 6.000 eventos entre 2023 y 2025."}},"molas":{"en":{"name":"Molas","challenge":"An ancestral cosmogony is hard to share without simplifying it.","enables":"Come close to the Guna cosmogony without simplifying it.","fact":""},"es":{"name":"Molas","challenge":"Una cosmogonía ancestral es difícil de comunicar sin simplificarla.","enables":"Acercarse a la cosmogonía guna sin simplificarla.","fact":""}},"national-guide-for-science-centers-in-colombia":{"en":{"name":"Science Centers Guide","challenge":"The country's science centers need a common guide to be created and strengthened.","enables":"A country creating science centers with a common guide.","fact":"Adopted as a national framework."},"es":{"name":"Science Centers Guide","challenge":"Los centros de ciencia del país necesitan una guía común para crearse y fortalecerse.","enables":"Que el país cree centros de ciencia con una guía común.","fact":"Adoptada como marco nacional."},"secondary":"Build Worlds"},"mova":{"en":{"name":"MOVA","challenge":"A city's teachers need a place to grow in their craft.","enables":"A city's teachers having a place to be, to know and to create.","fact":""},"es":{"name":"MOVA","challenge":"Los maestros de una ciudad necesitan un lugar para crecer en su oficio.","enables":"Que los maestros de una ciudad tengan dónde ser, saber y crear.","fact":""},"secondary":"Activate Capabilities"},"mind-science-truck":{"en":{"name":"MIND Science Truck","challenge":"","enables":"","fact":""},"es":{"name":"MIND Science Truck","challenge":"","enables":"","fact":""}},"on-stage":{"en":{"name":"On Stage","challenge":"An abstract idea, expressing oneself, has to become an experience.","enables":"Every visitor finding their own way to express themselves.","fact":"Honorable mention, Muse Awards 2017."},"es":{"name":"On Stage","challenge":"Una idea abstracta, la expresión de uno mismo, debe volverse una experiencia.","enables":"Que cada visitante encuentre su manera de expresarse.","fact":"Mención honorífica, Muse Awards 2017."}},"minor-stories":{"en":{"name":"Minor Stories","challenge":"Telling a story without a script, so that each visitor decides it.","enables":"Three people creating a story with their hands.","fact":""},"es":{"name":"Minor Stories","challenge":"Contar una historia sin guion, para que cada visitante la decida.","enables":"Crear entre tres personas una historia con las manos.","fact":""}},"mind":{"en":{"name":"Mind","challenge":"Brain research is complex and has to become approachable.","enables":"Look at your own mind with wonder.","fact":"One of Parque Explora's most loved exhibitions."},"es":{"name":"Mind","challenge":"La investigación sobre el cerebro es compleja y debe volverse cercana.","enables":"Mirar la propia mente con asombro.","fact":"Una de las salas más queridas de Parque Explora."}}}};
+const UI = {
+  en: {by: "View by", lens: {all: "All", type: "Transformation", sector: "Sector", cross: "Both", list: "List"}, pause: "Pause motion", play: "Play motion", hint: "Tap a typology to see the questions it helps answer, or a project to see what it makes possible.", drag: " Drag to rotate.",
+    tagHint: ": what it is and which questions it answers", count: n => n === 1 ? "1 project" : `${n} projects`, clear: "Clear filters", questions: "Questions it helps answer", challenge: "The challenge", enables: "What it makes possible", none: "No project matches both filters. Remove one to see the field again.",
+    close: "Close", see: "See what each one makes possible", and: " and ", transf: "The transformation it enables", same: "The same transformation in another sector", read: "Read the full case", other: "Other"},
+  es: {by: "Ver por", lens: {all: "Todos", type: "Transformación", sector: "Sector", cross: "Los dos", list: "Lista"}, pause: "Pausar movimiento", play: "Activar movimiento", hint: "Toca una tipología para ver qué preguntas ayuda a resolver, o un proyecto para ver qué hace posible.", drag: " Arrastra para girar.",
+    tagHint: ": qué es y qué preguntas resuelve", count: n => n === 1 ? "1 proyecto" : `${n} proyectos`, clear: "Quitar filtros", questions: "Preguntas que ayuda a resolver", challenge: "El reto", enables: "Lo que hace posible", none: "Ningún proyecto cumple los dos filtros a la vez. Quita uno para volver a ver el campo.",
+    close: "Cerrar", see: "Ver qué hace posible cada uno", and: " y ", transf: "Transformación que habilita", same: "La misma transformación en otro sector", read: "Leer el caso completo", other: "Otros"}
+};
+const TYPE_KEYS = {"Activate Capabilities": "A", "Build Worlds": "C", "Transform Value": "T", "Imagine Possibilities": "I", "Reveal the Invisible": "R"};
+const SECTORS = {   // the Sheet's industries, grouped so that the field stays readable
+  E: {en: "Energy", es: "Energía", from: ["Energy", "Energy & Construction"]},
+  C: {en: "Culture & museums", es: "Cultura y museos", from: ["Culture & Museums"]},
+  P: {en: "Government", es: "Gobierno", from: ["Government / Public"]},
+  O: {en: "Foundations & NGOs", es: "Fundaciones y ONG", from: ["Third Sector / NGOs"]},
+  K: {en: "Education & science", es: "Educación y ciencia", from: ["Education", "Science - Research"]},
+  M: {en: "Consumer & retail", es: "Consumo y retail", from: ["Retail", "CPG"]},
+  F: {en: "Financial services", es: "Servicios financieros", from: ["Financial Services"]}
+};
+const sectorKey = v => Object.keys(SECTORS).find(k => SECTORS[k].from.includes(v));
+const codes = (l, f) => { const c = [...new Set((l || []).map(f).filter(Boolean))]; return c.length ? c : ["X"]; };   // X = not classified yet
+const fieldData = () => {
+  const y0 = Math.min(...P.map(p => +p.year || 9999));
+  return P.map((p, n) => {
+    const c = (TXT.cases[p.slug] || {})[LANG] || {};
+    return {n, slug: p.slug, name: c.name || p.title, full: p.title, d: p.sub || "", t: codes(p.type, v => TYPE_KEYS[v])[0], t2: (TXT.cases[p.slug] || {}).secondary ? 1 : 0, s: codes(p.industry, sectorKey), b: c.challenge || "", a: c.enables || "", x: c.fact || "", c: (p.client || []).join(", "), y: +p.year || y0};
+  });
+};
+const VIEW = {lens: "all"};   // remembered while the visitor moves between Work and a case
+let live = null;
+window.initField = function(){
+  live && live.abort(); live = null;
+  if (!document.querySelector("#fx") || !P.length) return;
+  live = new AbortController(); mount(live.signal);
+};
+function mount(signal){
+const U=UI[LANG]||UI.en,P=fieldData(),TY={},SE={};
+for(const t of TXT.types){const k=TYPE_KEYS[t.type],v=t[LANG]||t.en;TY[k]={n:v.name,k:v.short,d:v.about,q:v.questions}}
+if(P.some(p=>p.t==='X'))TY.X={n:U.other,k:U.other,d:'',q:[]};
+for(const k in SECTORS)if(P.some(p=>p.s.includes(k)))SE[k]=SECTORS[k][LANG]||SECTORS[k].en;
+if(P.some(p=>p.s[0]==='X'))SE.X=U.other;
+document.querySelector('#fx-lens').innerHTML=`<span>${U.by}</span>`+Object.entries(U.lens).map(([k,l])=>`<button data-l="${k}">${l}</button>`).join('');
+document.querySelector('#fx-lens').setAttribute('aria-label',U.by);
+document.querySelector('#fx-pau').textContent=U.pause;
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const stage=$('#fx-stage'),dlg=$('#fx-dlg'),S={lens:VIEW.lens,t:null,s:null};
+const hit=p=>(!S.t||p.t===S.t)&&(!S.s||p.s[0]===S.s);
+
+
+// Cada proyecto tiene un solo nodo.
+const GK=Object.keys(TY);   // typologies present, in reading order
+const nodes=[];
+for(const p of P){
+  const el=document.createElement('button');
+  el.className='nd';
+  el.innerHTML=`<span class="dot"></span><b>${esc(p.name)}</b>`;
+  el.setAttribute('aria-label',p.name);
+  el.onclick=()=>{if(!sky.dragged())open(p)};
+  stage.append(el);nodes.push({p,el});
+}
+let heads=[];
+const head=(html,x,y,w,cls,fn,on)=>{const h=document.createElement(fn?'button':'div');h.className='hd '+cls;h.innerHTML=html;h.box=[x,y,w];h.style.cssText=`transform:translate(${x}px,${y}px);width:${w}px;opacity:0`;if(fn){h.onclick=fn;h.setAttribute('aria-pressed',!!on)}stage.append(h);heads.push(h);setTimeout(()=>h.style.opacity=1,30)};
+const put=(n,x,y,w)=>{n.x=x;n.y=y;n.el.style.transform=`translate(${x}px,${y}px)`;n.el.style.width=w+'px';n.el.classList.toggle('flip',x>stage.clientWidth*.5)};
+const sortN=a=>a.sort((a,b)=>b.p.y-a.p.y);
+
+// ---------- supernova: una esfera y 48 cuerpos; ángulo = tipología, distancia = tiempo ----------
+const Y0=Math.min(...P.map(p=>p.y)),Y1=Math.max(Y0+1,...P.map(p=>p.y));
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const sky=(()=>{
+const S0={glow:.65,size:.75,sun:.55,move:1,dust:.5,grain:.75};
+const TAU=Math.PI*2,mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t)),rgb=(c,a=1)=>`rgba(${c},${a})`;
+const Y=[253,238,61],M=[226,224,206],K=[34,34,34];
+const sprite=(n,f)=>{const c=document.createElement('canvas');c.width=c.height=n;f(c.getContext('2d'),n/2);return c};
+const ball=c=>sprite(160,(x,h)=>{const q=x.createRadialGradient(h*.5,h,h*.05,h*.85,h,h*1.12);q.addColorStop(0,rgb(mix(c,[255,255,255],.75)));q.addColorStop(.35,rgb(c));q.addColorStop(.75,rgb(mix(c,K,.45)));q.addColorStop(1,rgb(mix(c,K,.78)));x.fillStyle=q;x.beginPath();x.arc(h,h,h-1,0,TAU);x.fill()});
+const halo=c=>sprite(256,(x,h)=>{const q=x.createRadialGradient(h,h,0,h,h,h);[[0,.85],[.12,.5],[.28,.22],[.5,.08],[.75,.02],[1,0]].forEach(([p,a])=>q.addColorStop(p,rgb(c,a)));x.fillStyle=q;x.fillRect(0,0,h*2,h*2)});
+const tones=[0,.33,.66,1].map(t=>{const c=mix(M,Y,t);return{b:ball(c),h:halo(c)}});
+const sunB=sprite(400,(x,h)=>{const q=x.createRadialGradient(h*.8,h*.72,h*.05,h,h,h);q.addColorStop(0,'#FFFDE8');q.addColorStop(.35,'#FEF487');q.addColorStop(.72,rgb(Y));q.addColorStop(.94,'#EBD92B');q.addColorStop(1,'#D9C61C');x.fillStyle=q;x.beginPath();x.arc(h,h,h-1,0,TAU);x.fill()});
+
+// ---------- grano: la luz de cada esfera se reduce a cuatro tonos con dither de Bayer y ruido ----------
+const BY=(()=>{let m=[[0]];while(m.length<8){const n=m.length;m=Array.from({length:n*2},(_,y)=>Array.from({length:n*2},(_,x)=>4*m[y%n][x%n]+[[0,2],[3,1]][y/n|0][x/n|0]))}return m.map(r=>r.map(v=>(v+.5)/64-.5))})();
+const NZ=Array.from({length:4096},()=>Math.random()-.5);
+const speck=(cv2,n,lum,pal)=>{const x=cv2.getContext('2d'),im=x.createImageData(n,n),h=n/2;for(let j=0;j<n;j++)for(let i=0;i<n;i++){const u=(i+.5-h)/h,v=(j+.5-h)/h,q=u*u+v*v;if(q>1)continue;const w=Math.sqrt(1-q),l=lum(u,v,w)*3+BY[j&7][i&7]*1.05+NZ[(j*67+i*13+n*31)&4095]*.45,c=pal[Math.max(0,Math.min(3,Math.round(l)))],o=(j*n+i)*4;im.data[o]=c[0];im.data[o+1]=c[1];im.data[o+2]=c[2];im.data[o+3]=255}x.putImageData(im,0,0);return cv2};
+const pals=[0,.33,.66,1].map(t=>{const c=mix(M,Y,t);return[mix(c,K,.86),mix(c,K,.5),c,mix(c,[255,255,255],.8)]}),memo=new Map();
+// esfera pequeña: se guarda una por tamaño, tono y dirección de la luz
+const grainy=(r,tn,ang)=>{const n=Math.max(7,Math.round(r*2/1.5)),a=((Math.round(ang/TAU*24)%24)+24)%24,k=n*1000+tn*100+a;let c=memo.get(k);if(!c){c=document.createElement('canvas');c.width=c.height=n;const lx=Math.cos(a/24*TAU)*.8,ly=Math.sin(a/24*TAU)*.8;speck(c,n,(u,v,w)=>.1+.82*Math.max(0,u*lx+v*ly+w*.6),pals[tn]);memo.set(k,c)}return c};
+// esfera central: su superficie hierve despacio
+const sunC=document.createElement('canvas'),sunP=[[196,176,20],[232,214,42],Y,[255,253,226]];let sunT=-9;
+const sunGrain=(r,T)=>{const n=Math.max(20,Math.round(r*2/2));if(Math.abs(T-sunT)>.16||sunC.width!==n){sunT=T;if(sunC.width!==n)sunC.width=sunC.height=n;speck(sunC,n,(u,v,w)=>{const f=Math.sin(u*5/(w+.6)+T*.35+Math.sin(v*4-T*.22)*1.6)*Math.sin(v*5/(w+.6)-T*.28+Math.sin(u*3+T*.18)*1.8);return .2+.62*Math.max(0,-.28*u-.36*v+.88*w)+.13*f},sunP)}return sunC};
+
+
+const cv=$('#fx-cv'),g=cv.getContext('2d'),field=$('#fx-field'),TK=['A','C','T','I','R'];
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,gs=()=>(rnd()+rnd()+rnd()+rnd()-2);
+const rad=y=>.3+.82*(y-Y0)/(Y1-Y0),B=nodes.map(n=>{
+  const p=n.p,l=P.filter(q=>q.t===p.t).sort((a,b)=>a.y-b.y),w=Math.min(3,p.t2+p.s.length),k=TK.indexOf(p.t);
+  return{n,p,w,k:k<0?p.n%5:k,j:l.indexOf(p),el:n.el,ph:rnd()*TAU,tn:Math.floor((p.y-Y0)/(Y1-Y0)*3.75),v:.75+rnd()*.5,h:gs(),q:gs(),rn:rnd()}});
+const D=Array.from({length:1800},()=>({b:B[rnd()*B.length|0],x:gs()*.17,y:gs()*.1,z:gs()*.17,s:rnd()<.12?1.7:rnd()<.5?1.1:.7,a:.2+rnd()*.5}));
+const F=Array.from({length:200},()=>({x:rnd(),y:rnd(),s:rnd()<.1?1.5:.8,a:.12+rnd()*.35,p:rnd()*TAU}));
+let mode='',T=0,yaw=.35,pit=.62,W=0,H=0,U=1,ox=0,oy=24,fw=0,ch=0,A=0,t0=0,last=0,seen=true,run=!still,req=0,drag=null,moved=false,hov=null,gi=0,ga=.1*TAU-.1;
+const tags=TK.map((k,i)=>{const e=document.createElement('button');e.className='tag';e.setAttribute('aria-label',TY[k].n+U.tagHint);e.onclick=()=>{if(!moved)openType(k)};e.onpointerenter=v=>{if(v.pointerType==='mouse')hov=e};e.onpointerleave=e.onblur=()=>{hov=null};e.onfocus=()=>{if(e.matches(':focus-visible'))hov=e};e.innerHTML=TY[k].n.replace(' ','<br>');stage.append(e);return{e,i}});
+const yrs=[...new Set([0,1,2,3].map(i=>Math.round(Y0+(Y1-Y0)*i/3)))].map(y=>{const e=document.createElement('div');e.className='tag yr';e.textContent=y;stage.append(e);return{e,y}});
+function goal(b){const r=rad(b.p.y)+b.q*.03,a=b.k/5*TAU+((b.j*2.618)%1-.5)*.8+Math.sin(T*.25*b.v+b.ph)*.035-(r-.7)*.35;return[Math.cos(a)*r,b.h*.09+Math.sin(T*.3+b.ph)*.015,Math.sin(a)*r]}
+const proj=(x,y,z)=>{const c=Math.cos(yaw),s=Math.sin(yaw),X=x*c-z*s,Z=x*s+z*c,cp=Math.cos(pit),sp=Math.sin(pit),d=-(Z*cp+y*sp),m=1/(1+d*.22);return[W/2+X*U*m,H/2-(y*cp-Z*sp)*U*m,d,m]};
+const dims=new Map(),place=(e,x,y)=>{let d=dims.get(e);if(!d||!d[0])dims.set(e,d=[e.offsetWidth,e.offsetHeight]);const X=Math.max(-8,Math.min(W-d[0]+8,x-d[0]/2)),Y=Math.max(-14,Math.min(H-d[1]+24,y-d[1]/2));e.style.transform=`translate(${X}px,${Y}px)`;return[X,Y,...d]};
+document.fonts?.ready.then(()=>dims.clear());
+const gapA=()=>{const f=i=>Math.sin((i+.5)/5*TAU-.1+yaw);let m=gi;for(let i=0;i<5;i++)if(f(i)>f(m)+.12)m=i;gi=m;let d=((m+.5)/5*TAU-.1-ga)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;return ga+=d*.012};
+const spot=()=>{for(const b of B){const q=goal(b);b.x=q[0];b.y=q[1];b.z=q[2];b.s=proj(...q);b.n.x=b.s[0]-14;b.n.y=b.s[1]-14}};
+// los nombres se turnan: cuatro a la vez, en orden al azar, y nadie repite hasta que pasaron todos
+const NR={on:[],q:[],t:0,gap:0};
+function names(dt,boxes,ok){
+  const cut=(a,c)=>a[0]<c[0]+c[2]&&c[0]<a[0]+a[2]&&a[1]<c[1]+c[3]&&c[1]<a[1]+a[3];
+  const box=b=>{b.bw=b.bw||b.el.querySelector('b').offsetWidth;const R=b.r+8;return[b.s[0]>W*.62?b.s[0]-R-b.bw:b.s[0]+R,b.s[1]-10,b.bw,20]};
+  const off=b=>{b.el.classList.remove('main');NR.on.splice(NR.on.indexOf(b),1);if(b.life>3.5)NR.q.unshift(b)};
+  NR.t+=dt;NR.gap-=dt;
+  for(const b of[...NR.on]){b.life-=dt;const o=box(b);if(b.life<=0||!ok(b)||boxes.some(c=>cut(o,c)))off(b);else boxes.push(o)}
+  const first=!NR.on.length;
+  while(NR.on.length<4&&(first||NR.gap<=0)){
+    const inQ=new Set(NR.q),pool=B.filter(ok);if(!pool.some(b=>inQ.has(b)&&!NR.on.includes(b))){const l=pool.filter(b=>!inQ.has(b)&&!NR.on.includes(b));for(let i=l.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[l[i],l[j]]=[l[j],l[i]]}NR.q.push(...l)}
+    const free=b=>{const o=box(b);return ok(b)&&!NR.on.includes(b)&&o[0]>4&&o[0]+o[2]<W-4&&!boxes.some(c=>cut(o,c))&&!B.some(c=>c!==b&&cut(o,[c.s[0]-c.r,c.s[1]-c.r,c.r*2,c.r*2]))};
+    const c=NR.q.filter(free),b=c.find(b=>!NR.on.some(n=>n.k===b.k))||c[0];if(!b){NR.gap=.4;break}
+    NR.q.splice(NR.q.indexOf(b),1);b.life=first?3+NR.on.length*1.4:5.6;b.el.classList.add('main');NR.on.push(b);boxes.push(box(b));NR.gap=1.2;
+  }
+}
+function paint(dt){
+  const on=mode==='all',go=on&&(still||performance.now()-t0>950);
+  if(!hov){T+=dt*S0.move;if(!drag)yaw+=dt*S0.move*.05}
+  A+=((go?1:0)-A)*(dt?Math.min(1,dt*(go?3:9)):1);if(A<.004)A=0;
+  g.clearRect(0,0,fw,ch);g.globalCompositeOperation='source-over';
+  g.fillStyle='#F4F4EE';for(const f of F){g.globalAlpha=f.a*(.75+.25*Math.sin(T*1.3+f.p));g.fillRect(f.x*fw,f.y*ch,f.s,f.s)}
+  stage.classList.toggle('live',go);
+  if(!A){g.globalAlpha=1;return}
+  if(on)spot();
+  g.save();g.translate(ox,oy);
+  g.strokeStyle='#F4F4EE';g.lineWidth=1.2;g.setLineDash([3,10]);g.globalAlpha=.34*A;for(const{y}of yrs){g.beginPath();for(let i=0;i<=90;i++){const a=i/90*TAU,q=proj(Math.cos(a)*rad(y),0,Math.sin(a)*rad(y));g.lineTo(q[0],q[1])}g.stroke()}g.setLineDash([]);
+  g.globalCompositeOperation='lighter';const c=Math.cos(T*.15),s=Math.sin(T*.15);
+  for(let i=0;i<D.length*S0.dust;i++){const d=D[i],q=proj(d.b.x+d.x*c-d.z*s,d.b.y+d.y,d.b.z+d.x*s+d.z*c);g.globalAlpha=d.a*.7*A*(hit(d.b.p)?1:.15);g.fillStyle=d.b.tn>1?'#FDEE3D':'#E2E0CE';g.fillRect(q[0],q[1],d.s*q[3],d.s*q[3])}
+  const gl=S0.glow,cx=W/2,cy=H/2,sr=U*.2*S0.sun*(1+.018*Math.sin(T*1.1));
+  const sun=()=>{g.globalCompositeOperation='lighter';g.globalAlpha=gl*.95*A;const h=sr*(3+4.5*gl);g.drawImage(tones[3].h,cx-h,cy-h,h*2,h*2);g.globalCompositeOperation='source-over';g.globalAlpha=A;g.drawImage(sunB,cx-sr,cy-sr,sr*2,sr*2);if(S0.grain){g.globalAlpha=A*S0.grain;g.imageSmoothingEnabled=false;g.drawImage(sunGrain(sr,T),cx-sr,cy-sr,sr*2,sr*2);g.imageSmoothingEnabled=true}};
+  let done=false;
+  for(const b of [...B].sort((a,b)=>b.s[2]-a.s[2])){
+    if(!done&&b.s[2]<0){sun();done=true}
+    const[x,y,z,m]=b.s,ok=hit(b.p)?1:.16,f=b===hov,r=b.r=Math.max(2.5,Math.max(U*.021,4.6)*(1+S0.size*([0,-.5,.4,1.35][b.w]+b.rn*.3))*m),near=.62+.38*Math.min(1,Math.max(0,(1.2-z)/2.4));
+    g.globalCompositeOperation='lighter';g.globalAlpha=Math.min(1,gl*near*(f?1.6:.9)*(1+.12*Math.sin(T*1.4*b.v+b.ph)))*A*ok;const h=r*(2.4+3.6*gl)*(f?1.35:1);g.drawImage(tones[b.tn].h,x-h,y-h,h*2,h*2);
+    g.globalCompositeOperation='source-over';g.globalAlpha=A*ok;g.save();g.translate(x,y);g.rotate(Math.atan2(cy-y,cx-x)+Math.PI);g.drawImage(tones[b.tn].b,-r,-r,r*2,r*2);g.restore();
+    if(S0.grain){g.globalAlpha=A*ok*S0.grain;g.imageSmoothingEnabled=false;g.drawImage(grainy(r,b.tn,Math.atan2(cy-y,cx-x)),x-r,y-r,r*2,r*2);g.imageSmoothingEnabled=true}
+    if(go){b.el.style.transform=`translate(${b.n.x}px,${b.n.y}px)`;b.el.style.setProperty('--r',r+'px');b.el.classList.toggle('flip',x>W*.62)}
+  }
+  if(!done)sun();g.restore();g.globalAlpha=1;
+  if(!go)return;
+  stage.classList.toggle('sel',!!S.t);for(const t of tags)t.e.classList.toggle('on',S.t===TK[t.i]);
+  const boxes=[];
+  for(const t of tags){const a=t.i/5*TAU-.2,q=proj(Math.cos(a)*1.33,0,Math.sin(a)*1.33);boxes.push(place(t.e,q[0],q[1]))}
+  const a=gapA();for(const t of yrs){const r=rad(t.y),q=proj(Math.cos(a)*r,0,Math.sin(a)*r);boxes.push(place(t.e,q[0],q[1]))}
+  boxes.push([cx-sr,cy-sr,sr*2,sr*2]);
+  names(hov?0:dt,W<700?[[-9e3,-9e3,2e4,2e4]]:boxes,b=>hit(b.p));
+}
+function loop(now){req=0;if(!run||!seen||signal.aborted)return;const dt=Math.min(.05,(now-last)/1000||.016);last=now;paint(dt);req=requestAnimationFrame(loop)}
+const kick=()=>{if(!req&&run&&seen){last=performance.now();req=requestAnimationFrame(loop)}else if(!run)paint(0)};
+stage.addEventListener('pointerdown',e=>{if(mode==='all'){drag=[e.clientX,e.clientY,yaw,pit];moved=false}});
+addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(Math.abs(dx)+Math.abs(dy)>6)moved=true;if(moved){yaw=drag[2]-dx*.006;if(e.pointerType==='mouse')pit=Math.max(.2,Math.min(1.45,drag[3]+dy*.005));kick()}},{signal});
+for(const v of['pointerup','pointercancel'])addEventListener(v,()=>{drag=null},{signal});
+for(const b of B){b.el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hov=b});b.el.addEventListener('pointerleave',()=>{hov=null});b.el.addEventListener('focus',()=>{if(b.el.matches(':focus-visible'))hov=b});b.el.addEventListener('blur',()=>{hov=null})}
+const vo=new IntersectionObserver(e=>{seen=e[0].isIntersecting;kick()});vo.observe(field);signal.addEventListener('abort',()=>vo.disconnect());
+const pb=$('#fx-pau');pb.onclick=()=>{run=!run;pb.textContent=run?U.pause:U.play;kick()};if(still)pb.textContent=U.play;
+return{dragged:()=>moved,free(){hov=drag=null},
+  // posiciones de llegada para que los nodos vuelen hasta su órbita
+  enter(w,h){W=w;H=h;if(w<700){pit=1.05;U=Math.min(w*.4,h*.37)}else{pit=.62;U=Math.min(w*.38,h*.6)}spot();return B},
+  scene(m,w,h){if(m!==mode||w!==W)t0=performance.now();mode=m;W=w;H=h;fw=field.clientWidth;ox=(fw-w)/2;ch=h+96;const d=Math.min(2,devicePixelRatio||1);cv.width=fw*d;cv.height=ch*d;cv.style.width=fw+'px';cv.style.height=ch+'px';g.setTransform(d,0,0,d,0,0);dims.clear();hov=null;
+    if(!run){A=0;t0=0;paint(0);if(m==='all')setTimeout(()=>paint(0),1000)}kick()}};
+})();
+
+function draw(){
+  const W=stage.clientWidth,L=S.lens;let H=0;if(!W||signal.aborted)return;
+  heads.forEach(h=>h.remove());heads=[];
+  stage.className=L==='all'?'pts big':L==='cross'?'pts':'';
+  if(L==='type'||L==='sector'){
+    const key=L==='type'?'t':'s',of=p=>key==='t'?p.t:p.s[0],names=L==='type'?Object.fromEntries(Object.entries(TY).map(([k,v])=>[k,v.n])):SE;
+    const G=Object.keys(names).map(k=>({k,l:sortN(nodes.filter(n=>of(n.p)===k))})).filter(g=>g.l.length).sort((a,b)=>b.l.length-a.l.length);
+    const nc=W<700?2:W<1000?3:key==='t'?5:4,gap=W<700?12:24,cw=(W-gap*(nc-1))/nc,col=Array(nc).fill(0);
+    for(const g of G){
+      const c=col.indexOf(Math.min(...col)),x=c*(cw+gap),y=col[c];
+      head(`${names[g.k]}<small>${U.count(g.l.length)}</small>`,x,y,cw,'',()=>key==='t'?openType(g.k):pick({[key]:S[key]===g.k?null:g.k}),S[key]===g.k);
+      const hh=Math.max(heads.at(-1).offsetHeight,76)+6;
+      g.l.forEach((n,i)=>put(n,x,y+hh+i*28,cw));
+      col[c]=y+hh+g.l.length*28+32;
+    }
+    H=Math.max(...col)-32;
+  }else if(L==='cross'){
+    const ts=GK,m=W<900,lw=m?0:190,cw=(W-lw)/ts.length,step=m?20:28;let y=0;
+    ts.forEach((t,i)=>head(m?TY[t].k:TY[t].n,lw+i*cw,0,cw-(m?4:16),'mini',()=>openType(t),S.t===t));
+    y=Math.max(...heads.map(h=>h.offsetHeight))+20;
+    for(const s in SE){if(!P.some(p=>p.s[0]===s))continue;
+      head(SE[s],0,y,W,'mini rw',()=>pick({s:S.s===s?null:s}),S.s===s);
+      const y0=y+(m?30:8),per=Math.max(1,Math.floor((cw-8)/step));let mx=1;
+      ts.forEach((t,i)=>{const c=sortN(nodes.filter(n=>n.p.s[0]===s&&n.p.t===t));c.forEach((n,j)=>put(n,lw+i*cw+(j%per)*step-(m?6:0),y0+(j/per|0)*step,28));mx=Math.max(mx,Math.ceil(c.length/per))});
+      y=y0+mx*step+16;
+    }
+    H=y;
+  }else{
+    H=W<700?W*1.4:Math.min(680,W*.56);
+    for(const b of sky.enter(W,H))put(b.n,b.n.x,b.n.y,28);
+  }
+  stage.style.height=H+'px';sky.scene(L,W,H);
+  nodes.forEach(n=>n.el.classList.toggle('off',!hit(n.p)));
+  
+}
+function list(){
+  const any=S.t||S.s,out=$('#fx-out');out.parentElement.hidden=!any||S.lens==='list';if(!any){out.innerHTML='';return}
+  const l=P.filter(hit).sort((a,b)=>b.y-a.y),t=TY[S.t];
+  out.innerHTML=`<div class="oh"><div><h2>${[S.t&&t.n,S.s&&SE[S.s]].filter(Boolean).map(esc).join('<br>')}</h2>
+  <p>${t?esc(t.d)+' ':''}${U.count(l.length)}.</p><button class="clr" id="fx-clr">${U.clear}</button></div>
+  ${t&&t.q.length?`<ul class="qs" aria-label="${U.questions}">${t.q.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>`:''}</div>
+  ${l.map(p=>`<button class="it" data-n="${p.n}"><span><strong>${esc(p.name)}</strong><small>${esc([p.c,p.y].filter(Boolean).join(', '))}</small></span><span>${p.b?`<i>${U.challenge}</i>${esc(p.b)}`:esc(p.d)}</span><span class="aft">${p.a?`<i>${U.enables}</i>${esc(p.a)}`:''}${p.x?`<small class="fx">${esc(p.x)}</small>`:''}</span></button>`).join('')||`<p>${U.none}</p>`}`;
+  $('#fx-clr').onclick=()=>pick({t:null,s:null});
+}
+function pick(o){Object.assign(S,o);draw();list()}
+// panel de una tipología: qué es, qué preguntas resuelve y sus proyectos
+let keep=false;
+function openType(t){
+  const T=TY[t],l=P.filter(p=>p.t===t).sort((a,b)=>b.y-a.y);
+  keep=false;S.s=null;pick({t});sky.free();dlg.classList.add('ty');
+  dlg.innerHTML=`<div><button class="x">${U.close}</button><div><h2>${esc(T.n)}</h2><p>${esc(T.d)}</p></div>
+  ${T.q.length?`<div class="chg"><h3>${U.questions}</h3>${T.q.map(q=>`<p>${esc(q)}</p>`).join('')}</div>`:''}
+  <div><h3>${U.count(l.length)}</h3><div class="rel" style="margin-top:8px">${l.map(q=>`<button data-p="${q.n}">${esc(q.name)}</button>`).join('')}</div></div>
+  <button class="hn-btn see" style="align-self:flex-start">${U.see}</button></div>`;
+  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+}
+dlg.addEventListener('close',()=>{dlg.classList.remove('ty');if(!keep&&S.t)pick({t:null});keep=false});
+function open(p){sky.free();if(!dlg.open)keep=true;
+  const near=P.filter(q=>q!==p&&q.t===p.t&&!q.s.some(s=>p.s.includes(s))).slice(0,3);
+  dlg.innerHTML=`<div><button class="x">${U.close}</button><div><h2>${esc(p.full)}</h2><p style="font-size:16px">${esc([p.c,p.y,p.s.map(s=>SE[s]).join(U.and)].filter(Boolean).join(', '))}</p></div>
+  ${!p.a&&p.d?`<p>${esc(p.d)}</p>`:''}
+  ${p.b?`<div><h3>${U.challenge}</h3><p>${esc(p.b)}</p></div>`:''}
+  ${p.a?`<div class="chg"><h3>${U.enables}</h3><p>${esc(p.a)}</p>${p.x?`<p style="font:400 16px/1.45 var(--font-body);margin-top:16px;color:#FDEE3D">${esc(p.x)}</p>`:''}</div>`:''}
+  <div><h3>${U.transf}</h3><div class="rel" style="margin-top:8px">${`<button data-t="${p.t}">${esc(TY[p.t].n)}</button>`}</div></div>
+  ${near.length?`<div><h3>${U.same}</h3><div class="rel" style="margin-top:8px">${near.map(q=>`<button data-p="${q.n}">${esc(q.name)}</button>`).join('')}</div></div>`:''}
+  <a class="hn-btn" style="align-self:flex-start" href="#/work/${encodeURIComponent(p.slug)}">${U.read}</a></div>`;
+  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+}
+dlg.onclick=e=>{const b=e.target.closest('button');if(e.target===dlg||b?.className==='x')dlg.close();else if(b?.dataset.p)open(P.find(p=>p.n==b.dataset.p));else if(b?.dataset.t){openType(b.dataset.t)}else if(b?.classList.contains('see')){keep=true;dlg.close();$('#fx-out').parentElement.scrollIntoView({behavior:still?'auto':'smooth'})}};
+const lens=()=>{const L=VIEW.lens=S.lens,isList=L==='list';$('#fx-lens').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));$('#fx-hint').textContent=U.hint+(L==='all'?U.drag:'');$('#fx-field').hidden=isList;$('#fx-list').hidden=!isList;list();draw()};
+$('#fx-lens').onclick=e=>{const l=e.target.closest('button')?.dataset.l;if(l){S.lens=l;sky.free();lens()}};
+$('#fx-out').onclick=e=>{const b=e.target.closest('.it');if(b)open(P.find(p=>p.n==b.dataset.n))};
+let lw=0;const ro=new ResizeObserver(()=>{if(stage.clientWidth!==lw){lw=stage.clientWidth;draw()}});ro.observe(stage);signal.addEventListener('abort',()=>ro.disconnect());
+lens();
+document.fonts?.ready.then(draw);
+}
+initField();
+})();
 </script>
 </body></html>

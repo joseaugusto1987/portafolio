@@ -13,10 +13,10 @@
  */
 
 var TOKEN_TTL = 6 * 60 * 60; // seconds
-var VERSION = '2026-12-27.1'; // bump when you change this file; the admin warns if the deployed version is older
+var VERSION = '2026-12-27.2'; // bump when you change this file; the admin warns if the deployed version is older
 
 var SCHEMA = {
-  Projects:   ['order','status','slug','title','sub','year','client','industry','type','role','country','highlight','link','texture','cover','excerpt','body_html','title_es','sub_es','excerpt_es','body_html_es'],
+  Projects:   ['order','status','slug','title','sub','year','client','industry','type','role','country','highlight','link','texture','cover','excerpt','body_html','title_es','sub_es','excerpt_es','body_html_es','type_es'],
   Principles: ['order','title','text','symbol','title_es','text_es'],
   Experience: ['order','title','html','title_es','html_es'],
   Pages:      ['key','value','value_es'],
@@ -239,6 +239,8 @@ function overwrite_(name, rows) {
 function saveAll_(d) {
   if (!d || !d.projects || !d.pages || !d.config) throw new Error('Invalid payload');
   var seen = {};
+  var dict = (d.i18n && d.i18n.es) || {};
+  var typeEs = function (t) { return dict[t] || t; }; // type_es is derived: edit the Spanish names in Translations
   var proj = d.projects.map(function (p, i) {
     if (!p.slug || !p.title) throw new Error('Case #' + (i + 1) + ' needs a title and slug');
     if (seen[p.slug]) throw new Error('Duplicate slug: ' + p.slug);
@@ -248,7 +250,8 @@ function saveAll_(d) {
       (p.client || []).join(' | '), (p.industry || []).join(' | '), (p.type || []).join(' | '),
       (p.role || []).join(' | '), (p.country || []).join(' | '), !!p.highlight, p.link || '',
       p.texture || 'halftone', p.cover || '', p.excerpt || '', p.html || '',
-      (p.es && p.es.title) || '', (p.es && p.es.sub) || '', (p.es && p.es.excerpt) || '', (p.es && p.es.html) || ''];
+      (p.es && p.es.title) || '', (p.es && p.es.sub) || '', (p.es && p.es.excerpt) || '', (p.es && p.es.html) || '',
+      (p.type || []).map(typeEs).join(' | ')];
   });
   var A = d.pages.approach, B = d.pages.about, T = d.pages.thinking, H = d.pages.home, C = d.config;
   var j = function (a) { return (a || []).join('\n'); };
@@ -274,7 +277,6 @@ function saveAll_(d) {
     ['name', C.name, ''], ['role', C.role, ''], ['clients', (C.clients || []).join(' | '), ''], ['disciplines', (C.disciplines || []).join(' | '), (EC.disciplines || []).join(' | ')],
     ['substack', C.substack, ''], ['linkedin', C.linkedin, ''], ['email', C.email, ''], ['date', C.date, '']
   ]);
-  var dict = (d.i18n && d.i18n.es) || {};
   overwrite_('Translations', Object.keys(dict).map(function (k) { return [k, dict[k]]; }));
 }
 

@@ -202,17 +202,38 @@ MQ = """</div>
   """
 html = html[:_m.start()] + MQ + html[_m.end():]
 
+# the home goes from the writing straight to the clients: Practice and Principles are not on it (the principles stay in Approach)
+_a = html.index('    ${sec(4, "Practice"'); _b = html.index('  <section class="clients-s s-space">', _a)
+html = html[:_a] + "    </div>\n" + html[_b:]
+for o, n in [("06 — Clients & partners", "04 — Clients & partners"), ('<span class="t-meta">07 — Next</span>\n    <h2>Let\'s design', '<span class="t-meta">05 — Next</span>\n    <h2>Let\'s design')]:
+    assert html.count(o) == 1, o
+    html = html.replace(o, n, 1)
+
+# About: the quote and the lists must survive the way they are written in the Sheet (colon instead of dash, "; " instead of one per line)
+for o, n in [
+    ("  const A = PG.about;\n", """  const A = PG.about;
+  const lines = l => l.length === 1 ? l[0].split(/;\\s+/) : l;
+  const [first, ...more] = String(A.quote || "").split(/(?<=[.!?])\\s+/), cut = first.match(/^(.*?)(\\s+—\\s+|:\\s+)(.+)$/);
+"""),
+    ("""<p>${esc(A.quote.split(" — ")[0])} — <span class="hl">${esc(A.quote.split(" — ")[1].split(".")[0])}.</span></p>
+    <p class="rest">${esc(A.quote.split(". ").slice(1).join(". "))}</p>""", """<p>${cut ? `${esc(cut[1] + cut[2])}<span class="hl">${esc(cut[3])}</span>` : esc(first)}</p>
+    <p class="rest">${esc(more.join(" "))}</p>"""),
+    ("${A.education.map(", "${lines(A.education).map("), ("${A.certifications.map(", "${lines(A.certifications).map("), ("${A.disciplines.map(", "${lines(A.disciplines).map("),
+]:
+    assert html.count(o) == 1, o
+    html = html.replace(o, n, 1)
+
 # cover photo (duotone) in cards and case band; texture stays as fallback
 CARD_OLD = '<canvas class="ht" data-m="${MOTIF[p.texture] || "dots"}" data-seed="${P.indexOf(p) + 3}"></canvas>'
-CARD_NEW = '${p.cover ? `<img class="duo" referrerpolicy="no-referrer" src="${esc(p.cover)}" alt="" loading="lazy" data-k="card" data-t="${esc(p.texture)}" data-s="${P.indexOf(p) + 3}">` : `' + CARD_OLD + '`}'
+CARD_NEW = '${p.cover ? `<img class="duo orig" referrerpolicy="no-referrer" src="${esc(p.cover)}" alt="" loading="lazy" data-k="card" data-t="${esc(p.texture)}" data-s="${P.indexOf(p) + 3}">` : `' + CARD_OLD + '`}'
 BAND_OLD = '<canvas data-hn-texture="${p.texture}" data-tone="ink" data-seed="${i + 7}"></canvas>'
-BAND_NEW = '${p.cover ? `<img class="duo" referrerpolicy="no-referrer" src="${esc(p.cover)}" alt="" data-k="band" data-t="${esc(p.texture)}" data-s="${i + 7}">` : `' + BAND_OLD + '`}'
+BAND_NEW = '${p.cover ? `<img class="duo orig" referrerpolicy="no-referrer" src="${esc(p.cover)}" alt="" data-k="band" data-t="${esc(p.texture)}" data-s="${i + 7}">` : `' + BAND_OLD + '`}'
 assert CARD_OLD in html and BAND_OLD in html
 html = html.replace(CARD_OLD, CARD_NEW).replace(BAND_OLD, BAND_NEW)
 DUO = """<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="hn-duo" color-interpolation-filters="sRGB">
 <feColorMatrix type="matrix" values="0.33 0.5 0.17 0 0  0.33 0.5 0.17 0 0  0.33 0.5 0.17 0 0  0 0 0 1 0"/>
 <feComponentTransfer><feFuncR type="table" tableValues="0.133 0.992"/><feFuncG type="table" tableValues="0.133 0.933"/><feFuncB type="table" tableValues="0.133 0.239"/></feComponentTransfer></filter></defs></svg>
-<style>.duo{filter:url(#hn-duo);width:100%;height:100%;object-fit:cover;display:block}.band .duo{position:absolute;inset:0}.card .viz .duo{position:absolute;inset:0}.duo-ht{filter:none!important}</style>
+<style>.duo{filter:url(#hn-duo);width:100%;height:100%;object-fit:cover;display:block}.band .duo{position:absolute;inset:0}.card .viz .duo{position:absolute;inset:0}.duo-ht,.duo.orig{filter:none!important}.card .viz .duo.orig~.num,.card .viz .duo.orig~.tex{background:var(--hn-deep-space);padding:2px 6px;opacity:1}</style>
 """
 html = html.replace("<body class=\"s-space\">", "<body class=\"s-space\">\n" + DUO, 1)
 
@@ -313,6 +334,8 @@ FAV = "data:image/png;base64," + base64.b64encode((HERE / "favicon.png").read_by
 html = html.replace("</head>", '<link rel="icon" type="image/png" href="' + FAV + '">\n<link rel="apple-touch-icon" href="' + FAV + '">\n</head>', 1)
 html = html.replace("</head>", config + "<style>\n" + css + "</style>\n</head>", 1)
 html = html.replace("</body>", "<script>\n" + js + "\n</script>\n</body>", 1)
+sys.path.insert(0, str(HERE / "src")); import integrate_field
+html = integrate_field.apply(html)   # Work: orbits and the other project views
 (HERE / "index.html").write_text(html, encoding="utf8")
 print("index.html", len(html) // 1024, "KB;", len(data["projects"]), "projects")
 

@@ -1,4 +1,4 @@
-/* HIPERNOVA — duotone + halftone for cover photos.
+/* HIPERNOVA — duotone + halftone for cover photos. Project covers carry .orig and keep their original colors.
    <img class="duo"> already shows a smooth yellow/black duotone (CSS filter).
    This upgrades it to a canvas render with halftone dots when the image server allows pixel access (CORS);
    otherwise the smooth duotone simply stays.
@@ -70,7 +70,7 @@ function enhance(img){
   }).catch(() => {});
 }
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ io.unobserve(e.target); enhance(e.target); } }), {rootMargin: "300px"});
-const scan = root => (root.querySelectorAll ? root.querySelectorAll("#app img.duo, img.duo") : []).forEach(i => { if (i.closest("#app") && !done.has(i)) io.observe(i); });
-new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1){ if (n.matches && n.matches("img.duo")) { if (n.closest("#app")) io.observe(n); } else scan(n); } }))).observe(document.body, {childList: true, subtree: true});
+const scan = root => (root.querySelectorAll ? root.querySelectorAll("img.duo:not(.orig)") : []).forEach(i => { if (i.closest("#app") && !done.has(i)) io.observe(i); });
+new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1){ if (n.matches && n.matches("img.duo:not(.orig)")) { if (n.closest("#app")) io.observe(n); } else scan(n); } }))).observe(document.body, {childList: true, subtree: true});
 scan(document);
 })();

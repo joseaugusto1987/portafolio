@@ -22,7 +22,7 @@ Tu papel en este proyecto es ayudarme a **mantener y actualizar el portafolio**:
 ## Estructura del Sheet
 
 **Projects** (una fila por caso). Columnas:
-`order` · `status` (published / draft) · `slug` · `title` · `sub` · `year` · `client` · `industry` · `type` · `role` · `country` · `highlight` (casilla) · `link` · `texture` (halftone, flow, topo, dither, moire, grain, particles) · `cover` (enlace de Drive) · `excerpt` · `body_html` · `title_es` · `sub_es` · `excerpt_es` · `body_html_es`
+`order` · `status` (published / draft) · `slug` · `title` · `sub` · `year` · `client` · `industry` · `type` · `role` · `country` · `highlight` (casilla) · `link` · `texture` (halftone, flow, topo, dither, moire, grain, particles) · `cover` (enlace de Drive) · `excerpt` · `body_html` · `title_es` · `sub_es` · `excerpt_es` · `body_html_es` · `type_es` (se llena sola al guardar, con el español de `Translations`)
 - Listas (`client`, `industry`, `type`, `role`, `country`) se separan con ` | `.
 - `order` define el orden en el sitio (1 = primero = más reciente).
 - `highlight` marcado = aparece en *Selected work* del home.
