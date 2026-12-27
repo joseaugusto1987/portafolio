@@ -265,7 +265,6 @@ a{text-decoration:none}
 .phead h1{font:700 clamp(56px,11vw,176px)/.88 var(--font-display);letter-spacing:-.05em;text-transform:uppercase;margin:24px 0 28px}
 .phead .t-lead{max-width:640px;margin:0}
 .phead.s-energy{position:relative;overflow:hidden}
-.phead .corner{position:absolute;right:0;top:0;bottom:0;width:34%}
 
 /* ---------- work controls ---------- */
 .ctrl{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:flex-start;padding:24px 0;border-top:var(--border-bold);border-bottom:1px solid var(--line-soft);margin-bottom:32px}
@@ -391,7 +390,6 @@ a{text-decoration:none}
   .ftr-in{grid-template-columns:1fr}
   .ftr nav{justify-content:flex-start}
   .cta .sym{opacity:.25;right:-120px}
-  .phead .corner{display:none}
 }
 @media print{.hdr,.ctrl,.next,.ftr nav{display:none}}
 </style>
@@ -560,9 +558,8 @@ window.HN_CONFIG = { API_URL: "https://script.google.com/macros/s/AKfycbzM2hXL26
 .hero-d .hn-btn.outline{border-color:#F4F4EE;color:#F4F4EE}
 .hero-d .hn-btn.outline:hover{background:#F4F4EE;color:#222}
 .signal{border-top:1px solid rgba(244,244,238,.18)}
-/* Spanish words are longer: keep big page titles clear of the corner texture */
+/* Spanish words are longer */
 html[lang="es"] .phead h1{font-size:clamp(40px,7.2vw,140px);overflow-wrap:break-word}
-html[lang="es"] .phead:has(.corner) h1{max-width:64%}
 .lang{display:flex;border:1px solid var(--hn-deep-space);flex:none}
 .lang button{font:500 11px/1 var(--font-mono);letter-spacing:var(--tracking-meta);padding:9px 10px;border:0;background:transparent;color:inherit;cursor:pointer}
 .lang button.on{background:var(--hn-deep-space);color:var(--hn-yellow)}
@@ -629,11 +626,11 @@ html.hn-cursor #adm input,html.hn-cursor #adm textarea,html.hn-cursor #adm [cont
 #fx .s-matter{overflow:clip}#fx [hidden],#fx-list[hidden]{display:none}
 .phead-w{padding:40px 0 36px}.phead-w .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 48px;align-items:end}
 .phead-w .t-meta{grid-column:1/-1}.phead.phead-w h1,html[lang="es"] .phead.phead-w h1{font-size:clamp(52px,6.8vw,104px);max-width:none;margin:8px 0 0}
-.phead-w .t-lead{max-width:none;font-size:17px;padding-right:min(24vw - 24px,max(24px,596px - 26vw))}.phead-w .corner{width:24%}
-@media (max-width:900px){.phead-w .wrap{grid-template-columns:minmax(0,1fr)}.phead-w .t-lead{padding-right:0;font-size:16px}}
+.phead-w .t-lead{max-width:640px;font-size:17px}
+@media (max-width:900px){.phead-w .wrap{grid-template-columns:minmax(0,1fr)}.phead-w .t-lead{font-size:16px}}
 #fx>.s-space{scroll-margin-top:74px}
 #fx-hint{position:absolute;left:max(var(--margin-page),calc(50% - 572px));bottom:24px;margin:0;max-width:52ch;font-size:14px;line-height:1.45;opacity:.75}
-@media (max-width:900px){#fx-hint{position:static;padding:32px 16px 0}.phead-w .corner{display:none}}
+@media (max-width:900px){#fx-hint{position:static;padding:32px 16px 0}}
 html.hn-cursor #fx dialog,html.hn-cursor #fx dialog *{cursor:auto!important}html.hn-cursor #fx dialog :is(a,button){cursor:pointer!important}
 :where(#fx) button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
 :where(#fx) :focus-visible{outline:2px solid var(--hn-yellow);outline-offset:2px}
@@ -1040,7 +1037,7 @@ function work(){
     <span class="t-meta">Index · ${P.length} projects · ${Math.min(...P.map(p => p.year || 9999))}—${Math.max(...P.map(p => p.year || 0))}</span>
     <h1>Work.</h1>
     <p class="t-lead">Strategy, transformation and experience design across energy, financial services, retail, culture, education and the public sector — from science centers to operating models.</p>
-  </div><div class="corner s-matter"><canvas data-hn-texture="topo" data-tone="ink"></canvas></div></section>
+  </div></section>
   <div id="fx" data-nt>
     <section class="s-matter">
       <div class="ctl"><div class="wrap"><div class="set" id="fx-lens" role="group"></div></div></div>
@@ -1181,7 +1178,7 @@ function thinking(){
     <span class="t-meta">04 — Thinking</span>
     <h1>Thinking.</h1>
     <p class="t-lead">${esc(T.lead)}</p>
-  </div><div class="corner s-matter"><canvas data-hn-texture="flow" data-tone="ink"></canvas></div></section>
+  </div></section>
   <div class="wrap">
     ${sec(1, "Substack", `<h2>Hipernova.</h2><p class="t-lead lead-max">${esc(T.substack)}</p><div class="btns">${btn(C.substack || "https://hipernova.substack.com", "Read on Substack", "accent")}</div><div class="posts" id="posts"></div>`)}
     ${sec(2, "Medium", `<h2>Interaction Design Foundation.</h2><p class="t-lead lead-max">${esc(T.medium)}</p>`)}
