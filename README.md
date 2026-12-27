@@ -37,7 +37,7 @@ Cada vez que cambies `Code.gs`: *Implementar → Gestionar implementaciones → 
 
 - **Entrar:** 5 clics seguidos en el logo → contraseña. La sesión dura 6 h; queda un botón “Admin” abajo a la derecha.
 - **Cases:** lista con ordenar (▲▼), destacar en Home (★), publicar/borrador, duplicar, borrar, ver en el sitio.
-- **Editor de caso:** título y subtítulo grandes; barra con estilos predeterminados (Section, Subhead, Text, Quote, listas, negrita, cursiva, link, imagen, video). También: selecciona texto para el menú flotante, **+** en una línea vacía, y atajos `##` `###` `-` `1.` `>` + espacio.
+- **Editor de caso:** título y subtítulo grandes; barra con estilos predeterminados (Section, Subhead, Text, Quote, listas, negrita, cursiva, link, imagen, video). También: selecciona texto para el menú flotante, **+** en una línea vacía, y atajos `##` `###` `-` `1.` `>` + espacio. Las imágenes son las mismas en EN y ES: agregar o quitar una en un idioma la agrega o quita en el otro.
 - **Imágenes:** pega el enlace de Drive (*Compartir → Cualquier persona con el enlace*) o cualquier URL; se convierte solo. Videos: YouTube, Vimeo o Drive.
 - **Site texts:** textos de Home, Approach (principios), About, Thinking y datos de contacto. Si llenas `email`, aparece el botón “Write to me”.
 - **Save to Sheets** (o ⌘/Ctrl+S) escribe todo en el Sheet. También puedes editar el Sheet a mano: la columna `order` manda el orden, `status` = `draft` oculta un caso.
