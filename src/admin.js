@@ -405,7 +405,7 @@ async function importSeed(){
 }
 
 /* ---------------------------------------------------------------- views */
-const coverHTML = p => p.cover ? `<img class="duo" referrerpolicy="no-referrer" src="${ea(p.cover)}" alt=""><button type="button" class="ib" data-act="cover-clear">Remove cover</button>` : `<div class="cover-none">No cover — the “${et(p.texture)}” texture is used</div>`;
+const coverHTML = p => p.cover ? `<img class="duo orig" referrerpolicy="no-referrer" src="${ea(p.cover)}" alt=""><button type="button" class="ib" data-act="cover-clear">Remove cover</button>` : `<div class="cover-none">No cover — the “${et(p.texture)}” texture is used</div>`;
 const chipsHTML = (key, vals) => {
   const opts = [...new Set(ADM.data.projects.flatMap(p => p[key]))].sort();
   return `<div class="chipsin" data-chips="${key}">${vals.map((v, i) => `<span class="tagchip">${et(v)}<button type="button" data-act="chip-del" data-k="${key}" data-i="${i}" aria-label="Remove ${ea(v)}">×</button></span>`).join("")}<input list="dl-${key}" data-chip-in="${key}" placeholder="${vals.length ? "" : "Type and press Enter"}"></div><datalist id="dl-${key}">${opts.map(o => `<option value="${ea(o)}">`).join("")}</datalist>`;
@@ -457,7 +457,7 @@ function viewEditor(){
         <label class="chk fld"><input type="checkbox" data-f="highlight" ${p.highlight ? "checked" : ""}> Highlight on home</label>
         <div class="g2"><div class="fld"><label>Year</label><input type="number" data-f="year" value="${ea(p.year || "")}"></div>
           <div class="fld"><label>Texture</label><select data-f="texture">${TEXTURES.map(t => `<option ${p.texture === t ? "selected" : ""}>${t}</option>`).join("")}</select></div></div>
-        <div class="fld"><span class="l">Cover photo (duotone)</span>
+        <div class="fld"><span class="l">Cover photo</span>
           <div class="cover-prev" id="cover-prev">${coverHTML(p)}</div>
           <input data-cover value="${ea(p.cover)}" placeholder="Paste a Drive link or image URL">
           <span class="hint">Upload the original photo to Drive (“Anyone with the link”). The Hipernova yellow/black filter is applied automatically. Used in the case band and the card thumbnail.</span></div>
