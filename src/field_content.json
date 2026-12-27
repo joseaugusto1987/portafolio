@@ -832,6 +832,20 @@
     "enables": "Que el niño no solo lea la aventura: que pilote la máquina voladora y la cruce con sus propias manos.",
     "fact": "Cuatro tramos de historia y un modo de vuelo libre, con música original, que se juegan en el navegador."
    }
+  },
+  "crm-zerio": {
+   "en": {
+    "name": "ZERIO CRM",
+    "challenge": "A two-person team has to follow cars, buyers and deals without losing any of them.",
+    "enables": "Two people looking after the whole business, and customers seeing the same catalog.",
+    "fact": ""
+   },
+   "es": {
+    "name": "CRM ZERIO",
+    "challenge": "Un equipo de dos personas debe seguir carros, compradores y negocios sin perder ninguno.",
+    "enables": "Que dos personas cuiden todo el negocio y el cliente vea el mismo catálogo.",
+    "fact": ""
+   }
   }
  }
 }
