@@ -818,6 +818,20 @@
     "enables": "Mirar la propia mente con asombro.",
     "fact": "Una de las salas más queridas de Parque Explora."
    }
+  },
+  "el-vuelo-imposible": {
+   "en": {
+    "name": "El vuelo imposible",
+    "challenge": "A one-touch game for children from six, that feels drawn in pencil like the book.",
+    "enables": "That the child doesn't only read the adventure: they pilot the flying machine and cross it with their own hands.",
+    "fact": "Four story stages and a free flight mode, with original music, played in the browser."
+   },
+   "es": {
+    "name": "El vuelo imposible",
+    "challenge": "Un juego de un solo toque, para niños desde los seis años, que se sintiera dibujado a lápiz como el libro.",
+    "enables": "Que el niño no solo lea la aventura: que pilote la máquina voladora y la cruce con sus propias manos.",
+    "fact": "Cuatro tramos de historia y un modo de vuelo libre, con música original, que se juegan en el navegador."
+   }
   }
  }
 }
