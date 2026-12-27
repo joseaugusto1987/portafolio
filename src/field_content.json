@@ -860,6 +860,20 @@
     "enables": "Ver las ventas, los compradores y el inventario en un mismo panel, y que los clientes consulten el catálogo.",
     "fact": ""
    }
+  },
+  "shopper-compass-mazda": {
+   "en": {
+    "name": "Shopper Compass",
+    "challenge": "The brand's promise is tested in partner showrooms that Mazda doesn't run.",
+    "enables": "Talk with dealers from one shared map of what can't fail and what makes a visit feel like Mazda.",
+    "fact": "Ten showroom visits in Bogotá and Medellín, read across nine moments."
+   },
+   "es": {
+    "name": "Shopper Compass",
+    "challenge": "La promesa de la marca se juega en salas de aliados que Mazda no opera.",
+    "enables": "Conversar con los aliados desde un mismo mapa de lo que no puede fallar y de lo que hace sentir Mazda.",
+    "fact": "Diez visitas a salas en Bogotá y Medellín, leídas en nueve momentos."
+   }
   }
  }
 }
