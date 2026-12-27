@@ -2,11 +2,11 @@
 #fx .s-matter{overflow:clip}#fx [hidden],#fx-list[hidden]{display:none}
 .phead-w{padding:40px 0 36px}.phead-w .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 48px;align-items:end}
 .phead-w .t-meta{grid-column:1/-1}.phead.phead-w h1,html[lang="es"] .phead.phead-w h1{font-size:clamp(52px,6.8vw,104px);max-width:none;margin:8px 0 0}
-.phead-w .t-lead{max-width:640px;font-size:17px}
-@media (max-width:900px){.phead-w .wrap{grid-template-columns:minmax(0,1fr)}.phead-w .t-lead{font-size:16px}}
+.phead-w .t-lead{max-width:none;font-size:17px;padding-right:min(24vw - 24px,max(24px,596px - 26vw))}.phead-w .corner{width:24%}
+@media (max-width:900px){.phead-w .wrap{grid-template-columns:minmax(0,1fr)}.phead-w .t-lead{padding-right:0;font-size:16px}}
 #fx>.s-space{scroll-margin-top:74px}
 #fx-hint{position:absolute;left:max(var(--margin-page),calc(50% - 572px));bottom:24px;margin:0;max-width:52ch;font-size:14px;line-height:1.45;opacity:.75}
-@media (max-width:900px){#fx-hint{position:static;padding:32px 16px 0}}
+@media (max-width:900px){#fx-hint{position:static;padding:32px 16px 0}.phead-w .corner{display:none}}
 html.hn-cursor #fx dialog,html.hn-cursor #fx dialog *{cursor:auto!important}html.hn-cursor #fx dialog :is(a,button){cursor:pointer!important}
 :where(#fx) button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
 :where(#fx) :focus-visible{outline:2px solid var(--hn-yellow);outline-offset:2px}

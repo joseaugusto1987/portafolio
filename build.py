@@ -223,15 +223,6 @@ for o, n in [
     assert html.count(o) == 1, o
     html = html.replace(o, n, 1)
 
-# page headers: no corner texture (Work, Thinking)
-for t in ("topo", "flow"):
-    o = f'<div class="corner s-matter"><canvas data-hn-texture="{t}" data-tone="ink"></canvas></div>'
-    assert html.count(o) == 1, t
-    html = html.replace(o, "")
-for o in (".phead .corner{position:absolute;right:0;top:0;bottom:0;width:34%}\n", "  .phead .corner{display:none}\n"):
-    assert html.count(o) == 1, o
-    html = html.replace(o, "")
-
 # cover photo (duotone) in cards and case band; texture stays as fallback
 CARD_OLD = '<canvas class="ht" data-m="${MOTIF[p.texture] || "dots"}" data-seed="${P.indexOf(p) + 3}"></canvas>'
 CARD_NEW = '${p.cover ? `<img class="duo orig" referrerpolicy="no-referrer" src="${esc(p.cover)}" alt="" loading="lazy" data-k="card" data-t="${esc(p.texture)}" data-s="${P.indexOf(p) + 3}">` : `' + CARD_OLD + '`}'
@@ -272,8 +263,9 @@ css = (HERE / "src" / "admin.css").read_text(encoding="utf8") + """
 .hero-d .hn-btn.outline{border-color:#F4F4EE;color:#F4F4EE}
 .hero-d .hn-btn.outline:hover{background:#F4F4EE;color:#222}
 .signal{border-top:1px solid rgba(244,244,238,.18)}
-/* Spanish words are longer */
+/* Spanish words are longer: keep big page titles clear of the corner texture */
 html[lang="es"] .phead h1{font-size:clamp(40px,7.2vw,140px);overflow-wrap:break-word}
+html[lang="es"] .phead:has(.corner) h1{max-width:64%}
 .lang{display:flex;border:1px solid var(--hn-deep-space);flex:none}
 .lang button{font:500 11px/1 var(--font-mono);letter-spacing:var(--tracking-meta);padding:9px 10px;border:0;background:transparent;color:inherit;cursor:pointer}
 .lang button.on{background:var(--hn-deep-space);color:var(--hn-yellow)}
