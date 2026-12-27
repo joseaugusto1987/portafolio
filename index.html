@@ -1420,7 +1420,7 @@ function blocks(root, numbered, ctx = {n:0}){
 }
 
 /* ---------------------------------------------------------------- editor */
-const ED = {el:null, range:null, project:null};
+const ED = {el:null, range:null, project:null, imgs:[], alt2:{}};
 function figureEl(kind, src, alt){
   const f = document.createElement("figure"); f.className = kind; f.contentEditable = "false";
   f.innerHTML = kind === "c-img" ? `<img referrerpolicy="no-referrer" src="${ea(src)}" alt="${ea(alt || "")}">` : `<iframe src="${ea(src)}" title="Video" allowfullscreen></iframe>`;
@@ -1462,8 +1462,39 @@ function changed(){
 }
 function commitBody(){
   if (!ED.project || !ED.el) return;
-  if (ADM.lang === "es"){ if (ED.touched){ ED.project.es = ED.project.es || {}; ED.project.es.html = edHTML(); } }
-  else ED.project.html = edHTML();
+  const p = ED.project, html = edHTML();
+  if (ADM.lang === "es"){ if (ED.touched){ p.es = p.es || {}; p.es.html = html; p.html = shareImages(html, p.html); } }
+  else { p.html = html; if (p.es && p.es.html) p.es.html = shareImages(html, p.es.html); }
+}
+/* Images are shared by both languages: what was added to or removed from the edited version since the last
+   commit is repeated in the other one. Only the changes travel, so older differences between them stay. */
+const topBlocks = html => { const t = document.createElement("template"); t.innerHTML = html || ""; return t.content; };
+const imgSrc = b => { const im = b.tagName === "FIGURE" && q("img", b); return im ? im.getAttribute("src") : null; };
+const imageList = html => [...topBlocks(html).children].map(imgSrc).filter(Boolean);
+function without(list, minus){ const m = [...minus]; return list.filter(x => { const i = m.indexOf(x); if (i < 0) return true; m.splice(i, 1); return false; }); }
+function shareImages(from, to){
+  const now = imageList(from), gone = without(ED.imgs, now), added = without(now, ED.imgs);
+  ED.imgs = now;
+  if (!gone.length && !added.length) return to;
+  const src = [...topBlocks(from).children], root = topBlocks(to);
+  gone.forEach(u => {
+    const f = [...root.children].find(b => imgSrc(b) === u); if (!f) return;
+    ED.alt2[u] = q("img", f).getAttribute("alt") || ""; f.remove();   // keeps its description in case of undo
+  });
+  src.forEach((b, i) => {
+    const u = imgSrc(b), k = added.indexOf(u); if (!u || k < 0) return;
+    added.splice(k, 1);
+    if (imageList(root.innerHTML).filter(x => x === u).length >= now.filter(x => x === u).length) return;   // already there
+    // same place = same section, same number of text blocks after its heading, same order among neighbouring images
+    let sec = 0, off = 0, run = 0;
+    src.slice(0, i).forEach(x => { if (imgSrc(x)) run++; else { run = 0; if (x.tagName === "H2"){ sec++; off = 0; } else off++; } });
+    const dst = [...root.children]; let at = 0;
+    if (sec){ const hs = dst.filter(x => x.tagName === "H2"); at = hs[sec - 1] ? dst.indexOf(hs[sec - 1]) + 1 : dst.length; }
+    while (at < dst.length && dst[at].tagName !== "H2" && (imgSrc(dst[at]) ? off > 0 || run > 0 : off > 0)){ if (imgSrc(dst[at])){ if (!off) run--; } else off--; at++; }
+    const f = b.cloneNode(true); if (ED.alt2[u]) q("img", f).setAttribute("alt", ED.alt2[u]);
+    root.insertBefore(f, dst[at] || null);
+  });
+  return [...root.children].map(x => x.outerHTML).join("\n");
 }
 function currentBlock(){
   const s = getSelection(); if (!s.rangeCount) return null;
@@ -1492,10 +1523,12 @@ function insertFigure(fig){
 }
 async function addImage(){
   saveRange();
-  const v = await ask({title:"Add image", note:"Paste a Google Drive share link (file set to “Anyone with the link”) or any image URL.", ok:"Insert",
-    fields:[{name:"url", label:"Image link", placeholder:"https://drive.google.com/file/d/…/view"}, {name:"alt", label:"Description (alt text)", placeholder:"What the image shows"}],
-    onSubmit: x => ({url:imageUrl(x.url), alt:x.alt})});
-  if (v) insertFigure(figureEl("c-img", v.url, v.alt)); else restoreRange();
+  const ES = ADM.lang === "es", both = ES || !!(ED.project.es && ED.project.es.html), L = ES ? ["Spanish", "English"] : ["English", "Spanish"];
+  const v = await ask({title:"Add image", note:"Paste a Google Drive share link (file set to “Anyone with the link”) or any image URL. You only add it once: it goes into the English and the Spanish version.", ok:"Insert",
+    fields:[{name:"url", label:"Image link", placeholder:"https://drive.google.com/file/d/…/view"}, {name:"alt", label:both ? `Description in ${L[0]} (alt text)` : "Description (alt text)", placeholder:"What the image shows"},
+      ...(both ? [{name:"alt2", label:`Description in ${L[1]} (optional)`, placeholder:"Empty = same description"}] : [])],
+    onSubmit: x => ({url:imageUrl(x.url), alt:x.alt, alt2:(x.alt2 || "").trim()})});
+  if (v){ ED.alt2[v.url] = v.alt2; insertFigure(figureEl("c-img", v.url, v.alt)); } else restoreRange();
 }
 async function addVideo(){
   saveRange();
@@ -1785,6 +1818,7 @@ function viewI18n(){
 }
 function render(){
   const root = q("#adm-body"); if (!root) return;
+  ED.el = null;   // the old editor loses focus while it is replaced: it must not be saved as the new language
   q("#adm").classList.toggle("open", ADM.open);
   qa(".adm-lang button").forEach(b => b.classList.toggle("on", b.dataset.alang === ADM.lang));
   qa(".adm-tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === ADM.tab && ADM.editing == null));
@@ -1794,6 +1828,7 @@ function render(){
     root.innerHTML = viewEditor();
     ED.el = q("#adm-ed"); ED.project = ADM.data.projects[ADM.editing]; ED.range = null;
     ED.touched = false; loadIntoEditor(ADM.lang === "es" ? ((ED.project.es && ED.project.es.html) || ED.project.html) : ED.project.html); bindEditor(); autosize();
+    ED.imgs = imageList(edHTML()); ED.alt2 = {};
   } else { root.innerHTML = viewCases(); ED.el = null; ED.project = null; }
   q("#adm").scrollTop = 0; barH();
 }
