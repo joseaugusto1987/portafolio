@@ -161,6 +161,20 @@
    },
    "secondary": "Transform Value"
   },
+  "las-botti-aventuras": {
+   "en": {
+    "name": "Las Botti Aventuras",
+    "challenge": "Making drawing part of the story, not a separate exercise.",
+    "enables": "Each child completing the story with their drawings, as its co-author.",
+    "fact": ""
+   },
+   "es": {
+    "name": "Las Botti Aventuras",
+    "challenge": "Lograr que dibujar haga parte de la historia, y no sea un ejercicio aparte.",
+    "enables": "Que cada niño complete la historia con sus dibujos y sea su coautor.",
+    "fact": ""
+   }
+  },
   "transforming-vti-into-a-strategic-enabler": {
    "en": {
     "name": "Transforming VTI",
