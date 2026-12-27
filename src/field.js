@@ -29,7 +29,8 @@ const SECTORS = {   // the Sheet's industries, grouped so that the field stays r
   O: {en: "Foundations & NGOs", es: "Fundaciones y ONG", from: ["Third Sector / NGOs"]},
   K: {en: "Education & science", es: "Educación y ciencia", from: ["Education", "Science - Research"]},
   M: {en: "Consumer & retail", es: "Consumo y retail", from: ["Retail", "CPG"]},
-  F: {en: "Financial services", es: "Servicios financieros", from: ["Financial Services"]}
+  F: {en: "Financial services", es: "Servicios financieros", from: ["Financial Services"]},
+  V: {en: "Mobility", es: "Movilidad", from: ["Mobility"]}
 };
 const sectorKey = v => Object.keys(SECTORS).find(k => SECTORS[k].from.includes(v));
 const codes = (l, f) => { const c = [...new Set((l || []).map(f).filter(Boolean))]; return c.length ? c : ["X"]; };   // X = not classified yet
