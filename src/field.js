@@ -43,13 +43,16 @@ const fieldData = () => {
 };
 const VIEW = {lens: "all"};   // remembered while the visitor moves between Work and a case
 let live = null;
-/* Home › "Universes of impact": the five typologies with one line each; every link opens its panel in Work. */
+/* Home › "Universes of impact": one card per typology, led by the challenge an organization brings, with its tags; each card opens its panel in Work. */
 const universeSlug = t => t.toLowerCase().replace(/\s+/g, "-");
 const universeInUrl = () => { const m = location.hash.match(/^#\/universe\/([\w-]+)/), t = m && TXT.types.find(t => universeSlug(t.type) === m[1]); return t ? TYPE_KEYS[t.type] : null; };
 function universesHome(){
   const box = document.querySelector("#uni"); if (!box) return;
   const e = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"), U = UI[LANG] || UI.en, all = fieldData();
-  box.innerHTML = TXT.types.map(t => { const v = t[LANG] || t.en; return `<a href="#/universe/${universeSlug(t.type)}"><b>${e(v.name)}</b><span>${e(v.brief)}</span><small>${U.count(all.filter(p => p.t === TYPE_KEYS[t.type]).length)}</small></a>`; }).join("");
+  box.innerHTML = TXT.types.map(t => {
+    const v = t[LANG] || t.en, n = all.filter(p => p.t === TYPE_KEYS[t.type]).length;
+    return `<li><a href="#/universe/${universeSlug(t.type)}"><span class="uni-n">${e(v.name)}</span><h3>${e(v.challenge).replace(/([.?]) /g, "$1<br>")}</h3><p>${e(v.brief)}</p><span class="uni-t">${v.tags.map(g => `<span class="hn-tag">${e(g)}</span>`).join("")}</span><span class="uni-c">${U.count(n)} →</span></a></li>`;
+  }).join("");
 }
 window.initField = function(){
   universesHome();
