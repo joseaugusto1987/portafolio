@@ -13,7 +13,7 @@
  */
 
 var TOKEN_TTL = 6 * 60 * 60; // seconds
-var VERSION = '2026-12-28.1'; // bump when you change this file; the admin warns if the deployed version is older
+var VERSION = '2026-12-28.2'; // bump when you change this file; the admin warns if the deployed version is older
 
 var SCHEMA = {
   Projects:   ['order','status','slug','title','sub','year','client','industry','type','role','country','highlight','link','texture','cover','excerpt','body_html','title_es','sub_es','excerpt_es','body_html_es','type_es'],
@@ -192,6 +192,7 @@ function posts_() {
   // Substack answers with an error to more than 20 or to any offset, so this is the newest 20
   var res = UrlFetchApp.fetch(base + '/api/v1/archive?sort=new&limit=20', {muteHttpExceptions: true});
   var arr = res.getResponseCode() === 200 ? JSON.parse(res.getContentText()) : [];
+  if (!Array.isArray(arr)) arr = (arr && arr.posts) || []; // Substack has used both a list and {posts: […]}
   arr.forEach(function (p) {
     if (p.type === 'thread' || !p.canonical_url) return;
     out.push({
