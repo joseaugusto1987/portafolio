@@ -54,8 +54,19 @@ function universesHome(){
     return `<li><a href="#/universe/${universeSlug(t.type)}"><span class="uni-n"><b>${t.chapter}</b>${e(v.name)}</span><div><h3>${e(v.challenge).split(/(?<=[.?]) /).map(q => `<span>${q}</span>`).join(" ")}</h3><p>${e(v.brief)}</p></div><div class="uni-r"><span class="uni-t">${v.tags.map(g => `<span class="hn-tag">${e(g)}</span>`).join("")}</span><span class="uni-c">${U.count(n)} →</span></div></a><p class="uni-b">${e(v.bridge)}</p></li>`;
   }).join("");
 }
+/* Approach › 05: one real challenge per universe, in the order of the story; each one opens its case. */
+const CHALLENGES = ["the-future-of-gas-stations-in-the-context-of-energy-transition", "redefining-core-capabilities", "transforming-ccbs-digital-ecosystem", "el-nino-and-la-nina-overlapped-stories", "claustro-san-ignacio"];
+function challengesApproach(){
+  const box = document.querySelector("#chal"); if (!box) return;
+  const e = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"), all = fieldData();
+  box.innerHTML = CHALLENGES.map(s => all.find(p => p.slug === s)).filter(p => p && p.b).map(p => {
+    const t = TXT.types.find(t => TYPE_KEYS[t.type] === p.t);
+    return `<li><a href="#/work/${p.slug}"><h3>${e(p.b)}</h3><div><p>${e(p.a)}</p><small>${e(p.name)} →</small>${t ? `<small>${e((t[LANG] || t.en).name)}</small>` : ""}</div></a></li>`;
+  }).join("");
+}
 window.initField = function(){
   universesHome();
+  challengesApproach();
   live && live.abort(); live = null;
   if (!document.querySelector("#fx") || !P.length) return;
   live = new AbortController(); mount(live.signal);
