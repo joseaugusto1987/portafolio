@@ -43,15 +43,15 @@ const fieldData = () => {
 };
 const VIEW = {lens: "all"};   // remembered while the visitor moves between Work and a case
 let live = null;
-/* Home › "Universes of impact": one card per typology, led by the challenge an organization brings, with its tags; each card opens its panel in Work. */
+/* Home › "Universes of impact": a story in five chapters, one card per typology (question, answer, tags) and a bridge to the next; each card opens its panel in Work. */
 const universeSlug = t => t.toLowerCase().replace(/\s+/g, "-");
 const universeInUrl = () => { const m = location.hash.match(/^#\/universe\/([\w-]+)/), t = m && TXT.types.find(t => universeSlug(t.type) === m[1]); return t ? TYPE_KEYS[t.type] : null; };
 function universesHome(){
   const box = document.querySelector("#uni"); if (!box) return;
   const e = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"), U = UI[LANG] || UI.en, all = fieldData();
-  box.innerHTML = TXT.types.map(t => {
+  box.innerHTML = [...TXT.types].sort((a, b) => a.chapter - b.chapter).map(t => {
     const v = t[LANG] || t.en, n = all.filter(p => p.t === TYPE_KEYS[t.type]).length;
-    return `<li><a href="#/universe/${universeSlug(t.type)}"><span class="uni-n">${e(v.name)}</span><h3>${e(v.challenge).replace(/([.?]) /g, "$1<br>")}</h3><p>${e(v.brief)}</p><span class="uni-t">${v.tags.map(g => `<span class="hn-tag">${e(g)}</span>`).join("")}</span><span class="uni-c">${U.count(n)} →</span></a></li>`;
+    return `<li><a href="#/universe/${universeSlug(t.type)}"><span class="uni-n"><b>${t.chapter}</b>${e(v.name)}</span><div><h3>${e(v.challenge).split(/(?<=[.?]) /).map(q => `<span>${q}</span>`).join(" ")}</h3><p>${e(v.brief)}</p></div><div class="uni-r"><span class="uni-t">${v.tags.map(g => `<span class="hn-tag">${e(g)}</span>`).join("")}</span><span class="uni-c">${U.count(n)} →</span></div></a><p class="uni-b">${e(v.bridge)}</p></li>`;
   }).join("");
 }
 window.initField = function(){
