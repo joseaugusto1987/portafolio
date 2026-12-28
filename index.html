@@ -2368,8 +2368,8 @@ async function fetchPosts(){
   if (base === DEFAULT_SUBSTACK && location.protocol !== "file:"){
     // the archive itself, through our own domain (netlify.toml → /substack/archive): always has the latest article
     try {
-      let a = [], pg;   // Substack refuses more than 20 per request
-      do { const r = await fetch("/substack/archive?sort=new&limit=20&offset=" + a.length); pg = r.ok ? await r.json() : []; if (!Array.isArray(pg)) pg = []; a = a.concat(pg); } while (pg.length === 20 && a.length < 400);
+      // Substack answers with an error to more than 20 or to any offset, so this is the newest 20
+      const r = await fetch("/substack/archive?sort=new&limit=20"), j = r.ok ? await r.json() : [], a = Array.isArray(j) ? j : [];
       const l = a.filter(p => p.type !== "thread" && p.canonical_url).map(p => ({title: p.title || "", description: clip(p.subtitle || p.description, 240), image: p.cover_image || "", url: p.canonical_url, date: p.post_date || ""}));
       if (l.length) return l;
     } catch(e){ /* not on Netlify, or Substack did not answer → next source */ }
