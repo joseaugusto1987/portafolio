@@ -5,39 +5,39 @@
    "en": {
     "name": "Activate Capabilities",
     "short": "Activate",
-    "challenge": "The direction is clear. Why isn't it happening?",
-    "brief": "With the teams, we rethink how they organize, decide and work together.",
+    "challenge": "We know where we're going. Why aren't we moving?",
+    "brief": "We look at what can't be seen: how decisions are made, what people fear, which agreements nobody signed. From there we redesign, with the teams, the way they work.",
     "tags": [
-     "Silos",
-     "Resistance to change",
-     "Manual processes",
-     "Scattered information"
+     "Each area in its own trench",
+     "“It's always been this way”",
+     "Everything is done by hand",
+     "Information is all over the place"
     ],
-    "bridge": "The team already works differently. Now it has to be felt outside…",
-    "about": "For organizations that need to work differently for their strategy to happen. Together with their teams, we rethink how they are organized, their processes, their mindsets and their culture.",
+    "bridge": "Inside, people already work differently. Now it has to show outside…",
+    "about": "For when the direction is clear and still nothing moves. Organizations do what they do because they are the way they are. So we work with the teams on how they organize, what they believe and what holds them back.",
     "questions": [
-     "How do we organize ourselves to make our strategy happen?",
-     "How do we break down silos and weave a different way of working together?",
-     "How do we change processes, mindsets and culture in a way the business can feel?"
+     "How do we organize ourselves so the strategy happens?",
+     "How do we get the areas talking to each other again?",
+     "How do we change the way we work, and have the business feel it?"
     ]
    },
    "es": {
     "name": "Activar Capacidades",
     "short": "Activar",
-    "challenge": "El rumbo está claro. ¿Por qué no ocurre?",
-    "brief": "Repensamos con los equipos cómo se organizan, deciden y trabajan juntos.",
+    "challenge": "Sabemos para dónde vamos. ¿Por qué no avanzamos?",
+    "brief": "Miramos lo que no se ve: cómo se decide, qué da miedo, qué acuerdos nadie firmó. Desde ahí rediseñamos, con los equipos, la manera de trabajar.",
     "tags": [
-     "Silos",
-     "Resistencia al cambio",
-     "Procesos manuales",
-     "Información dispersa"
+     "Cada área en su trinchera",
+     "“Aquí siempre ha sido así”",
+     "Todo se hace a mano",
+     "La información está regada"
     ],
-    "bridge": "El equipo ya trabaja distinto. Falta que se sienta afuera…",
-    "about": "Para organizaciones que necesitan trabajar de otra manera para que su estrategia ocurra. Repensamos con sus equipos cómo se organizan, sus procesos, sus mentalidades y su cultura.",
+    "bridge": "Adentro ya se trabaja distinto. Falta que se note afuera…",
+    "about": "Para cuando el rumbo está claro y aun así nada se mueve. Las organizaciones hacen lo que hacen porque son como son. Por eso trabajamos con los equipos en cómo se organizan, qué creen y qué los frena.",
     "questions": [
-     "¿Cómo nos organizamos para hacer realidad nuestra estrategia?",
-     "¿Cómo rompemos los silos y tejemos otra manera de trabajar juntos?",
-     "¿Cómo cambiamos procesos, mentalidades y cultura de manera que el negocio lo sienta?"
+     "¿Cómo nos organizamos para que la estrategia ocurra?",
+     "¿Cómo hacemos que las áreas vuelvan a conversar?",
+     "¿Cómo cambiamos la manera de trabajar, y que el negocio lo sienta?"
     ]
    },
    "chapter": 2
@@ -48,37 +48,37 @@
     "name": "Imagine Possibilities",
     "short": "Imagine",
     "challenge": "Everything is moving. Where are we going?",
-    "brief": "We explore possible futures and choose what to do today, and what to stop doing.",
+    "brief": "We imagine several futures, choose the one worth building and come back to today: what we do and what we let go of.",
     "tags": [
-     "Uncertainty",
-     "Scattered priorities",
-     "Energy transition",
-     "No shared vision"
+     "We don't know what's coming",
+     "Everything is a priority",
+     "Energy is changing",
+     "Everyone sees a different future"
     ],
-    "bridge": "We chose a direction. Now we have to walk it…",
-    "about": "For those who need to choose a direction while everything around them moves. We explore possible futures and turn them into today's priorities and decisions.",
+    "bridge": "We chose a direction. Now it's time to walk…",
+    "about": "For when everything around you moves and you have to choose a direction without having all the answers. We imagine possible futures and work our way back to today's question: what would have to be true to get there?",
     "questions": [
-     "Where do we go when everything is changing?",
-     "What do we choose to do, and stop doing, to move in the same direction?",
+     "Where do we go if everything is changing?",
+     "What do we choose to do, and what do we stop doing?",
      "What role do we want to play in the future of our sector, city or country?"
     ]
    },
    "es": {
     "name": "Imaginar Posibilidades",
     "short": "Imaginar",
-    "challenge": "Todo se está moviendo. ¿Hacia dónde vamos?",
-    "brief": "Exploramos futuros posibles y elegimos qué hacer hoy, y qué dejar de hacer.",
+    "challenge": "Todo se mueve. ¿Hacia dónde vamos?",
+    "brief": "Imaginamos varios futuros, elegimos el que vale la pena construir y volvemos a hoy: qué hacemos y qué soltamos.",
     "tags": [
-     "Incertidumbre",
-     "Prioridades dispersas",
-     "Transición energética",
-     "Falta de visión común"
+     "No sabemos qué viene",
+     "Todo es prioridad",
+     "La energía está cambiando",
+     "Cada quien ve otro futuro"
     ],
-    "bridge": "Elegimos un rumbo. Ahora hay que caminarlo…",
-    "about": "Para quienes necesitan elegir un rumbo cuando el entorno se mueve. Exploramos futuros posibles y los convertimos en prioridades y decisiones de hoy.",
+    "bridge": "Ya elegimos el rumbo. Ahora toca caminar…",
+    "about": "Para cuando todo alrededor se mueve y hay que elegir un rumbo sin tener todas las respuestas. Imaginamos futuros posibles y nos devolvemos hasta la pregunta de hoy: ¿qué tendría que ser cierto para llegar allá?",
     "questions": [
-     "¿Hacia dónde vamos cuando todo está cambiando?",
-     "¿Qué elegimos hacer, y qué dejamos de hacer, para avanzar en la misma dirección?",
+     "¿Hacia dónde vamos si todo está cambiando?",
+     "¿Qué elegimos hacer, y qué dejamos de hacer?",
      "¿Qué papel queremos tener en el futuro de nuestro sector, ciudad o país?"
     ]
    },
@@ -90,17 +90,17 @@
     "name": "Build Worlds",
     "short": "Build",
     "challenge": "They understand us. How do we create a place they feel is theirs?",
-    "brief": "We design spaces, and the story that holds them together, with the people who will live them.",
+    "brief": "We design the space, and the story that holds it together, with the people who will live it. When we leave, it has to stay alive.",
     "tags": [
-     "Fading relevance",
-     "Underused heritage",
-     "Distant communities",
-     "Fragmented stories"
+     "It no longer feels like ours",
+     "Heritage nobody uses",
+     "The community is far away",
+     "Many loose stories"
     ],
     "bridge": "People make it their own. And everything starts moving again…",
-    "about": "For places looking for meaning and communities looking for a place. We design spaces, and the story that holds them together, with the people who will live them.",
+    "about": "For places that lost their meaning and communities looking for a place. We design the space, and the story that holds it together, with the people who will live it.",
     "questions": [
-     "How do we bring meaning back to a place that has lost it?",
+     "How do we bring meaning back to a place that lost it?",
      "How do we create a place people feel is theirs?",
      "How do we bring spaces, institutions and communities into one story?"
     ]
@@ -109,19 +109,19 @@
     "name": "Crear Mundos",
     "short": "Crear",
     "challenge": "Ya nos entienden. ¿Cómo creamos un lugar que sientan suyo?",
-    "brief": "Diseñamos espacios, y el relato que los sostiene, con la gente que los va a vivir.",
+    "brief": "Diseñamos el espacio, y la historia que lo sostiene, con la gente que lo va a vivir. Cuando nos vayamos, tiene que seguir vivo.",
     "tags": [
-     "Pérdida de vigencia",
-     "Patrimonio en desuso",
-     "Comunidades distantes",
-     "Relatos fragmentados"
+     "Ya no lo sienten suyo",
+     "Un patrimonio que nadie usa",
+     "La comunidad está lejos",
+     "Muchas historias sueltas"
     ],
     "bridge": "La gente lo hace suyo. Y todo se vuelve a mover…",
-    "about": "Para lugares que buscan sentido y para comunidades que buscan un lugar. Diseñamos espacios, y el relato que los sostiene, con la gente que los va a vivir.",
+    "about": "Para lugares que perdieron su sentido y comunidades que buscan un lugar. Diseñamos el espacio, y la historia que lo sostiene, con la gente que lo va a vivir.",
     "questions": [
      "¿Cómo le devolvemos el sentido a un lugar que lo perdió?",
      "¿Cómo creamos un lugar que la gente sienta suyo?",
-     "¿Cómo unimos espacios, instituciones y comunidades en un mismo relato?"
+     "¿Cómo juntamos espacios, instituciones y comunidades en una misma historia?"
     ]
    },
    "chapter": 5
@@ -131,39 +131,39 @@
    "en": {
     "name": "Reveal the Invisible",
     "short": "Reveal",
-    "challenge": "What we know matters. How do we make it understood?",
-    "brief": "We turn ideas that are hard to see into experiences you understand with your body.",
+    "challenge": "We know something that matters. How do we make it understood?",
+    "brief": "We turn what is hard to explain into something you can touch, walk through or play with. It's a craft I learned at Parque Explora.",
     "tags": [
-     "Complex topics",
-     "Distant science",
-     "Abstract ideas",
-     "Oversimplified knowledge"
+     "It's hard to explain",
+     "Science feels far away",
+     "It sounds like an encyclopedia",
+     "You can't see it"
     ],
-    "bridge": "Now it is understood. But understanding something doesn't make it yours yet…",
+    "bridge": "Now it's understood. Someone still has to feel it's theirs…",
     "about": "For ideas, knowledge and phenomena that are hard to see or explain. We turn them into experiences you understand with your body and keep in your memory.",
     "questions": [
-     "How do we make something complex understandable and close to people?",
-     "How do we share knowledge without oversimplifying it?",
-     "How do we create an experience people remember and want to share?"
+     "How do we make something complex feel close?",
+     "How do we share what we know without sounding like an encyclopedia?",
+     "How do we create something people remember and want to tell someone about?"
     ]
    },
    "es": {
     "name": "Revelar lo Invisible",
     "short": "Revelar",
-    "challenge": "Lo que sabemos importa. ¿Cómo hacemos que se entienda?",
-    "brief": "Convertimos ideas difíciles de ver en experiencias que se entienden con el cuerpo.",
+    "challenge": "Sabemos algo que importa. ¿Cómo hacemos que se entienda?",
+    "brief": "Volvemos lo difícil de explicar algo que se puede tocar, recorrer o jugar. Es un oficio que aprendí en Parque Explora.",
     "tags": [
-     "Temas complejos",
-     "Ciencia lejana",
-     "Ideas abstractas",
-     "Saberes simplificados"
+     "Es difícil de explicar",
+     "La ciencia se siente lejos",
+     "Suena a enciclopedia",
+     "No se puede ver"
     ],
-    "bridge": "Ya se entiende. Pero entender algo todavía no lo hace tuyo…",
-    "about": "Para ideas, saberes y fenómenos difíciles de ver o de explicar. Los convertimos en experiencias que se entienden con el cuerpo y se quedan en la memoria.",
+    "bridge": "Ya se entiende. Falta que alguien lo sienta suyo…",
+    "about": "Para ideas, saberes y fenómenos que cuesta ver o explicar. Los volvemos experiencias que se entienden con el cuerpo y se quedan en la memoria.",
     "questions": [
-     "¿Cómo hacemos que algo complejo se entienda y se sienta cercano?",
-     "¿Cómo contamos un saber sin simplificarlo de más?",
-     "¿Cómo creamos una experiencia que la gente recuerde y quiera compartir?"
+     "¿Cómo hacemos que algo complejo se sienta cercano?",
+     "¿Cómo contamos lo que sabemos sin que suene a enciclopedia?",
+     "¿Cómo creamos algo que la gente recuerde y quiera contarle a alguien?"
     ]
    },
    "chapter": 4
@@ -174,38 +174,38 @@
     "name": "Transform Value",
     "short": "Transform",
     "challenge": "We changed on the inside. Does the customer feel it?",
-    "brief": "We redesign the experience and the value proposition, end to end.",
+    "brief": "The experience doesn't belong to one area. It's made by whoever sets the price, whoever delivers and whoever picks up the phone. We redesign it with all of them.",
     "tags": [
-     "Fragmented experience",
-     "Disconnected channels",
-     "Little differentiation",
-     "Inactive customers"
+     "Telling it all over again",
+     "Every channel on its own",
+     "We look like everyone else",
+     "Customers who never came back"
     ],
-    "bridge": "The customer stays. And starts asking what is behind it…",
-    "about": "For brands and services that want to matter more in their customers' lives. We redesign the experience and the value proposition, end to end.",
+    "bridge": "The customer stays. And asks what is behind it…",
+    "about": "For brands and services that want to matter more in their customers' lives. We redesign what people live and what they get, from beginning to end, with every area that makes it possible.",
     "questions": [
-     "Why should a customer choose us, and stay?",
-     "How do we make all our channels feel like one experience?",
-     "How do we become more useful in our customers' lives?"
+     "Why would a customer choose us, and why would they stay?",
+     "How do we spare them from telling their story from scratch in every channel?",
+     "How do we become more useful in their lives?"
     ]
    },
    "es": {
     "name": "Transformar el Valor",
     "short": "Transformar",
-    "challenge": "Adentro cambiamos. ¿Lo siente el cliente?",
-    "brief": "Rediseñamos la experiencia y la propuesta de valor, de principio a fin.",
+    "challenge": "Cambiamos por dentro. ¿El cliente lo siente?",
+    "brief": "La experiencia no es de un área. La hacen quien pone el precio, quien entrega y quien contesta una llamada. La rediseñamos con todos ellos.",
     "tags": [
-     "Experiencia fragmentada",
-     "Canales desconectados",
-     "Poca diferenciación",
-     "Clientes inactivos"
+     "Volver a contar todo",
+     "Cada canal por su lado",
+     "Nos parecemos a los demás",
+     "Clientes que no volvieron"
     ],
-    "bridge": "El cliente se queda. Y empieza a preguntar qué hay detrás…",
-    "about": "Para marcas y servicios que quieren importar más en la vida de sus clientes. Rediseñamos la experiencia y la propuesta de valor, de principio a fin.",
+    "bridge": "El cliente se queda. Y pregunta qué hay detrás…",
+    "about": "Para marcas y servicios que quieren importar más en la vida de sus clientes. Rediseñamos lo que viven y lo que reciben, de principio a fin, con todas las áreas que lo hacen posible.",
     "questions": [
-     "¿Por qué un cliente debería elegirnos, y quedarse?",
-     "¿Cómo logramos que todos nuestros canales se sientan como una sola experiencia?",
-     "¿Cómo nos volvemos más útiles en la vida de nuestros clientes?"
+     "¿Por qué un cliente nos elegiría, y por qué se quedaría?",
+     "¿Cómo hacemos para que no tenga que contar su historia desde cero en cada canal?",
+     "¿Cómo nos volvemos más útiles en su vida?"
     ]
    },
    "chapter": 3

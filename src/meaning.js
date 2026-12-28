@@ -5,15 +5,15 @@
 "use strict";
 const WORDS = ["Accumulation", "Tension", "Release", "Expansion", "Transformation", "Emergence"];
 const TEXTS = [
-  "Energy concentrates before something changes. Questions, signals and discomforts build up, often without a name.",
-  "What exists no longer suffices to contain what is starting to appear. Tension isn't a problem to eliminate: it's information.",
-  "Something lets go: an assumption, a way of seeing, a way of deciding. The contained energy finds a way out.",
-  "What is released alters its surroundings. Perspectives, relationships and futures appear that weren't available before.",
-  "Conditions change, and so do the people who inhabit them. It isn't an improvement on what came before: it's another configuration.",
-  "Something emerges that couldn't have been planned in advance. A new order born from everything that moved."
+  ["Questions, signals, discomforts. They gather before something changes, and they rarely have a name.", "Preguntas, señales, incomodidades. Se van juntando antes de que algo cambie, y casi nunca tienen nombre."],
+  ["What there is can no longer hold what is starting to appear. It's uncomfortable. The easy way out is to lower the bar so it hurts less.", "Lo que hay ya no alcanza para lo que empieza a aparecer. Incomoda. Lo fácil sería bajar la vara para que duela menos."],
+  ["Something lets go: the need to be right, a way of looking, control. And the energy finds a way out.", "Algo se suelta: las ganas de tener la razón, una manera de mirar, el control. Y la energía encuentra por dónde salir."],
+  ["What was let go touches everything around it. Conversations, people and futures appear that we couldn't see before.", "Lo que se soltó toca todo lo que está cerca. Aparecen conversaciones, personas y futuros que antes no veíamos."],
+  ["The context changes, and so do we. There's no going back to the way we were.", "Cambia el contexto y cambiamos nosotros. Ya no volvemos a ser los de antes."],
+  ["Something appears that wasn't in anyone's plan. And in there, new questions are already gathering.", "Aparece algo que no estaba en el plan de nadie. Y ahí mismo ya se están juntando otras preguntas."]
 ];
 const IDLE = "Scroll to move through the behavior of a hypernova.";
-window.HN_UI_STRINGS = (window.HN_UI_STRINGS || []).concat(WORDS, WORDS.map(w => w + "."), TEXTS, [IDLE]);
+window.HN_UI_STRINGS = (window.HN_UI_STRINGS || []).concat(WORDS, WORDS.map(w => w + "."), TEXTS.map(x => x[0]), [IDLE]);
 let stopAll = null;
 
 function initMeaning(){
@@ -30,7 +30,7 @@ function initMeaning(){
     lis.forEach((li, i) => { li.style.color = i === S.word ? "#FEDF2D" : i < S.word ? "#F2EFE8" : "rgba(242,239,232,.16)"; li.style.transform = `translateX(${i === S.word ? "-0.18em" : "0"})`; });
     q("count").textContent = "Signal — 0" + (S.word + 1) + " / 06";
     q("title").textContent = S.word < 0 ? "" : WORDS[S.word];
-    q("text").textContent = S.word < 0 ? IDLE : TEXTS[S.word];
+    q("text").textContent = S.word < 0 ? IDLE : L2(...TEXTS[S.word]);
   };
   paint();
   const onScroll = () => {

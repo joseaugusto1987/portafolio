@@ -4,12 +4,12 @@
 (function(){
 "use strict";
 const STEPS = [
-  ["OBSERVE",     "Make visible what the system stopped seeing.",                          "50%", "8%",  "SIGNAL"],
-  ["EXPAND",      "Bring in other perspectives, futures and questions.",                   "92%", "50%", "FIELD"],
-  ["RECONFIGURE", "Explore new relationships between the elements of the system.",         "50%", "92%", "SYSTEM"],
-  ["ACTIVATE",    "Turn possibilities into experiments, decisions and actions.",           "8%",  "50%", "EXPERIMENT"]
+  ["OBSERVE",     ["See what we stopped seeing from looking at it so much.", "Ver lo que dejamos de ver de tanto mirarlo."],                          "50%", "8%",  "SIGNAL"],
+  ["EXPAND",      ["Bring in other ways of looking, other futures and a few uncomfortable questions.", "Traer otras miradas, otros futuros y algunas preguntas incómodas."],                   "92%", "50%", "FIELD"],
+  ["RECONFIGURE", ["Bring together what was separate and see what appears.", "Juntar lo que estaba separado y ver qué aparece."],         "50%", "92%", "SYSTEM"],
+  ["ACTIVATE",    ["Try it out small, decide, and look again.", "Probar en pequeño, decidir y volver a mirar."],           "8%",  "50%", "EXPERIMENT"]
 ];
-window.HN_UI_STRINGS = (window.HN_UI_STRINGS || []).concat(STEPS.flatMap(s => [s[0], s[1], s[4]]), ["CYCLE"]);
+window.HN_UI_STRINGS = (window.HN_UI_STRINGS || []).concat(STEPS.flatMap(s => [s[0], s[1][0], s[4]]), ["CYCLE"]);
 let stopAll = null;
 
 function initMethod(){
@@ -25,7 +25,7 @@ function initMethod(){
   nodes.innerHTML = STEPS.map((s, i) => `<button type="button" data-i="${i}" class="method-node" style="left:${s[2]};top:${s[3]}"><span>0${i + 1}</span><b>${s[0]}</b></button>`).join("");
   const paint = () => {
     const s = STEPS[S.step];
-    $m("num").textContent = "0" + (S.step + 1) + " / 04"; $m("name").textContent = s[0]; $m("desc").textContent = s[1]; $m("mode").textContent = s[4];
+    $m("num").textContent = "0" + (S.step + 1) + " / 04"; $m("name").textContent = s[0]; $m("desc").textContent = L2(...s[1]); $m("mode").textContent = s[4];
     nodes.querySelectorAll("button").forEach((b, i) => { b.classList.toggle("on", i === S.step); b.setAttribute("aria-pressed", i === S.step); });
     if (reduced && S.redraw) S.redraw();
   };
