@@ -11,12 +11,12 @@ html.hn-cursor #fx dialog,html.hn-cursor #fx dialog *{cursor:auto!important}html
 :where(#fx) button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
 :where(#fx) :focus-visible{outline:2px solid var(--hn-yellow);outline-offset:2px}
 :where(#fx) .s-space :focus-visible,:where(#fx) .s-energy :focus-visible,:where(#fx) .s-space:focus-visible{outline-color:#222}
-:where(#fx) .ctl{position:sticky;top:74px;z-index:20;background:#222;border-block:1px solid rgba(244,244,238,.25)}
+:where(#fx) .ctl{position:sticky;top:74px;z-index:20;background:#222;border-block:1px solid rgba(242,239,232,.25)}
 :where(#fx) .ctl .wrap{display:flex;flex-wrap:wrap;gap:0 32px;align-items:center}
 :where(#fx) .set{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:0;border:0;padding:0}
-:where(#fx) .set>span{font-size:14px;opacity:.7;margin-right:8px}
-:where(#fx) .set button{min-height:48px;padding:0 14px;font-weight:500;font-size:15px;display:flex;align-items:center;gap:8px}
-:where(#fx) #fx-lens button{border-bottom:3px solid transparent;border-top:3px solid transparent;font-weight:600}
+:where(#fx) .set>span{font:900 16px/1.35 var(--font-label);letter-spacing:var(--tracking-meta);margin-right:8px}
+:where(#fx) .set button{min-height:48px;padding:0 14px;font:900 16px/1.35 var(--font-label);letter-spacing:var(--tracking-meta);display:flex;align-items:center;gap:8px}
+:where(#fx) #fx-lens button{border-bottom:3px solid transparent;border-top:3px solid transparent}
 :where(#fx) #fx-lens button[aria-pressed=true]{background:var(--hn-yellow);color:#222}
 :where(#fx) .dot{flex:none;width:13px;height:13px;border-radius:50%;border:2px solid var(--hn-yellow)}
 :where(#fx) .nd .dot{background:var(--hn-yellow)}
@@ -25,10 +25,10 @@ html.hn-cursor #fx dialog,html.hn-cursor #fx dialog *{cursor:auto!important}html
 :where(#fx) #fx-stage{margin-top:0}
 :where(#fx) #fx-sky{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 :where(#fx) #fx-cv{display:block}
-:where(#fx) #fx-pau{position:absolute;right:max(var(--margin-page),calc(50% - 572px));bottom:12px;min-height:44px;font-size:14px;opacity:.75;text-decoration:underline;text-underline-offset:4px}
+:where(#fx) #fx-pau{position:absolute;right:max(var(--margin-page),calc(50% - 572px));bottom:12px;min-height:44px;font:900 16px/1.35 var(--font-label);letter-spacing:var(--tracking-meta);text-decoration:underline;text-underline-offset:4px}
 :where(#fx) .live .nd{transition:opacity .4s}
-:where(#fx) .tag{position:absolute;left:0;top:0;opacity:0;text-align:center;font:600 13px/1.1 var(--font-display);letter-spacing:.03em;text-transform:uppercase;color:var(--hn-yellow);pointer-events:none;transition:opacity .5s;text-shadow:0 0 8px #222,0 0 8px #222,0 0 3px #222;z-index:4}
-:where(#fx) .tag.yr{font:500 10.5px/1 var(--font-mono);letter-spacing:.04em;color:#8E8E89;padding:3px 6px;text-shadow:0 0 3px #222,0 0 5px #222,0 0 8px #222;z-index:1}
+:where(#fx) .tag{position:absolute;font:600 13px/1.1 var(--font-display);letter-spacing:.03em;text-transform:uppercase;left:0;top:0;opacity:0;text-align:center;color:var(--hn-yellow);pointer-events:none;transition:opacity .5s;text-shadow:0 0 8px #222,0 0 8px #222,0 0 3px #222;z-index:4}
+:where(#fx) .tag.yr{font:500 10.5px/1 var(--font-mono);letter-spacing:.04em;color:#908E88;padding:3px 6px;text-shadow:0 0 3px #222,0 0 5px #222,0 0 8px #222;z-index:1}
 :where(#fx) .live .tag{opacity:1}
 :where(#fx) .tag:not(.yr){padding:9px 10px;visibility:hidden}
 :where(#fx) .live .tag:not(.yr){visibility:visible;pointer-events:auto;cursor:pointer}
@@ -42,20 +42,20 @@ html.hn-cursor #fx dialog,html.hn-cursor #fx dialog *{cursor:auto!important}html
 :where(#fx) .pts.big .nd b{left:calc(50% + var(--r,8px) + 8px)}
 :where(#fx) .pts.big .nd.flip b{left:auto;right:calc(50% + var(--r,8px) + 8px)}
 :where(#fx) .big.live .nd.main:not(:hover):not(:focus-visible) b{opacity:1}
-:where(#fx) .big.live .nd:not(:hover):not(:focus-visible) b{color:#F4F4EE;font-weight:400;padding:3px 0;text-shadow:0 0 6px #222,0 0 6px #222}
-:where(#fx) .pts .nd b{background:#F4F4EE!important}
+:where(#fx) .big.live .nd:not(:hover):not(:focus-visible) b{color:#F2EFE8;font-weight:400;padding:3px 0;text-shadow:0 0 6px #222,0 0 6px #222}
+:where(#fx) .pts .nd b{background:#F2EFE8!important}
 :where(#fx) .big.live .nd:not(:hover):not(:focus-visible) b{background:none!important}
 :where(#fx) .big.live .nd.off:not(:hover):not(:focus-visible) b{opacity:0!important}
 :where(#fx) .nd .dot{transition:opacity .3s}
-:where(#fx) .hd{position:absolute;left:0;top:0;transition:opacity .4s;border-top:2px solid #F4F4EE;padding-top:8px;font:700 16px/1.15 var(--font-display);letter-spacing:-.01em}
+:where(#fx) .hd{position:absolute;font:700 16px/1.15 var(--font-display);letter-spacing:-.01em;left:0;top:0;transition:opacity .4s;border-top:2px solid #F2EFE8;padding-top:8px}
 :where(#fx) button.hd:hover,:where(#fx) .hd[aria-pressed=true]{color:var(--hn-yellow);border-color:var(--hn-yellow)}
 :where(#fx) .hd small{display:block;font:400 13px/1.4 var(--font-body);letter-spacing:0;opacity:.75;margin-top:4px}
-:where(#fx) .hd.mini{font:600 14px/1.2 var(--font-body);border-top-width:1px}
-:where(#fx) .hd.rw{border-color:rgba(244,244,238,.25)}
+:where(#fx) .hd.mini{border-top-width:1px;font:600 14px/1.2 var(--font-body)}
+:where(#fx) .hd.rw{border-color:rgba(242,239,232,.25)}
 :where(#fx) .nd{position:absolute;left:0;top:0;height:28px;display:flex;align-items:center;gap:8px;font-size:14px;white-space:nowrap;transition:transform .95s var(--ease-field),opacity .4s;will-change:transform}
 :where(#fx) .nd b{font-weight:400;padding-right:4px;overflow:hidden;text-overflow:ellipsis;transition:opacity .3s}
 :where(#fx) .nd:hover{color:var(--hn-yellow);z-index:3}
-:where(#fx) .nd:hover .dot{box-shadow:0 0 0 4px rgba(253,238,61,.3)}
+:where(#fx) .nd:hover .dot{box-shadow:0 0 0 4px rgba(254,223,45,.3)}
 :where(#fx) .pts .nd{overflow:visible;width:28px!important;justify-content:center}
 :where(#fx) .pts .nd b{position:absolute;left:26px;opacity:0;pointer-events:none;background:var(--hn-yellow);color:#222;padding:3px 8px;font-weight:500;overflow:visible}
 :where(#fx) .pts .nd.flip b{left:auto;right:26px}
@@ -67,30 +67,31 @@ html.hn-cursor #fx dialog,html.hn-cursor #fx dialog *{cursor:auto!important}html
 :where(#fx) h2{margin:0;font:700 clamp(32px,4.4vw,60px)/1 var(--font-display);letter-spacing:-.03em;text-transform:uppercase;text-wrap:balance}
 :where(#fx) .oh p{margin:16px 0 0;max-width:46ch}
 :where(#fx) .qs{list-style:none;margin:0;padding:0}
-:where(#fx) .qs li{font:500 clamp(19px,2vw,26px)/1.25 var(--font-display);padding:14px 0;border-top:2px solid #222}
-:where(#fx) .clr{min-height:44px;margin-top:12px;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+:where(#fx) .qs li{padding:14px 0;font:500 clamp(19px,2vw,26px)/1.25 var(--font-display);border-top:2px solid #222}
+:where(#fx) .clr{min-height:44px;margin-top:12px;text-decoration:underline;text-underline-offset:4px;font:900 16px/1.35 var(--font-label);letter-spacing:var(--tracking-meta)}
 :where(#fx) .it{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,5fr);gap:4px 32px;width:100%;padding:18px 0;border-top:1px solid #222;line-height:1.45}
-:where(#fx) .it:hover{background:#222;color:#F4F4EE;box-shadow:-16px 0 0 #222,16px 0 0 #222}
-:where(#fx) .it strong{font:700 21px/1.15 var(--font-display);display:block}
+:where(#fx) .it:hover{background:#222;color:#F2EFE8;box-shadow:-16px 0 0 #222,16px 0 0 #222}
+:where(#fx) .it strong{display:block;font:700 21px/1.15 var(--font-display)}
 :where(#fx) .it small{font-size:14px;opacity:.75}
-:where(#fx) .it i{font-style:normal;font-size:13px;font-weight:600;display:block;opacity:.75}
+:where(#fx) .it i{font-style:normal;font:900 16px/1.35 var(--font-label);letter-spacing:var(--tracking-meta);display:block}
 :where(#fx) .it .aft{font-weight:500}
 :where(#fx) .it .fx{display:block;font-weight:400;margin-top:4px}
 :where(#fx) dialog{border:0;padding:0;margin:0 0 0 auto;width:min(560px,100vw);max-width:none;height:100dvh;max-height:none;background:var(--hn-yellow);color:#222}
 :where(#fx) dialog::backdrop{background:rgba(34,34,34,.6)}
 :where(#fx) dialog.ty::backdrop{background:rgba(34,34,34,.15)}
-:where(#fx) dialog.ty .chg p{font-size:21px;padding:14px 0;margin:0;border-top:1px solid rgba(244,244,238,.35)}
-:where(#fx) dialog.ty .chg h3{margin-bottom:12px;color:var(--hn-yellow)}
+:where(#fx) dialog.ty .chg p{padding:14px 0;font-size:21px;margin:0;border-top:1px solid rgba(242,239,232,.35)}
+:where(#fx) dialog.ty .chg h3{margin-bottom:12px;color:var(--signal)}
 :where(#fx) dialog>div{padding:32px;min-height:100%;display:flex;flex-direction:column;gap:24px}
 :where(#fx) dialog h2{font-size:clamp(28px,4vw,40px);text-transform:none}
 :where(#fx) dialog p{margin:4px 0 0;font-size:19px;line-height:1.45}
-:where(#fx) dialog h3{margin:0;font:600 14px/1.3 var(--font-body)}
-:where(#fx) dialog .chg{background:#222;color:#F4F4EE;padding:24px}
+:where(#fx) dialog h3{margin:0;font:900 16px/1.35 var(--font-label);letter-spacing:var(--tracking-meta)}
+:where(#fx) dialog .chg{background:#222;color:#F2EFE8;padding:24px}
 :where(#fx) dialog .chg p{font:500 24px/1.25 var(--font-display)}
+:where(#fx) dialog .chg h3{color:var(--signal)}
 :where(#fx) dialog .rel{display:flex;flex-wrap:wrap;gap:8px}
 :where(#fx) dialog .rel button{border:2px solid #222;padding:0 14px;min-height:44px;font-weight:600;font-size:15px}
 :where(#fx) dialog .rel button:hover{background:#222;color:var(--hn-yellow)}
-:where(#fx) .x{align-self:flex-end;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+:where(#fx) .x{align-self:flex-end;min-height:44px;font:900 16px/1.35 var(--font-label);letter-spacing:var(--tracking-meta);text-decoration:underline;text-underline-offset:4px}
 @media(max-width:600px){
   :where(#fx) .tag{font-size:11.5px}
 }
@@ -101,11 +102,11 @@ html.hn-cursor #fx dialog,html.hn-cursor #fx dialog *{cursor:auto!important}html
   :where(#fx) .set>span{width:100%;margin-top:6px}
   :where(#fx) .oh{grid-template-columns:minmax(0,1fr)}
   :where(#fx) #fx-lens button{padding:0 10px}
-  :where(#fx) .hd.mini:not(.rw){font-size:12.5px;letter-spacing:-.02em}
+  :where(#fx) .hd.mini:not(.rw){font-size:10.5px;letter-spacing:-.03em}
   :where(#fx) .hd{font-size:15px}
   :where(#fx) .nd{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){
   :where(#fx) .nd,:where(#fx) #fx-stage,:where(#fx) .hd{transition:none!important}
 }
-@media (max-width:600px){#fx-lens{gap:0;justify-content:space-between}#fx-lens button{padding:0 7px;font-size:13px}}
+@media (max-width:600px){#fx-lens{gap:0;justify-content:space-between}#fx-lens button{padding:0 4px;font-size:14px;letter-spacing:0}}

@@ -12,6 +12,15 @@ const clip = (s, n) => { s = String(s || "").replace(/\s+/g, " ").trim(); return
 
 async function fetchPosts(){
   const api = window.HN_CONFIG && HN_CONFIG.API_URL, base = ((typeof C !== "undefined" && C.substack) || DEFAULT_SUBSTACK).replace(/\/+$/, "");
+  if (base === DEFAULT_SUBSTACK && location.protocol !== "file:"){
+    // the archive itself, through our own domain (netlify.toml → /substack/archive): always has the latest article
+    try {
+      // Substack answers with an error to more than 20 or to any offset, so this is the newest 20
+      const r = await fetch("/substack/archive?sort=new&limit=20"), j = r.ok ? await r.json() : [], a = Array.isArray(j) ? j : (j && j.posts) || []; // a list, or {posts: […]}: Substack has used both
+      const l = a.filter(p => p.type !== "thread" && p.canonical_url).map(p => ({title: p.title || "", description: clip(p.subtitle || p.description, 240), image: p.cover_image || "", url: p.canonical_url, date: p.post_date || ""}));
+      if (l.length) return l;
+    } catch(e){ /* not on Netlify, or Substack did not answer → next source */ }
+  }
   if (api){
     try {
       const r = await fetch(api + (api.includes("?") ? "&" : "?") + "action=posts&_=" + Math.floor(Date.now() / 600000));

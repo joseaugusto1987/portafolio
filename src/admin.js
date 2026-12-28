@@ -517,7 +517,7 @@ function listEditor(list, pathBase, rows){
     ${F("Title", `${pathBase}.${i}.0`)}${F("Text", `${pathBase}.${i}.1`, {area:true, rows:4})}</div>`).join("");
   return rows.map((r, i) => `<div class="card-box"><div class="top"><span class="t-meta">${pad(i + 1)} —</span><span class="cl-act">
     <button class="ib" data-act="lop" data-op="up" data-list="${list}" data-i="${i}">▲</button><button class="ib" data-act="lop" data-op="down" data-list="${list}" data-i="${i}">▼</button><button class="ib" data-act="lop" data-op="del" data-list="${list}" data-i="${i}">Del</button></span></div>
-    ${F("Title", `${pathBase}.${i}.0`)}${F(list === "principles" ? "Text" : "Text (HTML allowed: &lt;strong&gt;, &lt;a&gt;)", `${pathBase}.${i}.1`, {area:true, rows:4})}
+    ${F("Title", `${pathBase}.${i}.0`)}${F("Text (HTML allowed: &lt;strong&gt;, &lt;a&gt;)", `${pathBase}.${i}.1`, {area:true, rows:4})}
     ${list === "principles" ? `<div class="fld"><label>Symbol</label><select data-bind="${pathBase}.${i}.2">${SYMBOLS.map(s => `<option ${r[2] === s ? "selected" : ""}>${s}</option>`).join("")}</select></div>` : ""}</div>`).join("");
 }
 function viewSite(){

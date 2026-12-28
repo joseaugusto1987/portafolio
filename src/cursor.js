@@ -6,7 +6,7 @@ if (!matchMedia("(pointer:fine)").matches) return;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mk = (size, z) => {
   const d = document.createElement("div");
-  Object.assign(d.style, {position: "fixed", left: 0, top: 0, width: size + "px", height: size + "px", marginLeft: -size / 2 + "px", marginTop: -size / 2 + "px", borderRadius: "50%", background: "#FDEE3D", pointerEvents: "none", zIndex: z, opacity: 0, transition: "opacity .3s", willChange: "transform"});
+  Object.assign(d.style, {position: "fixed", left: 0, top: 0, width: size + "px", height: size + "px", marginLeft: -size / 2 + "px", marginTop: -size / 2 + "px", borderRadius: "50%", background: "#FEDF2D", pointerEvents: "none", zIndex: z, opacity: 0, transition: "opacity .3s", willChange: "transform"});
   d.setAttribute("aria-hidden", "true"); return d;
 };
 const dot = mk(14, 9999), core = mk(5, 10000);

@@ -13,7 +13,7 @@
  */
 
 var TOKEN_TTL = 6 * 60 * 60; // seconds
-var VERSION = '2026-12-27.2'; // bump when you change this file; the admin warns if the deployed version is older
+var VERSION = '2026-12-28.2'; // bump when you change this file; the admin warns if the deployed version is older
 
 var SCHEMA = {
   Projects:   ['order','status','slug','title','sub','year','client','industry','type','role','country','highlight','link','texture','cover','excerpt','body_html','title_es','sub_es','excerpt_es','body_html_es','type_es'],
@@ -188,21 +188,18 @@ function posts_() {
   var cf = {};
   rows_('Config').forEach(function (r) { cf[String(r.key)] = str_(r.value); });
   var base = String(cf.substack || 'https://hipernova.substack.com').replace(/\/+$/, '');
-  var out = [], offset = 0;
-  while (offset < 1000) {
-    var res = UrlFetchApp.fetch(base + '/api/v1/archive?sort=new&limit=50&offset=' + offset, {muteHttpExceptions: true});
-    if (res.getResponseCode() !== 200) break;
-    var arr = JSON.parse(res.getContentText());
-    arr.forEach(function (p) {
-      if (p.type === 'thread' || !p.canonical_url) return;
-      out.push({
-        title: String(p.title || ''), description: String(p.subtitle || p.description || '').slice(0, 240),
-        image: String(p.cover_image || ''), url: String(p.canonical_url), date: String(p.post_date || '')
-      });
+  var out = [];
+  // Substack answers with an error to more than 20 or to any offset, so this is the newest 20
+  var res = UrlFetchApp.fetch(base + '/api/v1/archive?sort=new&limit=20', {muteHttpExceptions: true});
+  var arr = res.getResponseCode() === 200 ? JSON.parse(res.getContentText()) : [];
+  if (!Array.isArray(arr)) arr = (arr && arr.posts) || []; // Substack has used both a list and {posts: […]}
+  arr.forEach(function (p) {
+    if (p.type === 'thread' || !p.canonical_url) return;
+    out.push({
+      title: String(p.title || ''), description: String(p.subtitle || p.description || '').slice(0, 240),
+      image: String(p.cover_image || ''), url: String(p.canonical_url), date: String(p.post_date || '')
     });
-    if (arr.length < 50) break;
-    offset += 50;
-  }
+  });
   var s = JSON.stringify(out);
   if (out.length && s.length < 95000) cache.put('posts_v1', s, 3600);
   return out;

@@ -5,6 +5,15 @@
    "en": {
     "name": "Activate Capabilities",
     "short": "Activate",
+    "challenge": "The direction is clear. Why isn't it happening?",
+    "brief": "With the teams, we rethink how they organize, decide and work together.",
+    "tags": [
+     "Silos",
+     "Resistance to change",
+     "Manual processes",
+     "Scattered information"
+    ],
+    "bridge": "The team already works differently. Now it has to be felt outside…",
     "about": "For organizations that need to work differently for their strategy to happen. Together with their teams, we rethink how they are organized, their processes, their mindsets and their culture.",
     "questions": [
      "How do we organize ourselves to make our strategy happen?",
@@ -15,19 +24,38 @@
    "es": {
     "name": "Activar Capacidades",
     "short": "Activar",
+    "challenge": "El rumbo está claro. ¿Por qué no ocurre?",
+    "brief": "Repensamos con los equipos cómo se organizan, deciden y trabajan juntos.",
+    "tags": [
+     "Silos",
+     "Resistencia al cambio",
+     "Procesos manuales",
+     "Información dispersa"
+    ],
+    "bridge": "El equipo ya trabaja distinto. Falta que se sienta afuera…",
     "about": "Para organizaciones que necesitan trabajar de otra manera para que su estrategia ocurra. Repensamos con sus equipos cómo se organizan, sus procesos, sus mentalidades y su cultura.",
     "questions": [
      "¿Cómo nos organizamos para hacer realidad nuestra estrategia?",
      "¿Cómo rompemos los silos y tejemos otra manera de trabajar juntos?",
      "¿Cómo cambiamos procesos, mentalidades y cultura de manera que el negocio lo sienta?"
     ]
-   }
+   },
+   "chapter": 2
   },
   {
    "type": "Imagine Possibilities",
    "en": {
     "name": "Imagine Possibilities",
     "short": "Imagine",
+    "challenge": "Everything is moving. Where are we going?",
+    "brief": "We explore possible futures and choose what to do today, and what to stop doing.",
+    "tags": [
+     "Uncertainty",
+     "Scattered priorities",
+     "Energy transition",
+     "No shared vision"
+    ],
+    "bridge": "We chose a direction. Now we have to walk it…",
     "about": "For those who need to choose a direction while everything around them moves. We explore possible futures and turn them into today's priorities and decisions.",
     "questions": [
      "Where do we go when everything is changing?",
@@ -38,19 +66,38 @@
    "es": {
     "name": "Imaginar Posibilidades",
     "short": "Imaginar",
+    "challenge": "Todo se está moviendo. ¿Hacia dónde vamos?",
+    "brief": "Exploramos futuros posibles y elegimos qué hacer hoy, y qué dejar de hacer.",
+    "tags": [
+     "Incertidumbre",
+     "Prioridades dispersas",
+     "Transición energética",
+     "Falta de visión común"
+    ],
+    "bridge": "Elegimos un rumbo. Ahora hay que caminarlo…",
     "about": "Para quienes necesitan elegir un rumbo cuando el entorno se mueve. Exploramos futuros posibles y los convertimos en prioridades y decisiones de hoy.",
     "questions": [
      "¿Hacia dónde vamos cuando todo está cambiando?",
      "¿Qué elegimos hacer, y qué dejamos de hacer, para avanzar en la misma dirección?",
      "¿Qué papel queremos tener en el futuro de nuestro sector, ciudad o país?"
     ]
-   }
+   },
+   "chapter": 1
   },
   {
    "type": "Build Worlds",
    "en": {
     "name": "Build Worlds",
     "short": "Build",
+    "challenge": "They understand us. How do we create a place they feel is theirs?",
+    "brief": "We design spaces, and the story that holds them together, with the people who will live them.",
+    "tags": [
+     "Fading relevance",
+     "Underused heritage",
+     "Distant communities",
+     "Fragmented stories"
+    ],
+    "bridge": "People make it their own. And everything starts moving again…",
     "about": "For places looking for meaning and communities looking for a place. We design spaces, and the story that holds them together, with the people who will live them.",
     "questions": [
      "How do we bring meaning back to a place that has lost it?",
@@ -61,19 +108,38 @@
    "es": {
     "name": "Crear Mundos",
     "short": "Crear",
+    "challenge": "Ya nos entienden. ¿Cómo creamos un lugar que sientan suyo?",
+    "brief": "Diseñamos espacios, y el relato que los sostiene, con la gente que los va a vivir.",
+    "tags": [
+     "Pérdida de vigencia",
+     "Patrimonio en desuso",
+     "Comunidades distantes",
+     "Relatos fragmentados"
+    ],
+    "bridge": "La gente lo hace suyo. Y todo se vuelve a mover…",
     "about": "Para lugares que buscan sentido y para comunidades que buscan un lugar. Diseñamos espacios, y el relato que los sostiene, con la gente que los va a vivir.",
     "questions": [
      "¿Cómo le devolvemos el sentido a un lugar que lo perdió?",
      "¿Cómo creamos un lugar que la gente sienta suyo?",
      "¿Cómo unimos espacios, instituciones y comunidades en un mismo relato?"
     ]
-   }
+   },
+   "chapter": 5
   },
   {
    "type": "Reveal the Invisible",
    "en": {
     "name": "Reveal the Invisible",
     "short": "Reveal",
+    "challenge": "What we know matters. How do we make it understood?",
+    "brief": "We turn ideas that are hard to see into experiences you understand with your body.",
+    "tags": [
+     "Complex topics",
+     "Distant science",
+     "Abstract ideas",
+     "Oversimplified knowledge"
+    ],
+    "bridge": "Now it is understood. But understanding something doesn't make it yours yet…",
     "about": "For ideas, knowledge and phenomena that are hard to see or explain. We turn them into experiences you understand with your body and keep in your memory.",
     "questions": [
      "How do we make something complex understandable and close to people?",
@@ -84,19 +150,38 @@
    "es": {
     "name": "Revelar lo Invisible",
     "short": "Revelar",
+    "challenge": "Lo que sabemos importa. ¿Cómo hacemos que se entienda?",
+    "brief": "Convertimos ideas difíciles de ver en experiencias que se entienden con el cuerpo.",
+    "tags": [
+     "Temas complejos",
+     "Ciencia lejana",
+     "Ideas abstractas",
+     "Saberes simplificados"
+    ],
+    "bridge": "Ya se entiende. Pero entender algo todavía no lo hace tuyo…",
     "about": "Para ideas, saberes y fenómenos difíciles de ver o de explicar. Los convertimos en experiencias que se entienden con el cuerpo y se quedan en la memoria.",
     "questions": [
      "¿Cómo hacemos que algo complejo se entienda y se sienta cercano?",
      "¿Cómo contamos un saber sin simplificarlo de más?",
      "¿Cómo creamos una experiencia que la gente recuerde y quiera compartir?"
     ]
-   }
+   },
+   "chapter": 4
   },
   {
    "type": "Transform Value",
    "en": {
     "name": "Transform Value",
     "short": "Transform",
+    "challenge": "We changed on the inside. Does the customer feel it?",
+    "brief": "We redesign the experience and the value proposition, end to end.",
+    "tags": [
+     "Fragmented experience",
+     "Disconnected channels",
+     "Little differentiation",
+     "Inactive customers"
+    ],
+    "bridge": "The customer stays. And starts asking what is behind it…",
     "about": "For brands and services that want to matter more in their customers' lives. We redesign the experience and the value proposition, end to end.",
     "questions": [
      "Why should a customer choose us, and stay?",
@@ -107,28 +192,38 @@
    "es": {
     "name": "Transformar el Valor",
     "short": "Transformar",
+    "challenge": "Adentro cambiamos. ¿Lo siente el cliente?",
+    "brief": "Rediseñamos la experiencia y la propuesta de valor, de principio a fin.",
+    "tags": [
+     "Experiencia fragmentada",
+     "Canales desconectados",
+     "Poca diferenciación",
+     "Clientes inactivos"
+    ],
+    "bridge": "El cliente se queda. Y empieza a preguntar qué hay detrás…",
     "about": "Para marcas y servicios que quieren importar más en la vida de sus clientes. Rediseñamos la experiencia y la propuesta de valor, de principio a fin.",
     "questions": [
      "¿Por qué un cliente debería elegirnos, y quedarse?",
      "¿Cómo logramos que todos nuestros canales se sientan como una sola experiencia?",
      "¿Cómo nos volvemos más útiles en la vida de nuestros clientes?"
     ]
-   }
+   },
+   "chapter": 3
   }
  ],
  "cases": {
   "shell-vax-ai-construction-value-propositions": {
    "en": {
     "name": "Shell VAX",
-    "challenge": "Selling on value, not just on price, with knowledge scattered across engineers and salespeople.",
-    "enables": "Arrive at every site with better questions and a value proposition built for that customer.",
-    "fact": ""
+    "challenge": "Getting artificial intelligence to help sell on value, not just on price.",
+    "enables": "An AI copilot that flags missing information, supports the on-site diagnosis and works out the savings for each customer.",
+    "fact": "VAX Agent: a validated prototype with eight capabilities."
    },
    "es": {
     "name": "Shell VAX",
-    "challenge": "Vender por valor, y no solo por precio, con un conocimiento repartido entre ingenieros y vendedores.",
-    "enables": "Llegar a cada obra con mejores preguntas y una propuesta de valor construida para ese cliente.",
-    "fact": ""
+    "challenge": "Que la inteligencia artificial ayude a vender por valor, y no solo por precio.",
+    "enables": "Un copiloto de IA que avisa qué información falta, apoya el diagnóstico en obra y calcula el ahorro para cada cliente.",
+    "fact": "VAX Agent: un prototipo validado, con ocho capacidades."
    },
    "secondary": "Transform Value"
   },
@@ -253,13 +348,13 @@
     "name": "CCB Digital Ecosystem",
     "challenge": "More than 15 digital properties, each on its own, fragment the experience.",
     "enables": "Many digital properties working as one, with clear ownership.",
-    "fact": ""
+    "fact": "The president of the CCB endorsed the governance model."
    },
    "es": {
     "name": "Ecosistema digital CCB",
-    "challenge": "Más de 15 propiedades digitales, cada una por su lado, fragmentan la experiencia.",
-    "enables": "Que muchas propiedades digitales funcionen como una sola, con responsables claros.",
-    "fact": ""
+    "challenge": "Más de 15 activos digitales, cada uno por su lado, fragmentan la experiencia.",
+    "enables": "Que muchos activos digitales funcionen como uno solo, con responsables claros.",
+    "fact": "El presidente de la CCB respaldó el modelo de gobernanza."
    },
    "secondary": "Activate Capabilities"
   },
@@ -539,13 +634,13 @@
     "name": "Alianza Biofilia",
     "challenge": "A national network of 18 spaces, physical and virtual, needs a common story.",
     "enables": "Each region discovering and caring for the life in its territory.",
-    "fact": "A national network of 18 spaces, known today as Alianza Biofilia."
+    "fact": "The network exists today and is known as Alianza Biofilia."
    },
    "es": {
     "name": "Alianza Biofilia",
     "challenge": "Una red nacional de 18 espacios, entre físicos y virtuales, necesita un relato común.",
     "enables": "Que cada región descubra y cuide la vida de su territorio.",
-    "fact": "Una red nacional de 18 espacios, hoy conocida como Alianza Biofilia."
+    "fact": "La red hoy existe y se conoce como Alianza Biofilia."
    }
   },
   "regenerative-horizons": {

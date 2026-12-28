@@ -27,7 +27,7 @@ function initMeaning(){
   const ul = q("words"); ul.innerHTML = WORDS.map(w => `<li>${w}.</li>`).join("");
   const lis = [...ul.children];
   const paint = () => {
-    lis.forEach((li, i) => { li.style.color = i === S.word ? "#FDEE3D" : i < S.word ? "#F4F4EE" : "rgba(244,244,238,.16)"; li.style.transform = `translateX(${i === S.word ? "-0.18em" : "0"})`; });
+    lis.forEach((li, i) => { li.style.color = i === S.word ? "#FEDF2D" : i < S.word ? "#F2EFE8" : "rgba(242,239,232,.16)"; li.style.transform = `translateX(${i === S.word ? "-0.18em" : "0"})`; });
     q("count").textContent = "Signal — 0" + (S.word + 1) + " / 06";
     q("title").textContent = S.word < 0 ? "" : WORDS[S.word];
     q("text").textContent = S.word < 0 ? IDLE : TEXTS[S.word];
@@ -76,7 +76,7 @@ function initMeaning(){
       const yellow = mode === 5 ? d < Math.min(w, h) * .18 : mode >= 2 ? p.r0 < .18 : p.r0 < .5;
       let px = p.x, py = p.y; const dx = px - mx, dy = py - my, dd = Math.hypot(dx, dy);
       if (dd < 130 && dd > 0){ const f = (1 - dd / 130) * 26; px += dx / dd * f; py += dy / dd * f; }
-      ctx.globalAlpha = yellow ? 1 : .55; ctx.fillStyle = yellow ? "#FDEE3D" : "#F4F4EE"; ctx.fillRect(px, py, p.z, p.z);
+      ctx.globalAlpha = yellow ? 1 : .55; ctx.fillStyle = yellow ? "#FEDF2D" : "#F2EFE8"; ctx.fillRect(px, py, p.z, p.z);
     }
     ctx.globalAlpha = 1;
     if (!reduced && visible) raf = requestAnimationFrame(frame);

@@ -3,3 +3,10 @@
 [build]
   command = "echo 'static site: no build step'"
   publish = "."
+
+# Latest Substack articles, read through this domain (a browser can't read Substack directly: no CORS)
+[[redirects]]
+  from = "/substack/archive"
+  to = "https://hipernova.substack.com/api/v1/archive"
+  status = 200
+  force = true

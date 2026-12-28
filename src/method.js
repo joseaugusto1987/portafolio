@@ -59,10 +59,10 @@ function initMethod(){
     ctx.globalAlpha = 1;
     if (reduced) ctx.clearRect(0, 0, w, h);
     else { ctx.globalCompositeOperation = "destination-out"; ctx.fillStyle = "rgba(0,0,0,.2)"; ctx.fillRect(0, 0, w, h); ctx.globalCompositeOperation = "source-over"; }
-    ctx.strokeStyle = "rgba(244,244,238,.22)"; ctx.lineWidth = 1;
+    ctx.strokeStyle = "rgba(242,239,232,.22)"; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.stroke();
     const a0 = NA[st];
-    ctx.strokeStyle = "#FDEE3D"; ctx.lineWidth = 2;
+    ctx.strokeStyle = "#FEDF2D"; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(cx, cy, R, a0, a0 + (Math.PI / 2) * (reduced ? 1 : prog)); ctx.stroke();
     const scan = t * .025;
     const mb = S.mouse ? canvas.getBoundingClientRect() : null;
@@ -93,20 +93,20 @@ function initMethod(){
       p.x += (tx - p.x) * e; p.y += (ty - p.y) * e;
       let px = p.x, py = p.y; const dx = px - mx, dy = py - my, dd = Math.hypot(dx, dy);
       if (dd < 90 && dd > 0){ const f = (1 - dd / 90) * 20; px += dx / dd * f; py += dy / dd * f; }
-      ctx.globalAlpha = yellow ? 1 : .6; ctx.fillStyle = yellow ? "#FDEE3D" : "#F4F4EE";
+      ctx.globalAlpha = yellow ? 1 : .6; ctx.fillStyle = yellow ? "#FEDF2D" : "#F2EFE8";
       ctx.fillRect(px, py, p.z, p.z);
     }
     ctx.globalAlpha = 1;
     if (st === 2){
       const pair = Math.floor(t / 70) % 3, links = [[[0, 1], [2, 3]], [[0, 2], [1, 3]], [[0, 3], [1, 2]]][pair];
-      ctx.strokeStyle = "#FDEE3D"; ctx.lineWidth = 1.5;
+      ctx.strokeStyle = "#FEDF2D"; ctx.lineWidth = 1.5;
       links.forEach(([a, b]) => { ctx.beginPath(); ctx.moveTo(centers[a][0], centers[a][1]); ctx.lineTo(centers[b][0], centers[b][1]); ctx.stroke(); });
-      ctx.strokeStyle = "rgba(244,244,238,.3)"; ctx.lineWidth = 1;
+      ctx.strokeStyle = "rgba(242,239,232,.3)"; ctx.lineWidth = 1;
       for (let k = 0; k < 4; k++){ const c = centers[k], n = centers[(k + 1) % 4]; ctx.beginPath(); ctx.moveTo(c[0], c[1]); ctx.lineTo(n[0], n[1]); ctx.stroke(); }
     }
-    if (st === 0){ ctx.strokeStyle = "rgba(253,238,61,.5)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(scan) * R * 1.15, cy + Math.sin(scan) * R * 1.15); ctx.stroke(); }
+    if (st === 0){ ctx.strokeStyle = "rgba(254,223,45,.5)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(scan) * R * 1.15, cy + Math.sin(scan) * R * 1.15); ctx.stroke(); }
     const ha = a0 + (Math.PI / 2) * prog;
-    ctx.fillStyle = "#FDEE3D"; ctx.beginPath(); ctx.arc(cx + Math.cos(ha) * R, cy + Math.sin(ha) * R, 4 + Math.sin(t * .15) * 1.5, 0, 6.283); ctx.fill();
+    ctx.fillStyle = "#FEDF2D"; ctx.beginPath(); ctx.arc(cx + Math.cos(ha) * R, cy + Math.sin(ha) * R, 4 + Math.sin(t * .15) * 1.5, 0, 6.283); ctx.fill();
     if (still !== true && !reduced && visible) raf = requestAnimationFrame(() => frame());
   };
   const ro = new ResizeObserver(resize); ro.observe(canvas); resize();

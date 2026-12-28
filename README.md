@@ -17,7 +17,11 @@ Prueba de concepto. El sitio es tu `portafolio.html` (mismo diseño, mismas ruta
 | `database/hipernova-portafolio-db.xlsx` | Los 47 casos actuales + textos de Home/Approach/About/Thinking, listos para importar como Google Sheet. |
 | `apps-script/Code.gs` | API que conecta el sitio con el Sheet y protege la escritura con contraseña. |
 | `src/field.js`, `field.css`, `field_content.json` | La sección **Work**: órbitas, transformación, sector, los dos y lista. Los textos de las tipologías y las frases "El reto" y "Lo que hace posible" están en `field_content.json` (español e inglés). Después de editarlos: `python3 src/integrate_field.py` actualiza `index.html`. |
-| `build.py`, `src/`, `source/` | Para regenerar `index.html` desde tu HTML original si cambias el diseño. |
+| `build.py`, `src/`, `source/` | Generaban `index.html` desde el HTML original. Ese original tiene el diseño anterior: **no lo uses para regenerar el sitio**. Hoy el diseño se edita directo en `index.html` (y en `src/`, si la pieza está ahí). |
+
+## Sistema de diseño
+
+HIPERNOVA Design v2. Los valores están en `:root`, al inicio de `index.html`: amarillo `#FEDF2D`, negro `#222222`, crema `#F2EFE8`, gris `#D9D5CC` y ámbar `#F6B12B` (solo etiquetas sobre negro). Titulares en Space Grotesk 700, la tipografía original del sitio (decisión de Jose, distinta del sistema v2), etiquetas y botones en Doto 900, texto en Inter y datos en IBM Plex Mono. Si cambia el amarillo, cámbialo también en los canvas de `src/*.js`, `src/*.css` y en el filtro `hn-duo`.
 
 ## Probarlo ahora (modo demo)
 
