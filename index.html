@@ -275,17 +275,19 @@ a{text-decoration:none}
 @media (max-width:700px){.uni-p{font-size:18px}.uni-b{padding:28px 0 28px 20px}}
 
 /* ---------- home › selected work: the challenge first, as in Approach › 05 ---------- */
-.sel{list-style:none;margin:0;padding:0;border-top:2px solid currentColor}
-.sel a{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr);gap:16px 32px;padding:24px 16px 28px 0;border-bottom:1px solid currentColor;color:inherit;text-decoration:none;transition:background var(--dur-base) var(--ease-field),padding var(--dur-base) var(--ease-field)}
-.sel a:hover,.sel a:focus-visible{background:var(--hn-yellow);padding-left:16px}
-.sel-i{display:block;align-self:start;aspect-ratio:4/3;overflow:hidden;background:var(--hn-nebula-gray)}
-.sel-i img{width:100%;height:100%;object-fit:cover}
-.sel h3{margin:0;font:700 clamp(24px,2.2vw,34px)/1.1 var(--font-display);letter-spacing:-.03em;text-transform:none;text-wrap:balance}
-.sel p{margin:0 0 12px;font:400 17px/1.5 var(--font-body);text-wrap:pretty}
-.sel p.sel-x{font-weight:600}
-.sel small{display:block;font:900 16px/1.35 var(--font-label);letter-spacing:var(--tracking-meta);text-transform:uppercase}
-@media (max-width:1100px){.sel a{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}.sel-i{grid-row:span 2}}
-@media (max-width:600px){.sel a{grid-template-columns:1fr;padding:20px 0 28px}.sel-i{grid-row:auto;aspect-ratio:16/9}}
+.sec.wide{grid-template-columns:1fr;gap:20px}
+.sec.wide .sec-label{position:static}
+.sel{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gutter)}
+.sel li{display:grid}
+.sel a{display:flex;flex-direction:column;border:2px solid var(--hn-deep-space);color:inherit;text-decoration:none;transition:background var(--dur-base) var(--ease-field)}
+.sel a:hover,.sel a:focus-visible{background:var(--hn-yellow)}
+.sel-i{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--hn-nebula-gray);border-bottom:2px solid var(--hn-deep-space)}
+.sel-i img{display:block;width:100%;height:100%;object-fit:cover}
+.sel-t{display:flex;flex-direction:column;flex:1;gap:20px;padding:20px}
+.sel h3{margin:0;font:700 23px/1.14 var(--font-display);letter-spacing:-.02em;text-transform:none;text-wrap:pretty}
+.sel small{display:block;margin-top:auto;font:900 16px/1.35 var(--font-label);letter-spacing:var(--tracking-meta);text-transform:uppercase}
+@media (max-width:1100px){.sel{grid-template-columns:repeat(2,minmax(0,1fr))}.sel-i{aspect-ratio:16/9}}
+@media (max-width:600px){.sel{grid-template-columns:1fr;gap:20px}}
 
 /* ---------- approach › the thread, 01 and 05 ---------- */
 .wrap>.thread{margin:clamp(48px,6vw,88px) 0 0;max-width:none;padding:8px 0 8px 28px;border-left:2px solid currentColor;font:500 clamp(22px,2.4vw,34px)/1.25 var(--font-display);letter-spacing:-.02em;text-wrap:balance}
@@ -1068,7 +1070,7 @@ function home(){
     </div>
   </section>
   <div class="wrap">
-    ${sec(1, "Highlights", `<h2>Selected work.</h2><ul class="sel" id="sel" data-nt></ul><div class="btns">${btn("#/work", `All ${P.length} projects`)}</div>`)}
+    ${sec(1, "Highlights", `<h2>Selected work.</h2><ul class="sel" id="sel" data-nt></ul><div class="btns">${btn("#/work", `All ${P.length} projects`)}</div>`, "wide")}
     </div>
   <section class="uni s-matter"><div class="wrap">
     <span class="t-meta">${L2("02 — What I work on", "02 — En qué trabajo")}</span>
@@ -2743,7 +2745,7 @@ function selectedHome(){
   const at = s => SELECTED.includes(s) ? SELECTED.indexOf(s) : SELECTED.length;
   box.innerHTML = l.sort((a, b) => at(a) - at(b)).map(s => {
     const p = all.find(p => p.slug === s), cover = P[p.n].cover;
-    return `<li><a href="#/work/${s}"><span class="sel-i">${cover ? `<img src="${e(cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}</span><h3>${e(p.b || p.full)}</h3><div>${p.a || p.d ? `<p>${e(p.a || p.d)}</p>` : ""}${p.x ? `<p class="sel-x">${e(p.x)}</p>` : ""}<small>${e(p.name)} →</small><small>${e([(P[p.n].client || []).map(c => L2(c, CLIENT_ES[c] || c)).filter(c => c.toLowerCase() !== p.name.toLowerCase()).join(", "), p.y].filter(Boolean).join(" · "))}</small></div></a></li>`;
+    return `<li><a href="#/work/${s}"><span class="sel-i">${cover ? `<img src="${e(cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}</span><div class="sel-t"><h3>${e(p.b || p.full)}</h3><small>${e((P[p.n].client || []).map(c => L2(c, CLIENT_ES[c] || c)).join(", ") || p.name)}</small></div></a></li>`;
   }).join("");
 }
 /* Approach › 05: one real challenge per universe, in the order of the story; each one opens its case. */
