@@ -562,7 +562,7 @@ async function scanUntranslated(){
   box.innerHTML = [home(), work(), approach(), about(), thinking(), notFound()].concat(P.map(p => project(p.slug))).join("");
   document.title = keepTitle;
   const found = textNodes(box, ".prose,[data-phrase],#posts,#home-posts,.mq,.tex,.num")
-    .concat(textNodes(document.querySelector(".hdr"), ".lang,[data-nt]"), textNodes(document.querySelector(".ftr")))
+    .concat(textNodes(document.querySelector(".hdr"), ".lang"), textNodes(document.querySelector(".ftr")))
     .concat(window.HN_UI_STRINGS || []);
   // tags are always translatable; client names only when they look English
   D.projects.forEach(p => { ["industry", "type", "role", "country"].forEach(k => (p[k] || []).forEach(v => found.push(v))); (p.client || []).forEach(c => { if (EN_WORDS.test(c)) found.push(c); }); });

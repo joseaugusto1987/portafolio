@@ -197,9 +197,8 @@ a{text-decoration:none}
 .brand:hover{background:none}
 .brand img{height:26px;width:auto}
 .brand .t-meta{padding-left:16px;border-left:1px solid var(--hn-deep-space)}
-.nav{display:flex;gap:4px;white-space:nowrap}
-.uni-p,.uni-l a{white-space:normal}
-.nav a{font:900 16px/1 var(--font-label);letter-spacing:var(--tracking-meta);text-transform:uppercase;padding:10px 8px;color:inherit;transition:background var(--dur-fast) var(--ease-field),color var(--dur-fast) var(--ease-field)}
+.nav{display:flex;gap:4px}
+.nav a{font:900 16px/1 var(--font-label);letter-spacing:var(--tracking-meta);text-transform:uppercase;padding:10px 12px;color:inherit;transition:background var(--dur-fast) var(--ease-field),color var(--dur-fast) var(--ease-field)}
 .nav a:hover{background:var(--hn-deep-space);color:var(--hn-yellow)}
 .nav a.on{background:var(--hn-deep-space);color:var(--hn-yellow)}
 .nav a .n{opacity:.75;margin-right:6px}
@@ -252,20 +251,17 @@ a{text-decoration:none}
 .clients span{font:900 16px/1.4 var(--font-label);letter-spacing:var(--tracking-meta);text-transform:uppercase;padding:14px 12px 14px 0;border-bottom:1px solid var(--line-soft)}
 .clients span b{font-weight:500;margin-right:10px;opacity:.5}
 
-/* ---------- header › universes of impact ---------- */
-.uni>button{font:900 16px/1 var(--font-label);letter-spacing:var(--tracking-meta);text-transform:uppercase;padding:10px 8px;border:0;background:transparent;color:inherit;cursor:pointer;transition:background var(--dur-fast) var(--ease-field),color var(--dur-fast) var(--ease-field)}
-.uni>button span{display:inline-block;margin-left:6px;transition:transform var(--dur-fast) var(--ease-field)}
-.uni>button:hover,.uni.open>button{background:var(--hn-deep-space);color:var(--hn-yellow)}
-.uni.open>button span{transform:rotate(45deg)}
-.uni-p{display:none;position:absolute;left:0;right:0;top:100%;padding:28px 0 36px;border-bottom:2px solid var(--hn-yellow)}
-.uni.open .uni-p{display:block}
-.uni-t{margin:0 0 16px;color:var(--signal)}
-.uni-l{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid rgba(242,239,232,.3)}
-.nav .uni-l a{display:grid;gap:10px;align-content:start;padding:20px 16px 24px;border-right:1px solid rgba(242,239,232,.3);text-transform:none;letter-spacing:0;color:inherit}
-.nav .uni-l a:last-child{border-right:0}
-.nav .uni-l a:hover,.nav .uni-l a:focus-visible{background:var(--hn-yellow);color:var(--hn-deep-space)}
-.uni-l b{font:700 22px/1.05 var(--font-display);letter-spacing:-.02em}
-.uni-l span{font:400 15px/1.45 var(--font-body)}
+/* ---------- home › universes of impact ---------- */
+.uni{padding:clamp(72px,9vw,136px) 0}
+.uni .t-meta{color:var(--signal)}
+.uni h2{margin:20px 0 clamp(40px,5vw,72px);font:700 clamp(40px,5.4vw,88px)/.98 var(--font-display);letter-spacing:-.035em}
+.uni-l{border-top:2px solid currentColor}
+.uni-l a{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr) 8.5em;gap:12px 40px;align-items:baseline;padding:28px 16px 32px 0;border-bottom:1px solid rgba(242,239,232,.35);color:inherit;transition:background var(--dur-base) var(--ease-field),color var(--dur-base) var(--ease-field),padding var(--dur-base) var(--ease-field)}
+.uni-l a:hover,.uni-l a:focus-visible{background:var(--hn-yellow);color:var(--hn-deep-space);padding-left:16px}
+.uni-l b{font:700 clamp(32px,3.7vw,54px)/1 var(--font-display);letter-spacing:-.035em}
+.uni-l span{font:400 18px/1.45 var(--font-body);text-wrap:pretty}
+.uni-l small{font:900 16px/1.35 var(--font-label);letter-spacing:var(--tracking-meta)}
+@media (max-width:800px){.uni-l a{grid-template-columns:1fr;padding:24px 0 28px}.uni-l span{font-size:17px}}
 
 /* ---------- approach › manifesto ---------- */
 .mani{padding:clamp(72px,9vw,136px) 0}
@@ -394,17 +390,11 @@ a{text-decoration:none}
   .clients{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:1240px){.brand .t-meta{display:none}}
-@media (max-width:1080px){
+@media (max-width:1000px){
   .menu{display:block;margin-left:auto}
   .nav{display:none;position:absolute;left:0;right:0;top:72px;flex-direction:column;padding:8px var(--margin-page) 16px;background:var(--hn-yellow);border-bottom:2px solid var(--hn-deep-space)}
   .nav.open{display:flex}
   .nav a{padding:16px 8px;border-bottom:1px solid rgba(34,34,34,.2)}
-  .nav{max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto}
-  .uni>button{width:100%;text-align:left;padding:16px 8px;border-bottom:1px solid rgba(34,34,34,.2)}
-  .uni-p{position:static;padding:16px 0 0;border-bottom:0}
-  .uni-l{grid-template-columns:1fr}
-  .nav .uni-l a{gap:6px;padding:14px 0 16px;border-right:0;border-bottom:1px solid rgba(242,239,232,.3)}
-  .nav .uni-l a:last-child{border-bottom:0}
 }
 @media (max-width:800px){
   :root{--margin-page:16px}
@@ -787,7 +777,6 @@ html.hn-cursor #fx dialog,html.hn-cursor #fx dialog *{cursor:auto!important}html
     <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav">
       <a href="#/work" data-r="work"><span class="n">01</span>Work</a>
-      <div class="uni" data-nt><button type="button" id="uni-btn" aria-expanded="false" aria-controls="uni-panel">Universes<span aria-hidden="true">+</span></button><div class="uni-p s-matter" id="uni-panel"></div></div>
       <a href="#/approach" data-r="approach"><span class="n">02</span>Approach</a>
       <a href="#/about" data-r="about"><span class="n">03</span>About</a>
       <a href="#/thinking" data-r="thinking"><span class="n">04</span>Thinking</a>
@@ -1036,17 +1025,22 @@ function home(){
   <div class="wrap">
     ${sec(1, "Highlights", `<h2>Selected work.</h2><div class="cards">${hl.map(card).join("")}</div><div class="btns">${btn("#/work", `All ${P.length} projects`)}</div>`)}
     </div>
+  <section class="uni s-matter"><div class="wrap">
+    <span class="t-meta">${L2("02 — What I work on", "02 — En qué trabajo")}</span>
+    <h2>${L2("Universes of impact.", "Universos de impacto.")}</h2>
+    <div class="uni-l" id="uni" data-nt></div>
+  </div></section>
   <div class="wrap">
-    ${sec(2, "Latest writing", `<h2>From the Substack.</h2><div class="posts" id="home-posts"></div><div class="btns">${btn("#/thinking", "All writing")}</div>`)}
+    ${sec(3, "Latest writing", `<h2>From the Substack.</h2><div class="posts" id="home-posts"></div><div class="btns">${btn("#/thinking", "All writing")}</div>`)}
     </div>
   <section class="clients-s s-space">
-    <div class="wrap"><span class="t-meta">${L2("03 — Clients & partners", "03 — Clientes y aliados")}</span><h2 class="mq-h">Who I've worked with.</h2></div>
+    <div class="wrap"><span class="t-meta">${L2("04 — Clients & partners", "04 — Clientes y aliados")}</span><h2 class="mq-h">Who I've worked with.</h2></div>
     <div class="mq" aria-label="Clients and partners">${clientsMarquee()}</div>
   </section>
   <div class="wrap">
     </div>
   <section class="cta s-energy"><div class="wrap">
-    <span class="t-meta">${L2("04 — Next", "04 — Siguiente")}</span>
+    <span class="t-meta">${L2("05 — Next", "05 — Siguiente")}</span>
     <h2>Let's design what comes next.</h2>
     <div class="btns">${contactBtns("lg")}</div>
   </div><svg class="sym" data-hn-symbol="orbita"></svg></section>`;
@@ -1275,10 +1269,6 @@ function route(){
   window.HN && HN.refresh();
 }
 $(".menu").addEventListener("click", e => { const o = $("#nav").classList.toggle("open"); e.currentTarget.setAttribute("aria-expanded", o); });
-const uniOpen = o => { document.querySelector(".uni").classList.toggle("open", o); $("#uni-btn").setAttribute("aria-expanded", o); };
-$("#uni-btn").addEventListener("click", () => uniOpen(!document.querySelector(".uni").classList.contains("open")));
-document.addEventListener("click", e => { if (!e.target.closest("#uni-btn") && (!e.target.closest(".uni-p") || e.target.closest(".uni-p a"))) uniOpen(false); });
-addEventListener("keydown", e => { if (e.key === "Escape" && document.querySelector(".uni.open")){ uniOpen(false); $("#uni-btn").focus(); } });
 addEventListener("hashchange", route);
 document.querySelector(".lang").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setLang(b.dataset.l); });
 document.querySelectorAll(".lang button").forEach(b => { b.classList.toggle("on", b.dataset.l === LANG); b.setAttribute("aria-pressed", b.dataset.l === LANG); });
@@ -1849,7 +1839,7 @@ async function scanUntranslated(){
   box.innerHTML = [home(), work(), approach(), about(), thinking(), notFound()].concat(P.map(p => project(p.slug))).join("");
   document.title = keepTitle;
   const found = textNodes(box, ".prose,[data-phrase],#posts,#home-posts,.mq,.tex,.num")
-    .concat(textNodes(document.querySelector(".hdr"), ".lang,[data-nt]"), textNodes(document.querySelector(".ftr")))
+    .concat(textNodes(document.querySelector(".hdr"), ".lang"), textNodes(document.querySelector(".ftr")))
     .concat(window.HN_UI_STRINGS || []);
   // tags are always translatable; client names only when they look English
   D.projects.forEach(p => { ["industry", "type", "role", "country"].forEach(k => (p[k] || []).forEach(v => found.push(v))); (p.client || []).forEach(c => { if (EN_WORDS.test(c)) found.push(c); }); });
@@ -2651,17 +2641,16 @@ const fieldData = () => {
 };
 const VIEW = {lens: "all"};   // remembered while the visitor moves between Work and a case
 let live = null;
-/* Header › "Universes of impact": the five typologies with one line each; every link opens its panel in Work. */
+/* Home › "Universes of impact": the five typologies with one line each; every link opens its panel in Work. */
 const universeSlug = t => t.toLowerCase().replace(/\s+/g, "-");
 const universeInUrl = () => { const m = location.hash.match(/^#\/universe\/([\w-]+)/), t = m && TXT.types.find(t => universeSlug(t.type) === m[1]); return t ? TYPE_KEYS[t.type] : null; };
-function universesMenu(){
-  const box = document.querySelector("#uni-panel"); if (!box) return;
-  const es = LANG === "es", e = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
-  document.querySelector("#uni-btn").firstChild.nodeValue = es ? "Universos" : "Universes";
-  box.innerHTML = `<div class="wrap"><p class="t-meta uni-t">${es ? "Universos de impacto" : "Universes of impact"}</p><div class="uni-l">${TXT.types.map(t => { const v = t[LANG] || t.en; return `<a href="#/universe/${universeSlug(t.type)}"><b>${e(v.name)}</b><span>${e(v.brief)}</span></a>`; }).join("")}</div></div>`;
+function universesHome(){
+  const box = document.querySelector("#uni"); if (!box) return;
+  const e = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"), U = UI[LANG] || UI.en, all = fieldData();
+  box.innerHTML = TXT.types.map(t => { const v = t[LANG] || t.en; return `<a href="#/universe/${universeSlug(t.type)}"><b>${e(v.name)}</b><span>${e(v.brief)}</span><small>${U.count(all.filter(p => p.t === TYPE_KEYS[t.type]).length)}</small></a>`; }).join("");
 }
 window.initField = function(){
-  universesMenu();
+  universesHome();
   live && live.abort(); live = null;
   if (!document.querySelector("#fx") || !P.length) return;
   live = new AbortController(); mount(live.signal);
