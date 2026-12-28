@@ -54,6 +54,21 @@ function universesHome(){
     return `<li><a href="#/universe/${universeSlug(t.type)}"><span class="uni-n"><b>${t.chapter}</b>${e(v.name)}</span><div><h3>${e(v.challenge).split(/(?<=[.?]) /).map(q => `<span>${q}</span>`).join(" ")}</h3><p>${e(v.brief)}</p></div><div class="uni-r"><span class="uni-t">${v.tags.map(g => `<span class="hn-tag">${e(g)}</span>`).join("")}</span><span class="uni-c">${U.count(n)} →</span></div></a><p class="uni-b">${e(v.bridge)}</p></li>`;
   }).join("");
 }
+/* Home › Selected work: what a client would look for first. The Sheet's "highlight" column decides which cases appear; while it still
+   holds the first selection (HL_OLD), this list is used instead. In both cases SELECTED sets the order. */
+const SELECTED = ["creating-the-strategic-priorities-of-coca-cola-en-tu-hogar", "claustro-san-ignacio", "shell-vax-ai-construction-value-propositions", "faro-ct-i", "creating-a-nationwide-network-of-branches-for-the-museum-of-natural-and", "enhancing-pension-accessibility-for-afore-coppel-members", "tangible-futures", "future-seeds"];
+const HL_OLD = "claustro-san-ignacio creating-a-national-strategy-for-stem-education-in-colombia creating-a-nationwide-network-of-branches-for-the-museum-of-natural-and creating-the-strategic-priorities-of-coca-cola-en-tu-hogar faro-ct-i shell-vax-ai-construction-value-propositions tangible-futures";
+function selectedHome(){
+  const box = document.querySelector("#sel"); if (!box) return;
+  const e = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"), all = fieldData();
+  let l = P.filter(p => p.highlight).map(p => p.slug);
+  if ([...l].sort().join(" ") === HL_OLD) l = SELECTED.filter(s => all.some(p => p.slug === s));
+  const at = s => SELECTED.includes(s) ? SELECTED.indexOf(s) : SELECTED.length;
+  box.innerHTML = l.sort((a, b) => at(a) - at(b)).map(s => {
+    const p = all.find(p => p.slug === s), cover = P[p.n].cover;
+    return `<li><a href="#/work/${s}">${cover ? `<img src="${e(cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : "<span></span>"}<h3>${e(p.b || p.full)}</h3><div>${p.a || p.d ? `<p>${e(p.a || p.d)}</p>` : ""}${p.x ? `<p class="sel-x">${e(p.x)}</p>` : ""}<small>${e(p.name)} →</small><small>${e([(P[p.n].client || []).map(c => L2(c, c === "Ministry of Culture" ? "Ministerio de Cultura" : c)).filter(c => c.toLowerCase() !== p.name.toLowerCase()).join(", "), p.y].filter(Boolean).join(" · "))}</small></div></a></li>`;
+  }).join("");
+}
 /* Approach › 05: one real challenge per universe, in the order of the story; each one opens its case. */
 const CHALLENGES = ["the-future-of-gas-stations-in-the-context-of-energy-transition", "redefining-core-capabilities", "transforming-ccbs-digital-ecosystem", "el-nino-and-la-nina-overlapped-stories", "claustro-san-ignacio"];
 function challengesApproach(){
@@ -65,6 +80,7 @@ function challengesApproach(){
   }).join("");
 }
 window.initField = function(){
+  selectedHome();
   universesHome();
   challengesApproach();
   live && live.abort(); live = null;
