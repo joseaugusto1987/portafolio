@@ -13,7 +13,7 @@
  */
 
 var TOKEN_TTL = 6 * 60 * 60; // seconds
-var VERSION = '2026-12-27.2'; // bump when you change this file; the admin warns if the deployed version is older
+var VERSION = '2026-12-28.1'; // bump when you change this file; the admin warns if the deployed version is older
 
 var SCHEMA = {
   Projects:   ['order','status','slug','title','sub','year','client','industry','type','role','country','highlight','link','texture','cover','excerpt','body_html','title_es','sub_es','excerpt_es','body_html_es','type_es'],
@@ -190,7 +190,7 @@ function posts_() {
   var base = String(cf.substack || 'https://hipernova.substack.com').replace(/\/+$/, '');
   var out = [], offset = 0;
   while (offset < 1000) {
-    var res = UrlFetchApp.fetch(base + '/api/v1/archive?sort=new&limit=50&offset=' + offset, {muteHttpExceptions: true});
+    var res = UrlFetchApp.fetch(base + '/api/v1/archive?sort=new&limit=20&offset=' + offset, {muteHttpExceptions: true});
     if (res.getResponseCode() !== 200) break;
     var arr = JSON.parse(res.getContentText());
     arr.forEach(function (p) {
@@ -200,8 +200,8 @@ function posts_() {
         image: String(p.cover_image || ''), url: String(p.canonical_url), date: String(p.post_date || '')
       });
     });
-    if (arr.length < 50) break;
-    offset += 50;
+    if (arr.length < 20) break;   // Substack refuses more than 20 per request
+    offset += 20;
   }
   var s = JSON.stringify(out);
   if (out.length && s.length < 95000) cache.put('posts_v1', s, 3600);
