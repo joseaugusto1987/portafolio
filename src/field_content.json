@@ -5,6 +5,7 @@
    "en": {
     "name": "Activate Capabilities",
     "short": "Activate",
+    "brief": "Teams that work differently so that strategy happens.",
     "about": "For organizations that need to work differently for their strategy to happen. Together with their teams, we rethink how they are organized, their processes, their mindsets and their culture.",
     "questions": [
      "How do we organize ourselves to make our strategy happen?",
@@ -15,6 +16,7 @@
    "es": {
     "name": "Activar Capacidades",
     "short": "Activar",
+    "brief": "Equipos que trabajan de otra manera para que la estrategia ocurra.",
     "about": "Para organizaciones que necesitan trabajar de otra manera para que su estrategia ocurra. Repensamos con sus equipos cómo se organizan, sus procesos, sus mentalidades y su cultura.",
     "questions": [
      "¿Cómo nos organizamos para hacer realidad nuestra estrategia?",
@@ -28,6 +30,7 @@
    "en": {
     "name": "Imagine Possibilities",
     "short": "Imagine",
+    "brief": "Choosing a direction while everything around moves.",
     "about": "For those who need to choose a direction while everything around them moves. We explore possible futures and turn them into today's priorities and decisions.",
     "questions": [
      "Where do we go when everything is changing?",
@@ -38,6 +41,7 @@
    "es": {
     "name": "Imaginar Posibilidades",
     "short": "Imaginar",
+    "brief": "Elegir un rumbo cuando el entorno se mueve.",
     "about": "Para quienes necesitan elegir un rumbo cuando el entorno se mueve. Exploramos futuros posibles y los convertimos en prioridades y decisiones de hoy.",
     "questions": [
      "¿Hacia dónde vamos cuando todo está cambiando?",
@@ -51,6 +55,7 @@
    "en": {
     "name": "Build Worlds",
     "short": "Build",
+    "brief": "Places and stories people feel are theirs.",
     "about": "For places looking for meaning and communities looking for a place. We design spaces, and the story that holds them together, with the people who will live them.",
     "questions": [
      "How do we bring meaning back to a place that has lost it?",
@@ -61,6 +66,7 @@
    "es": {
     "name": "Crear Mundos",
     "short": "Crear",
+    "brief": "Lugares y relatos que la gente siente suyos.",
     "about": "Para lugares que buscan sentido y para comunidades que buscan un lugar. Diseñamos espacios, y el relato que los sostiene, con la gente que los va a vivir.",
     "questions": [
      "¿Cómo le devolvemos el sentido a un lugar que lo perdió?",
@@ -74,6 +80,7 @@
    "en": {
     "name": "Reveal the Invisible",
     "short": "Reveal",
+    "brief": "Ideas that are hard to see, turned into experiences.",
     "about": "For ideas, knowledge and phenomena that are hard to see or explain. We turn them into experiences you understand with your body and keep in your memory.",
     "questions": [
      "How do we make something complex understandable and close to people?",
@@ -84,6 +91,7 @@
    "es": {
     "name": "Revelar lo Invisible",
     "short": "Revelar",
+    "brief": "Ideas difíciles de ver, convertidas en experiencias.",
     "about": "Para ideas, saberes y fenómenos difíciles de ver o de explicar. Los convertimos en experiencias que se entienden con el cuerpo y se quedan en la memoria.",
     "questions": [
      "¿Cómo hacemos que algo complejo se entienda y se sienta cercano?",
@@ -97,6 +105,7 @@
    "en": {
     "name": "Transform Value",
     "short": "Transform",
+    "brief": "Brands and services that matter more in their customers' lives.",
     "about": "For brands and services that want to matter more in their customers' lives. We redesign the experience and the value proposition, end to end.",
     "questions": [
      "Why should a customer choose us, and stay?",
@@ -107,6 +116,7 @@
    "es": {
     "name": "Transformar el Valor",
     "short": "Transformar",
+    "brief": "Marcas y servicios que importan más en la vida de sus clientes.",
     "about": "Para marcas y servicios que quieren importar más en la vida de sus clientes. Rediseñamos la experiencia y la propuesta de valor, de principio a fin.",
     "questions": [
      "¿Por qué un cliente debería elegirnos, y quedarse?",

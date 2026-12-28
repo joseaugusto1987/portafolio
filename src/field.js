@@ -43,7 +43,17 @@ const fieldData = () => {
 };
 const VIEW = {lens: "all"};   // remembered while the visitor moves between Work and a case
 let live = null;
+/* Header › "Universes of impact": the five typologies with one line each; every link opens its panel in Work. */
+const universeSlug = t => t.toLowerCase().replace(/\s+/g, "-");
+const universeInUrl = () => { const m = location.hash.match(/^#\/universe\/([\w-]+)/), t = m && TXT.types.find(t => universeSlug(t.type) === m[1]); return t ? TYPE_KEYS[t.type] : null; };
+function universesMenu(){
+  const box = document.querySelector("#uni-panel"); if (!box) return;
+  const es = LANG === "es", e = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  document.querySelector("#uni-btn").firstChild.nodeValue = es ? "Universos" : "Universes";
+  box.innerHTML = `<div class="wrap"><p class="t-meta uni-t">${es ? "Universos de impacto" : "Universes of impact"}</p><div class="uni-l">${TXT.types.map(t => { const v = t[LANG] || t.en; return `<a href="#/universe/${universeSlug(t.type)}"><b>${e(v.name)}</b><span>${e(v.brief)}</span></a>`; }).join("")}</div></div>`;
+}
 window.initField = function(){
+  universesMenu();
   live && live.abort(); live = null;
   if (!document.querySelector("#fx") || !P.length) return;
   live = new AbortController(); mount(live.signal);
@@ -239,7 +249,7 @@ function openType(t){
   <button class="hn-btn see" style="align-self:flex-start">${U.see}</button></div>`;
   if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
 }
-dlg.addEventListener('close',()=>{dlg.classList.remove('ty');if(!keep&&S.t)pick({t:null});keep=false});
+dlg.addEventListener('close',()=>{if(universeInUrl())history.replaceState(null,'','#/work');dlg.classList.remove('ty');if(!keep&&S.t)pick({t:null});keep=false});
 function open(p){sky.free();if(!dlg.open)keep=true;
   const near=P.filter(q=>q!==p&&q.t===p.t&&!q.s.some(s=>p.s.includes(s))).slice(0,3);
   dlg.innerHTML=`<div><button class="x">${U.close}</button><div><h2>${esc(p.full)}</h2><p style="font-size:16px">${esc([p.c,p.y,p.s.map(s=>SE[s]).join(U.and)].filter(Boolean).join(', '))}</p></div>
@@ -257,6 +267,7 @@ $('#fx-lens').onclick=e=>{const l=e.target.closest('button')?.dataset.l;if(l){S.
 $('#fx-out').onclick=e=>{const b=e.target.closest('.it');if(b)open(P.find(p=>p.n==b.dataset.n))};
 let lw=0;const ro=new ResizeObserver(()=>{if(stage.clientWidth!==lw){lw=stage.clientWidth;draw()}});ro.observe(stage);signal.addEventListener('abort',()=>ro.disconnect());
 lens();
+const uni=universeInUrl();if(uni&&TY[uni])openType(uni);
 document.fonts?.ready.then(draw);
 }
 initField();

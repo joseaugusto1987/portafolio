@@ -517,7 +517,7 @@ function listEditor(list, pathBase, rows){
     ${F("Title", `${pathBase}.${i}.0`)}${F("Text", `${pathBase}.${i}.1`, {area:true, rows:4})}</div>`).join("");
   return rows.map((r, i) => `<div class="card-box"><div class="top"><span class="t-meta">${pad(i + 1)} —</span><span class="cl-act">
     <button class="ib" data-act="lop" data-op="up" data-list="${list}" data-i="${i}">▲</button><button class="ib" data-act="lop" data-op="down" data-list="${list}" data-i="${i}">▼</button><button class="ib" data-act="lop" data-op="del" data-list="${list}" data-i="${i}">Del</button></span></div>
-    ${F("Title", `${pathBase}.${i}.0`)}${F(list === "principles" ? "Text" : "Text (HTML allowed: &lt;strong&gt;, &lt;a&gt;)", `${pathBase}.${i}.1`, {area:true, rows:4})}
+    ${F("Title", `${pathBase}.${i}.0`)}${F("Text (HTML allowed: &lt;strong&gt;, &lt;a&gt;)", `${pathBase}.${i}.1`, {area:true, rows:4})}
     ${list === "principles" ? `<div class="fld"><label>Symbol</label><select data-bind="${pathBase}.${i}.2">${SYMBOLS.map(s => `<option ${r[2] === s ? "selected" : ""}>${s}</option>`).join("")}</select></div>` : ""}</div>`).join("");
 }
 function viewSite(){
@@ -562,7 +562,7 @@ async function scanUntranslated(){
   box.innerHTML = [home(), work(), approach(), about(), thinking(), notFound()].concat(P.map(p => project(p.slug))).join("");
   document.title = keepTitle;
   const found = textNodes(box, ".prose,[data-phrase],#posts,#home-posts,.mq,.tex,.num")
-    .concat(textNodes(document.querySelector(".hdr"), ".lang"), textNodes(document.querySelector(".ftr")))
+    .concat(textNodes(document.querySelector(".hdr"), ".lang,[data-nt]"), textNodes(document.querySelector(".ftr")))
     .concat(window.HN_UI_STRINGS || []);
   // tags are always translatable; client names only when they look English
   D.projects.forEach(p => { ["industry", "type", "role", "country"].forEach(k => (p[k] || []).forEach(v => found.push(v))); (p.client || []).forEach(c => { if (EN_WORDS.test(c)) found.push(c); }); });
