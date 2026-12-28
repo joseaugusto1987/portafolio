@@ -889,14 +889,14 @@
   "on-stage": {
    "en": {
     "name": "On Stage",
-    "challenge": "An abstract idea, expressing oneself, has to become an experience.",
-    "enables": "Every visitor finding their own way to express themselves.",
+    "challenge": "Stories and human ability had to come before technology.",
+    "enables": "Each visitor being creator, actor and audience of their own story.",
     "fact": "Honorable mention, Muse Awards 2017."
    },
    "es": {
-    "name": "On Stage",
-    "challenge": "Una idea abstracta, la expresión de uno mismo, debe volverse una experiencia.",
-    "enables": "Que cada visitante encuentre su manera de expresarse.",
+    "name": "En Escena",
+    "challenge": "Las historias y la capacidad humana debían primar sobre la tecnología.",
+    "enables": "Que cada visitante sea creador, actor y público de su propia historia.",
     "fact": "Mención honorífica, Muse Awards 2017."
    }
   },
