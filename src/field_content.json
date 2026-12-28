@@ -215,15 +215,15 @@
   "shell-vax-ai-construction-value-propositions": {
    "en": {
     "name": "Shell VAX",
-    "challenge": "Selling on value, not just on price, with knowledge scattered across engineers and salespeople.",
-    "enables": "Arrive at every site with better questions and a value proposition built for that customer.",
-    "fact": ""
+    "challenge": "Getting artificial intelligence to help sell on value, not just on price.",
+    "enables": "An AI copilot that flags missing information, supports the on-site diagnosis and works out the savings for each customer.",
+    "fact": "VAX Agent: a validated prototype with eight capabilities."
    },
    "es": {
     "name": "Shell VAX",
-    "challenge": "Vender por valor, y no solo por precio, con un conocimiento repartido entre ingenieros y vendedores.",
-    "enables": "Llegar a cada obra con mejores preguntas y una propuesta de valor construida para ese cliente.",
-    "fact": ""
+    "challenge": "Que la inteligencia artificial ayude a vender por valor, y no solo por precio.",
+    "enables": "Un copiloto de IA que avisa qué información falta, apoya el diagnóstico en obra y calcula el ahorro para cada cliente.",
+    "fact": "VAX Agent: un prototipo validado, con ocho capacidades."
    },
    "secondary": "Transform Value"
   },
