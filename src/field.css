@@ -27,7 +27,7 @@ html.hn-cursor #fx dialog,html.hn-cursor #fx dialog *{cursor:auto!important}html
 :where(#fx) #fx-cv{display:block}
 :where(#fx) #fx-pau{position:absolute;right:max(var(--margin-page),calc(50% - 572px));bottom:12px;min-height:44px;font:900 16px/1.35 var(--font-label);letter-spacing:var(--tracking-meta);text-decoration:underline;text-underline-offset:4px}
 :where(#fx) .live .nd{transition:opacity .4s}
-:where(#fx) .tag{position:absolute;left:0;top:0;opacity:0;text-align:center;font:900 13px/1.1 var(--font-display);letter-spacing:.01em;text-transform:uppercase;color:var(--hn-yellow);pointer-events:none;transition:opacity .5s;text-shadow:0 0 8px #222,0 0 8px #222,0 0 3px #222;z-index:4}
+:where(#fx) .tag{position:absolute;font:600 13px/1.1 var(--font-display);letter-spacing:.03em;text-transform:uppercase;left:0;top:0;opacity:0;text-align:center;color:var(--hn-yellow);pointer-events:none;transition:opacity .5s;text-shadow:0 0 8px #222,0 0 8px #222,0 0 3px #222;z-index:4}
 :where(#fx) .tag.yr{font:500 10.5px/1 var(--font-mono);letter-spacing:.04em;color:#908E88;padding:3px 6px;text-shadow:0 0 3px #222,0 0 5px #222,0 0 8px #222;z-index:1}
 :where(#fx) .live .tag{opacity:1}
 :where(#fx) .tag:not(.yr){padding:9px 10px;visibility:hidden}
@@ -47,10 +47,10 @@ html.hn-cursor #fx dialog,html.hn-cursor #fx dialog *{cursor:auto!important}html
 :where(#fx) .big.live .nd:not(:hover):not(:focus-visible) b{background:none!important}
 :where(#fx) .big.live .nd.off:not(:hover):not(:focus-visible) b{opacity:0!important}
 :where(#fx) .nd .dot{transition:opacity .3s}
-:where(#fx) .hd{position:absolute;left:0;top:0;transition:opacity .4s;border-top:2px solid #F2EFE8;padding-top:8px;font:900 16px/1.15 var(--font-display);letter-spacing:-.015em}
+:where(#fx) .hd{position:absolute;font:700 16px/1.15 var(--font-display);letter-spacing:-.01em;left:0;top:0;transition:opacity .4s;border-top:2px solid #F2EFE8;padding-top:8px}
 :where(#fx) button.hd:hover,:where(#fx) .hd[aria-pressed=true]{color:var(--hn-yellow);border-color:var(--hn-yellow)}
 :where(#fx) .hd small{display:block;font:400 13px/1.4 var(--font-body);letter-spacing:0;opacity:.75;margin-top:4px}
-:where(#fx) .hd.mini{font:900 14px/1.15 var(--font-display);border-top-width:1px}
+:where(#fx) .hd.mini{border-top-width:1px;font:600 14px/1.2 var(--font-body)}
 :where(#fx) .hd.rw{border-color:rgba(242,239,232,.25)}
 :where(#fx) .nd{position:absolute;left:0;top:0;height:28px;display:flex;align-items:center;gap:8px;font-size:14px;white-space:nowrap;transition:transform .95s var(--ease-field),opacity .4s;will-change:transform}
 :where(#fx) .nd b{font-weight:400;padding-right:4px;overflow:hidden;text-overflow:ellipsis;transition:opacity .3s}
@@ -64,14 +64,14 @@ html.hn-cursor #fx dialog,html.hn-cursor #fx dialog *{cursor:auto!important}html
 :where(#fx) .nd.off{opacity:.14}
 :where(#fx) #fx-out{padding-block:48px 64px}
 :where(#fx) .oh{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 48px;margin-bottom:32px}
-:where(#fx) h2{margin:0;font:900 clamp(32px,4.4vw,60px)/1 var(--font-display);letter-spacing:var(--tracking-display);text-transform:uppercase;text-wrap:balance}
+:where(#fx) h2{margin:0;font:700 clamp(32px,4.4vw,60px)/1 var(--font-display);letter-spacing:-.03em;text-transform:uppercase;text-wrap:balance}
 :where(#fx) .oh p{margin:16px 0 0;max-width:46ch}
 :where(#fx) .qs{list-style:none;margin:0;padding:0}
-:where(#fx) .qs li{font:500 clamp(18px,1.8vw,23px)/1.35 var(--font-body);padding:14px 0;border-top:2px solid #222}
+:where(#fx) .qs li{padding:14px 0;font:500 clamp(19px,2vw,26px)/1.25 var(--font-display);border-top:2px solid #222}
 :where(#fx) .clr{min-height:44px;margin-top:12px;text-decoration:underline;text-underline-offset:4px;font:900 16px/1.35 var(--font-label);letter-spacing:var(--tracking-meta)}
 :where(#fx) .it{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,5fr);gap:4px 32px;width:100%;padding:18px 0;border-top:1px solid #222;line-height:1.45}
 :where(#fx) .it:hover{background:#222;color:#F2EFE8;box-shadow:-16px 0 0 #222,16px 0 0 #222}
-:where(#fx) .it strong{font:900 21px/1.15 var(--font-display);display:block}
+:where(#fx) .it strong{display:block;font:700 21px/1.15 var(--font-display)}
 :where(#fx) .it small{font-size:14px;opacity:.75}
 :where(#fx) .it i{font-style:normal;font:900 16px/1.35 var(--font-label);letter-spacing:var(--tracking-meta);display:block}
 :where(#fx) .it .aft{font-weight:500}
@@ -79,14 +79,14 @@ html.hn-cursor #fx dialog,html.hn-cursor #fx dialog *{cursor:auto!important}html
 :where(#fx) dialog{border:0;padding:0;margin:0 0 0 auto;width:min(560px,100vw);max-width:none;height:100dvh;max-height:none;background:var(--hn-yellow);color:#222}
 :where(#fx) dialog::backdrop{background:rgba(34,34,34,.6)}
 :where(#fx) dialog.ty::backdrop{background:rgba(34,34,34,.15)}
-:where(#fx) dialog.ty .chg p{font-size:19px;padding:14px 0;margin:0;border-top:1px solid rgba(242,239,232,.35)}
+:where(#fx) dialog.ty .chg p{padding:14px 0;font-size:21px;margin:0;border-top:1px solid rgba(242,239,232,.35)}
 :where(#fx) dialog.ty .chg h3{margin-bottom:12px;color:var(--signal)}
 :where(#fx) dialog>div{padding:32px;min-height:100%;display:flex;flex-direction:column;gap:24px}
 :where(#fx) dialog h2{font-size:clamp(28px,4vw,40px);text-transform:none}
 :where(#fx) dialog p{margin:4px 0 0;font-size:19px;line-height:1.45}
 :where(#fx) dialog h3{margin:0;font:900 16px/1.35 var(--font-label);letter-spacing:var(--tracking-meta)}
 :where(#fx) dialog .chg{background:#222;color:#F2EFE8;padding:24px}
-:where(#fx) dialog .chg p{font:500 21px/1.4 var(--font-body)}
+:where(#fx) dialog .chg p{font:500 24px/1.25 var(--font-display)}
 :where(#fx) dialog .chg h3{color:var(--signal)}
 :where(#fx) dialog .rel{display:flex;flex-wrap:wrap;gap:8px}
 :where(#fx) dialog .rel button{border:2px solid #222;padding:0 14px;min-height:44px;font-weight:600;font-size:15px}
