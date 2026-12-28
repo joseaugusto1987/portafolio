@@ -68,7 +68,7 @@ function selectedHome(){
   const at = s => SELECTED.includes(s) ? SELECTED.indexOf(s) : SELECTED.length;
   box.innerHTML = l.sort((a, b) => at(a) - at(b)).map(s => {
     const p = all.find(p => p.slug === s), cover = P[p.n].cover;
-    return `<li><a href="#/work/${s}"><span class="sel-i">${cover ? `<img src="${e(cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}</span><div class="sel-t"><h3>${e(p.b || p.full)}</h3>${p.a || p.d ? `<p>${e(p.a || p.d)}</p>` : ""}${p.x ? `<p class="sel-x">${e(p.x)}</p>` : ""}<div class="sel-m"><small>${e(p.name)} →</small><small>${e([(P[p.n].client || []).map(c => L2(c, CLIENT_ES[c] || c)).filter(c => c.toLowerCase() !== p.name.toLowerCase()).join(", "), p.y].filter(Boolean).join(" · "))}</small></div></div></a></li>`;
+    return `<li><a href="#/work/${s}"><span class="sel-i">${cover ? `<img src="${e(cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}</span><div class="sel-t"><h3>${e(p.b || p.full)}</h3><small>${e((P[p.n].client || []).map(c => L2(c, CLIENT_ES[c] || c)).join(", ") || p.name)}</small></div></a></li>`;
   }).join("");
 }
 /* Approach › 05: one real challenge per universe, in the order of the story; each one opens its case. */
