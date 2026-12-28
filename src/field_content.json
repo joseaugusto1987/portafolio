@@ -969,6 +969,20 @@
     "enables": "Conversar con los aliados desde un mismo mapa de lo que no puede fallar y de lo que hace sentir Mazda.",
     "fact": "Diez visitas a salas en Bogotá y Medellín, leídas en nueve momentos."
    }
+  },
+  "compas-de-diseno": {
+   "en": {
+    "name": "Design Compass",
+    "challenge": "A museum’s design craft lived in people’s hands and had no words at the leadership table.",
+    "enables": "Design joining strategic conversations with a shared language, before there is a brief.",
+    "fact": "A guide with seven stages, five activities and 30 methods."
+   },
+   "es": {
+    "name": "Compás de Diseño",
+    "challenge": "El oficio de diseñar de un museo vivía en las manos y no tenía palabras en la mesa directiva.",
+    "enables": "Que el diseño entre a la conversación estratégica con un lenguaje común, antes de que exista el encargo.",
+    "fact": "Una guía con siete etapas, cinco actividades y 30 métodos."
+   }
   }
  }
 }
