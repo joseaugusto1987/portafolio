@@ -278,13 +278,14 @@ a{text-decoration:none}
 .sel{list-style:none;margin:0;padding:0;border-top:2px solid currentColor}
 .sel a{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr);gap:16px 32px;padding:24px 16px 28px 0;border-bottom:1px solid currentColor;color:inherit;text-decoration:none;transition:background var(--dur-base) var(--ease-field),padding var(--dur-base) var(--ease-field)}
 .sel a:hover,.sel a:focus-visible{background:var(--hn-yellow);padding-left:16px}
-.sel img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--hn-nebula-gray)}
+.sel-i{display:block;align-self:start;aspect-ratio:4/3;overflow:hidden;background:var(--hn-nebula-gray)}
+.sel-i img{width:100%;height:100%;object-fit:cover}
 .sel h3{margin:0;font:700 clamp(24px,2.2vw,34px)/1.1 var(--font-display);letter-spacing:-.03em;text-transform:none;text-wrap:balance}
 .sel p{margin:0 0 12px;font:400 17px/1.5 var(--font-body);text-wrap:pretty}
 .sel p.sel-x{font-weight:600}
 .sel small{display:block;font:900 16px/1.35 var(--font-label);letter-spacing:var(--tracking-meta);text-transform:uppercase}
-@media (max-width:1100px){.sel a{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}.sel a>img{grid-row:span 2}}
-@media (max-width:600px){.sel a{grid-template-columns:1fr;padding:20px 0 28px}.sel a>img{grid-row:auto;aspect-ratio:16/9}}
+@media (max-width:1100px){.sel a{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}.sel-i{grid-row:span 2}}
+@media (max-width:600px){.sel a{grid-template-columns:1fr;padding:20px 0 28px}.sel-i{grid-row:auto;aspect-ratio:16/9}}
 
 /* ---------- approach › the thread, 01 and 05 ---------- */
 .wrap>.thread{margin:clamp(48px,6vw,88px) 0 0;max-width:none;padding:8px 0 8px 28px;border-left:2px solid currentColor;font:500 clamp(22px,2.4vw,34px)/1.25 var(--font-display);letter-spacing:-.02em;text-wrap:balance}
@@ -2732,6 +2733,8 @@ function universesHome(){
    holds the first selection (HL_OLD), this list is used instead. In both cases SELECTED sets the order. */
 const SELECTED = ["creating-the-strategic-priorities-of-coca-cola-en-tu-hogar", "claustro-san-ignacio", "shell-vax-ai-construction-value-propositions", "shopper-compass-mazda", "faro-ct-i", "creating-a-nationwide-network-of-branches-for-the-museum-of-natural-and", "tangible-futures", "future-seeds"];
 const HL_OLD = "claustro-san-ignacio creating-a-national-strategy-for-stem-education-in-colombia creating-a-nationwide-network-of-branches-for-the-museum-of-natural-and creating-the-strategic-priorities-of-coca-cola-en-tu-hogar faro-ct-i shell-vax-ai-construction-value-propositions tangible-futures";
+/* Mazda's cover is a text slide, unreadable this small: here it shows the floor plan from the same case, zoomed in. */
+const SEL_IMG = {"shopper-compass-mazda": ["https://lh3.googleusercontent.com/d/17JV_92l--CXsOon3VGfVmj8cBPIanTQk=w1600", "transform:scale(1.75);transform-origin:4% 68%"]};
 function selectedHome(){
   const box = document.querySelector("#sel"); if (!box) return;
   const e = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"), all = fieldData();
@@ -2739,8 +2742,8 @@ function selectedHome(){
   if ([...l].sort().join(" ") === HL_OLD) l = SELECTED.filter(s => all.some(p => p.slug === s));
   const at = s => SELECTED.includes(s) ? SELECTED.indexOf(s) : SELECTED.length;
   box.innerHTML = l.sort((a, b) => at(a) - at(b)).map(s => {
-    const p = all.find(p => p.slug === s), cover = P[p.n].cover;
-    return `<li><a href="#/work/${s}">${cover ? `<img src="${e(cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : "<span></span>"}<h3>${e(p.b || p.full)}</h3><div>${p.a || p.d ? `<p>${e(p.a || p.d)}</p>` : ""}${p.x ? `<p class="sel-x">${e(p.x)}</p>` : ""}<small>${e(p.name)} →</small><small>${e([(P[p.n].client || []).map(c => L2(c, c === "Ministry of Culture" ? "Ministerio de Cultura" : c)).filter(c => c.toLowerCase() !== p.name.toLowerCase()).join(", "), p.y].filter(Boolean).join(" · "))}</small></div></a></li>`;
+    const p = all.find(p => p.slug === s), [cover, css] = SEL_IMG[s] || [P[p.n].cover, ""];
+    return `<li><a href="#/work/${s}"><span class="sel-i">${cover ? `<img src="${e(cover)}" style="${css}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}</span><h3>${e(p.b || p.full)}</h3><div>${p.a || p.d ? `<p>${e(p.a || p.d)}</p>` : ""}${p.x ? `<p class="sel-x">${e(p.x)}</p>` : ""}<small>${e(p.name)} →</small><small>${e([(P[p.n].client || []).map(c => L2(c, c === "Ministry of Culture" ? "Ministerio de Cultura" : c)).filter(c => c.toLowerCase() !== p.name.toLowerCase()).join(", "), p.y].filter(Boolean).join(" · "))}</small></div></a></li>`;
   }).join("");
 }
 /* Approach › 05: one real challenge per universe, in the order of the story; each one opens its case. */
