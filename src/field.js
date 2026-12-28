@@ -84,12 +84,12 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const sky=(()=>{
 const S0={glow:.65,size:.75,sun:.55,move:1,dust:.5,grain:.75};
 const TAU=Math.PI*2,mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t)),rgb=(c,a=1)=>`rgba(${c},${a})`;
-const Y=[253,238,61],M=[226,224,206],K=[34,34,34];
+const Y=[254,223,45],M=[217,213,204],K=[34,34,34];
 const sprite=(n,f)=>{const c=document.createElement('canvas');c.width=c.height=n;f(c.getContext('2d'),n/2);return c};
 const ball=c=>sprite(160,(x,h)=>{const q=x.createRadialGradient(h*.5,h,h*.05,h*.85,h,h*1.12);q.addColorStop(0,rgb(mix(c,[255,255,255],.75)));q.addColorStop(.35,rgb(c));q.addColorStop(.75,rgb(mix(c,K,.45)));q.addColorStop(1,rgb(mix(c,K,.78)));x.fillStyle=q;x.beginPath();x.arc(h,h,h-1,0,TAU);x.fill()});
 const halo=c=>sprite(256,(x,h)=>{const q=x.createRadialGradient(h,h,0,h,h,h);[[0,.85],[.12,.5],[.28,.22],[.5,.08],[.75,.02],[1,0]].forEach(([p,a])=>q.addColorStop(p,rgb(c,a)));x.fillStyle=q;x.fillRect(0,0,h*2,h*2)});
 const tones=[0,.33,.66,1].map(t=>{const c=mix(M,Y,t);return{b:ball(c),h:halo(c)}});
-const sunB=sprite(400,(x,h)=>{const q=x.createRadialGradient(h*.8,h*.72,h*.05,h,h,h);q.addColorStop(0,'#FFFDE8');q.addColorStop(.35,'#FEF487');q.addColorStop(.72,rgb(Y));q.addColorStop(.94,'#EBD92B');q.addColorStop(1,'#D9C61C');x.fillStyle=q;x.beginPath();x.arc(h,h,h-1,0,TAU);x.fill()});
+const sunB=sprite(400,(x,h)=>{const q=x.createRadialGradient(h*.8,h*.72,h*.05,h,h,h);q.addColorStop(0,'#FFF9E0');q.addColorStop(.35,'#FFEB80');q.addColorStop(.72,rgb(Y));q.addColorStop(.94,'#EBCB1E');q.addColorStop(1,'#D9B40F');x.fillStyle=q;x.beginPath();x.arc(h,h,h-1,0,TAU);x.fill()});
 
 // ---------- grano: la luz de cada esfera se reduce a cuatro tonos con dither de Bayer y ruido ----------
 const BY=(()=>{let m=[[0]];while(m.length<8){const n=m.length;m=Array.from({length:n*2},(_,y)=>Array.from({length:n*2},(_,x)=>4*m[y%n][x%n]+[[0,2],[3,1]][y/n|0][x/n|0]))}return m.map(r=>r.map(v=>(v+.5)/64-.5))})();
@@ -99,7 +99,7 @@ const pals=[0,.33,.66,1].map(t=>{const c=mix(M,Y,t);return[mix(c,K,.86),mix(c,K,
 // esfera pequeña: se guarda una por tamaño, tono y dirección de la luz
 const grainy=(r,tn,ang)=>{const n=Math.max(7,Math.round(r*2/1.5)),a=((Math.round(ang/TAU*24)%24)+24)%24,k=n*1000+tn*100+a;let c=memo.get(k);if(!c){c=document.createElement('canvas');c.width=c.height=n;const lx=Math.cos(a/24*TAU)*.8,ly=Math.sin(a/24*TAU)*.8;speck(c,n,(u,v,w)=>.1+.82*Math.max(0,u*lx+v*ly+w*.6),pals[tn]);memo.set(k,c)}return c};
 // esfera central: su superficie hierve despacio
-const sunC=document.createElement('canvas'),sunP=[[196,176,20],[232,214,42],Y,[255,253,226]];let sunT=-9;
+const sunC=document.createElement('canvas'),sunP=[[205,165,0],[238,202,30],Y,[255,249,224]];let sunT=-9;
 const sunGrain=(r,T)=>{const n=Math.max(20,Math.round(r*2/2));if(Math.abs(T-sunT)>.16||sunC.width!==n){sunT=T;if(sunC.width!==n)sunC.width=sunC.height=n;speck(sunC,n,(u,v,w)=>{const f=Math.sin(u*5/(w+.6)+T*.35+Math.sin(v*4-T*.22)*1.6)*Math.sin(v*5/(w+.6)-T*.28+Math.sin(u*3+T*.18)*1.8);return .2+.62*Math.max(0,-.28*u-.36*v+.88*w)+.13*f},sunP)}return sunC};
 
 
@@ -140,14 +140,14 @@ function paint(dt){
   if(!hov){T+=dt*S0.move;if(!drag)yaw+=dt*S0.move*.05}
   A+=((go?1:0)-A)*(dt?Math.min(1,dt*(go?3:9)):1);if(A<.004)A=0;
   g.clearRect(0,0,fw,ch);g.globalCompositeOperation='source-over';
-  g.fillStyle='#F4F4EE';for(const f of F){g.globalAlpha=f.a*(.75+.25*Math.sin(T*1.3+f.p));g.fillRect(f.x*fw,f.y*ch,f.s,f.s)}
+  g.fillStyle='#F2EFE8';for(const f of F){g.globalAlpha=f.a*(.75+.25*Math.sin(T*1.3+f.p));g.fillRect(f.x*fw,f.y*ch,f.s,f.s)}
   stage.classList.toggle('live',go);
   if(!A){g.globalAlpha=1;return}
   if(on)spot();
   g.save();g.translate(ox,oy);
-  g.strokeStyle='#F4F4EE';g.lineWidth=1.2;g.setLineDash([3,10]);g.globalAlpha=.34*A;for(const{y}of yrs){g.beginPath();for(let i=0;i<=90;i++){const a=i/90*TAU,q=proj(Math.cos(a)*rad(y),0,Math.sin(a)*rad(y));g.lineTo(q[0],q[1])}g.stroke()}g.setLineDash([]);
+  g.strokeStyle='#F2EFE8';g.lineWidth=1.2;g.setLineDash([3,10]);g.globalAlpha=.34*A;for(const{y}of yrs){g.beginPath();for(let i=0;i<=90;i++){const a=i/90*TAU,q=proj(Math.cos(a)*rad(y),0,Math.sin(a)*rad(y));g.lineTo(q[0],q[1])}g.stroke()}g.setLineDash([]);
   g.globalCompositeOperation='lighter';const c=Math.cos(T*.15),s=Math.sin(T*.15);
-  for(let i=0;i<D.length*S0.dust;i++){const d=D[i],q=proj(d.b.x+d.x*c-d.z*s,d.b.y+d.y,d.b.z+d.x*s+d.z*c);g.globalAlpha=d.a*.7*A*(hit(d.b.p)?1:.15);g.fillStyle=d.b.tn>1?'#FDEE3D':'#E2E0CE';g.fillRect(q[0],q[1],d.s*q[3],d.s*q[3])}
+  for(let i=0;i<D.length*S0.dust;i++){const d=D[i],q=proj(d.b.x+d.x*c-d.z*s,d.b.y+d.y,d.b.z+d.x*s+d.z*c);g.globalAlpha=d.a*.7*A*(hit(d.b.p)?1:.15);g.fillStyle=d.b.tn>1?'#FEDF2D':'#D9D5CC';g.fillRect(q[0],q[1],d.s*q[3],d.s*q[3])}
   const gl=S0.glow,cx=W/2,cy=H/2,sr=U*.2*S0.sun*(1+.018*Math.sin(T*1.1));
   const sun=()=>{g.globalCompositeOperation='lighter';g.globalAlpha=gl*.95*A;const h=sr*(3+4.5*gl);g.drawImage(tones[3].h,cx-h,cy-h,h*2,h*2);g.globalCompositeOperation='source-over';g.globalAlpha=A;g.drawImage(sunB,cx-sr,cy-sr,sr*2,sr*2);if(S0.grain){g.globalAlpha=A*S0.grain;g.imageSmoothingEnabled=false;g.drawImage(sunGrain(sr,T),cx-sr,cy-sr,sr*2,sr*2);g.imageSmoothingEnabled=true}};
   let done=false;
@@ -245,7 +245,7 @@ function open(p){sky.free();if(!dlg.open)keep=true;
   dlg.innerHTML=`<div><button class="x">${U.close}</button><div><h2>${esc(p.full)}</h2><p style="font-size:16px">${esc([p.c,p.y,p.s.map(s=>SE[s]).join(U.and)].filter(Boolean).join(', '))}</p></div>
   ${!p.a&&p.d?`<p>${esc(p.d)}</p>`:''}
   ${p.b?`<div><h3>${U.challenge}</h3><p>${esc(p.b)}</p></div>`:''}
-  ${p.a?`<div class="chg"><h3>${U.enables}</h3><p>${esc(p.a)}</p>${p.x?`<p style="font:400 16px/1.45 var(--font-body);margin-top:16px;color:#FDEE3D">${esc(p.x)}</p>`:''}</div>`:''}
+  ${p.a?`<div class="chg"><h3>${U.enables}</h3><p>${esc(p.a)}</p>${p.x?`<p style="font:400 16px/1.45 var(--font-body);margin-top:16px;color:#FEDF2D">${esc(p.x)}</p>`:''}</div>`:''}
   <div><h3>${U.transf}</h3><div class="rel" style="margin-top:8px">${`<button data-t="${p.t}">${esc(TY[p.t].n)}</button>`}</div></div>
   ${near.length?`<div><h3>${U.same}</h3><div class="rel" style="margin-top:8px">${near.map(q=>`<button data-p="${q.n}">${esc(q.name)}</button>`).join('')}</div></div>`:''}
   <a class="hn-btn" style="align-self:flex-start" href="#/work/${encodeURIComponent(p.slug)}">${U.read}</a></div>`;

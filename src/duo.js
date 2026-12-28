@@ -18,7 +18,7 @@ document.addEventListener("error", e => {
 const STYLE = (window.HN_CONFIG && HN_CONFIG.COVER_STYLE) || "mix";
 if (STYLE === "smooth") return;
 const done = new WeakSet(), cache = new Map();
-const YEL = [253, 238, 61], INK = [34, 34, 34];
+const YEL = [254, 223, 45], INK = [34, 34, 34];
 
 function load(src){
   if (!cache.has(src)) cache.set(src, new Promise((res, rej) => { const im = new Image(); im.crossOrigin = "anonymous"; im.referrerPolicy = "no-referrer"; im.onload = () => res(im); im.onerror = rej; im.src = src; }));

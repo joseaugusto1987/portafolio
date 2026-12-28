@@ -72,7 +72,7 @@ function initHero(){
         let px = (cx + Math.cos(p.a) * r * 1.5) * (1 - k) + p.sx * w * k, py = (cy + Math.sin(p.a) * r * .78) * (1 - k) + p.sy * h * k;
         const dx = px - mx, dy = py - my, dd = Math.hypot(dx, dy);
         if (dd < 130 && dd > 0){ const f = (1 - dd / 130) * 26; px += dx / dd * f; py += dy / dd * f; }
-        ctx.globalAlpha = yellow ? 1 : .55; ctx.fillStyle = yellow ? "#FDEE3D" : "#F4F4EE"; ctx.fillRect(px, py, p.z, p.z);
+        ctx.globalAlpha = yellow ? 1 : .55; ctx.fillStyle = yellow ? "#FEDF2D" : "#F2EFE8"; ctx.fillRect(px, py, p.z, p.z);
       }
       ctx.globalAlpha = 1;
       if (!reduced && visible) raf = requestAnimationFrame(frame);
