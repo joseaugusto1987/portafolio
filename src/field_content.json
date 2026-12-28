@@ -331,13 +331,13 @@
   "faro-ct-i": {
    "en": {
     "name": "FARO CT+I",
-    "challenge": "The organization looks at the future in a reactive, fragmented way.",
+    "challenge": "The organization wants to anticipate technological change, not just respond to it.",
     "enables": "Connect signals of the future with today's technology decisions.",
     "fact": ""
    },
    "es": {
     "name": "FARO CT+I",
-    "challenge": "La organización mira el futuro de forma reactiva y fragmentada.",
+    "challenge": "La organización quiere anticipar los cambios tecnológicos, no solo responder a ellos.",
     "enables": "Conectar las señales del futuro con las decisiones de tecnología de hoy.",
     "fact": ""
    },
