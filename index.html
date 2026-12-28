@@ -2733,8 +2733,6 @@ function universesHome(){
    holds the first selection (HL_OLD), this list is used instead. In both cases SELECTED sets the order. */
 const SELECTED = ["creating-the-strategic-priorities-of-coca-cola-en-tu-hogar", "claustro-san-ignacio", "shell-vax-ai-construction-value-propositions", "shopper-compass-mazda", "faro-ct-i", "creating-a-nationwide-network-of-branches-for-the-museum-of-natural-and", "tangible-futures", "future-seeds"];
 const HL_OLD = "claustro-san-ignacio creating-a-national-strategy-for-stem-education-in-colombia creating-a-nationwide-network-of-branches-for-the-museum-of-natural-and creating-the-strategic-priorities-of-coca-cola-en-tu-hogar faro-ct-i shell-vax-ai-construction-value-propositions tangible-futures";
-/* Mazda's cover is a text slide, unreadable this small: here it shows the floor plan from the same case, zoomed in. */
-const SEL_IMG = {"shopper-compass-mazda": ["https://lh3.googleusercontent.com/d/17JV_92l--CXsOon3VGfVmj8cBPIanTQk=w1600", "transform:scale(1.75);transform-origin:4% 68%"]};
 /* Client names the Sheet's Translations tab does not cover yet. */
 const CLIENT_ES = {"Ministry of Culture": "Ministerio de Cultura", "The Bogotá Chamber of Commerce (CCB)": "Cámara de Comercio de Bogotá"};
 function selectedHome(){
@@ -2744,8 +2742,8 @@ function selectedHome(){
   if ([...l].sort().join(" ") === HL_OLD) l = SELECTED.filter(s => all.some(p => p.slug === s));
   const at = s => SELECTED.includes(s) ? SELECTED.indexOf(s) : SELECTED.length;
   box.innerHTML = l.sort((a, b) => at(a) - at(b)).map(s => {
-    const p = all.find(p => p.slug === s), [cover, css] = SEL_IMG[s] || [P[p.n].cover, ""];
-    return `<li><a href="#/work/${s}"><span class="sel-i">${cover ? `<img src="${e(cover)}" style="${css}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}</span><h3>${e(p.b || p.full)}</h3><div>${p.a || p.d ? `<p>${e(p.a || p.d)}</p>` : ""}${p.x ? `<p class="sel-x">${e(p.x)}</p>` : ""}<small>${e(p.name)} →</small><small>${e([(P[p.n].client || []).map(c => L2(c, CLIENT_ES[c] || c)).filter(c => c.toLowerCase() !== p.name.toLowerCase()).join(", "), p.y].filter(Boolean).join(" · "))}</small></div></a></li>`;
+    const p = all.find(p => p.slug === s), cover = P[p.n].cover;
+    return `<li><a href="#/work/${s}"><span class="sel-i">${cover ? `<img src="${e(cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}</span><h3>${e(p.b || p.full)}</h3><div>${p.a || p.d ? `<p>${e(p.a || p.d)}</p>` : ""}${p.x ? `<p class="sel-x">${e(p.x)}</p>` : ""}<small>${e(p.name)} →</small><small>${e([(P[p.n].client || []).map(c => L2(c, CLIENT_ES[c] || c)).filter(c => c.toLowerCase() !== p.name.toLowerCase()).join(", "), p.y].filter(Boolean).join(" · "))}</small></div></a></li>`;
   }).join("");
 }
 /* Approach › 05: one real challenge per universe, in the order of the story; each one opens its case. */
