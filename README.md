@@ -21,7 +21,7 @@ Prueba de concepto. El sitio es tu `portafolio.html` (mismo diseño, mismas ruta
 
 ## Sistema de diseño
 
-HIPERNOVA Design v2. Los valores están en `:root`, al inicio de `index.html`: amarillo `#FEDF2D`, negro `#222222`, crema `#F2EFE8`, gris `#D9D5CC` y ámbar `#F6B12B` (solo etiquetas sobre negro). Titulares en Hanken Grotesk 900 (itálica en portadas, recta en secciones), etiquetas y botones en Doto 900, texto en Inter y datos en IBM Plex Mono. Si cambia el amarillo, cámbialo también en los canvas de `src/*.js`, `src/*.css` y en el filtro `hn-duo`.
+HIPERNOVA Design v2. Los valores están en `:root`, al inicio de `index.html`: amarillo `#FEDF2D`, negro `#222222`, crema `#F2EFE8`, gris `#D9D5CC` y ámbar `#F6B12B` (solo etiquetas sobre negro). Titulares en Hanken Grotesk 900 (siempre recta, nunca itálica; el titular del inicio, el método y los paneles de Work van en minúsculas), etiquetas y botones en Doto 900, texto en Inter y datos en IBM Plex Mono. Si cambia el amarillo, cámbialo también en los canvas de `src/*.js`, `src/*.css` y en el filtro `hn-duo`.
 
 ## Probarlo ahora (modo demo)
 
