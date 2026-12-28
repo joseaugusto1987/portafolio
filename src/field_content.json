@@ -760,16 +760,16 @@
   },
   "from-insight-to-impact": {
    "en": {
-    "name": "From Insight to Impact",
+    "name": "Beyond the Button",
     "challenge": "Museum teams design by intuition, without a shared language.",
-    "enables": "Museum teams designing experiences with a shared language.",
-    "fact": "Validated framework, recognized in conferences and publications."
+    "enables": "Diverse teams discussing an experience before they build it.",
+    "fact": "29 cards, 16 experts and seven concepts, published by Springer."
    },
    "es": {
-    "name": "From Insight to Impact",
+    "name": "Más allá del botón",
     "challenge": "Los equipos de museos diseñan por intuición, sin un lenguaje común.",
-    "enables": "Que los equipos de museos diseñen experiencias con un lenguaje común.",
-    "fact": "Marco validado, con reconocimiento en conferencias y publicaciones."
+    "enables": "Que equipos diversos discutan una experiencia antes de construirla.",
+    "fact": "29 tarjetas, 16 expertos y siete conceptos, publicados por Springer."
    }
   },
   "reimagining-public-libraries": {
