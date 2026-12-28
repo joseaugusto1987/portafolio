@@ -56,7 +56,7 @@ function universesHome(){
 }
 /* Home › Selected work: what a client would look for first. The Sheet's "highlight" column decides which cases appear; while it still
    holds the first selection (HL_OLD), this list is used instead. In both cases SELECTED sets the order. */
-const SELECTED = ["creating-the-strategic-priorities-of-coca-cola-en-tu-hogar", "claustro-san-ignacio", "shell-vax-ai-construction-value-propositions", "designing-a-canal-for-everyone", "faro-ct-i", "creating-a-nationwide-network-of-branches-for-the-museum-of-natural-and", "tangible-futures", "future-seeds"];
+const SELECTED = ["creating-the-strategic-priorities-of-coca-cola-en-tu-hogar", "claustro-san-ignacio", "shell-vax-ai-construction-value-propositions", "shopper-compass-mazda", "faro-ct-i", "creating-a-nationwide-network-of-branches-for-the-museum-of-natural-and", "tangible-futures", "future-seeds"];
 const HL_OLD = "claustro-san-ignacio creating-a-national-strategy-for-stem-education-in-colombia creating-a-nationwide-network-of-branches-for-the-museum-of-natural-and creating-the-strategic-priorities-of-coca-cola-en-tu-hogar faro-ct-i shell-vax-ai-construction-value-propositions tangible-futures";
 function selectedHome(){
   const box = document.querySelector("#sel"); if (!box) return;
